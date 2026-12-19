@@ -622,6 +622,22 @@ h1 em,h2 em,.motion-feature h3 em{font-family:var(--serif);font-weight:400;lette
 #duvidas .sectionhead h2 em{padding-right:.18em}
 @media(max-width:540px){#duvidas .faq summary{padding-right:45px}}
 [data-theme=dark] .sectionhead h2 em,[data-theme=dark] .hero h1 em.hero-shine{color:#b0cef2}
+/* A delicada identidade azul também no cursor, apenas em computadores. */
+@media (hover:hover) and (pointer:fine){
+ html,body{cursor:url("assets/cursor-azul.png") 3 2,auto}
+ a,button,summary,[role="button"],input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],select{cursor:url("assets/cursor-azul-link.png") 3 2,pointer!important}
+ input:not([type]),input[type="text"],input[type="email"],input[type="number"],input[type="search"],textarea,[contenteditable="true"]{cursor:text!important}
+ input[type="range"],.compare-frame{cursor:ew-resize!important}
+ button:disabled,input:disabled{cursor:not-allowed!important}
+ video{cursor:auto}
+}
+.cm-click-spark{position:fixed;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none;z-index:2147483646}
+.cm-click-spark::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border:1.5px solid #80acd9;border-radius:50%;animation:cm-click-ring .52s ease-out both}
+.cm-click-spark::after{content:"✦";position:absolute;left:0;top:0;font-size:13px;line-height:1;color:#80acd9;text-shadow:0 0 5px #d9edff;animation:cm-click-star .62s ease-out both}
+@keyframes cm-click-ring{0%{transform:translate(-50%,-50%) scale(.25);opacity:.72}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+@keyframes cm-click-star{0%{transform:translate(4px,-5px) scale(.35);opacity:0}25%{opacity:.9}100%{transform:translate(12px,-22px) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cm-click-spark{display:none}}
+
 </style></head>
 <body class="price-page"><header><div class="wrap navrow"><a href="./" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><nav id="nav" aria-label="Navegação"><a href="./">Portfólio</a><a href="#servicos">Serviços e valores</a><a href="#orcamento">Simular orçamento</a><a href="./#exemplos">Exemplos</a><a href="./#avaliacoes">Avaliações</a><a class="nav-secondary" href="./#contato">Contato</a></nav><div class="tools"><button class="iconbtn" id="theme" aria-label="Ativar modo escuro" title="Alternar tema">☾</button><button class="iconbtn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></div></header><main id="inicio"><section class="wrap price-intro"><div class="sectionhead"><span class="eyebrow">Investimento no seu projeto</span><h2>Escolha o que <em>faz sentido para você.</em></h2><p>Compare os formatos e explore exemplos distintos antes de pedir um orçamento. Todos os valores são iniciais e o orçamento final depende do projeto.</p><a class="under" href="./">Voltar ao portfólio</a></div></section><section class="block services-block" id="servicos"><div class="wrap">
   <div class="sectionhead"><h3>Serviços e valores</h3><p>Filtre os serviços ou explore o exemplo de cada formato.</p></div>
@@ -787,4 +803,16 @@ form.addEventListener('submit',e=>{
  window.open(whatsappUrl(lines.join('\n')),'_blank','noopener,noreferrer');
 });
 updateQuote();
+;(()=>{
+ const fine=matchMedia('(hover: hover) and (pointer: fine)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('pointerdown',e=>{
+   if(!fine.matches||reduced.matches||e.pointerType!=='mouse'||e.button!==0)return;
+   if(!(e.target instanceof Element)||e.target.closest('input,textarea,select,video,[contenteditable="true"],.compare-frame'))return;
+   const spark=document.createElement('span');
+   spark.className='cm-click-spark';spark.setAttribute('aria-hidden','true');
+   spark.style.setProperty('--x',e.clientX+'px');spark.style.setProperty('--y',e.clientY+'px');
+   document.body.append(spark);setTimeout(()=>spark.remove(),700);
+ },{passive:true});
+})();
+
 </script></body></html>

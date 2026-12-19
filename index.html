@@ -342,7 +342,7 @@ nav a[aria-current="location"]{color:var(--blue);box-shadow:inset 0 -2px var(--b
 .photo-example .service-demo{margin-top:14px}
 .photo-compare-preview{aspect-ratio:2.7;position:relative;overflow:hidden;border:0;border-radius:12px;background:#a1bddb}
 .photo-compare-preview>div{position:absolute;width:100%;height:100%;inset:0;background-size:cover;background-position:center}
-.photo-compare-preview .preview-treated{clip-path:inset(0 0 0 50%);filter:saturate(1.32) contrast(1.12) brightness(1.05)}
+.photo-compare-preview .preview-treated{clip-path:inset(0 0 0 50%);filter:none}
 .photo-compare-preview:after{content:'';position:absolute;top:0;bottom:0;width:2px;background:white;left:50%}
 .photo-compare-preview span{position:absolute;bottom:10px;left:10px;background:#0f294bca;color:#fff;padding:4px 8px;font-size:.74rem;border-radius:20px}
 .photo-compare-preview span:last-child{left:auto;right:10px}
@@ -410,7 +410,7 @@ body.demo-open{overflow:hidden}
 .demo-services-list details p{color:#4b6786;font-size:.9rem}
 .compare-frame{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1.6;background:#a2bbd3}
 .compare-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.compare-frame .treated{filter:saturate(1.32) contrast(1.12) brightness(1.05);clip-path:inset(0 0 0 var(--split,50%))}
+.compare-frame .treated{filter:none;clip-path:inset(0 0 0 var(--split,50%))}
 .compare-line{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#fff}
 .compare-line:after{content:'↔';width:34px;height:34px;border-radius:50%;background:#fff;color:#315e9c;display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
 .compare-caption{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:.86rem;color:var(--muted)}
@@ -470,7 +470,7 @@ body.demo-open{overflow:hidden}
 .photo-side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
 .photo-side-by-side figure{min-width:0}
 .photo-side-by-side .example-photo{background-size:cover;background-position:center;aspect-ratio:1.25;border-radius:10px;background-color:var(--light)}
-.photo-side-by-side .preview-treated{filter:saturate(1.32) contrast(1.12) brightness(1.05)}
+.photo-side-by-side .preview-treated{filter:none}
 .photo-side-by-side figcaption{font-size:.8rem;color:var(--muted);margin-top:7px}
 .review-section{background:var(--paper)}
 .review-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
@@ -676,7 +676,7 @@ nav .nav-secondary{display:none}
 
 /* A touch of light and movement, while retaining the original visual identity. */
 .landscape-open{position:relative;display:block;width:100%;max-width:1000px;margin:0 auto;padding:0;border:0;border-radius:12px;background:transparent;cursor:zoom-in;overflow:hidden;line-height:0}
-.landscape .landscape-open img{width:100%;height:auto;max-height:none;aspect-ratio:4/3;object-fit:contain;filter:brightness(1.12) contrast(1.025) saturate(1.02);transition:transform .45s ease}
+.landscape .landscape-open img{width:100%;height:auto;max-height:none;aspect-ratio:4/3;object-fit:contain;filter:none;transition:transform .45s ease}
 .landscape-open:hover img{transform:scale(1.012)}
 .photo-enlarge-label{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;background:#10294cdb;color:#fff;border:1px solid #ffffff60;border-radius:30px;padding:9px 13px;font-size:.83rem;line-height:1.3;font-weight:700;box-shadow:0 5px 15px #101c3640}
 .landscape figcaption{max-width:1000px;margin:0 auto}
@@ -684,11 +684,11 @@ nav .nav-secondary{display:none}
 .photo-lightbox::backdrop{background:#0a1829d9;backdrop-filter:blur(4px)}
 .lightbox-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding:3px 4px;color:#dce9f7;font-size:.9rem}
 .lightbox-close{color:#fff;background:#ffffff16;border:1px solid #ffffff45;border-radius:50%;width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:1.5rem;line-height:1}
-.photo-lightbox img{display:block;width:100%;height:auto;max-height:calc(100dvh - 100px);object-fit:contain;filter:brightness(1.12) contrast(1.025) saturate(1.02);border-radius:8px}
+.photo-lightbox img{display:block;width:100%;height:auto;max-height:calc(100dvh - 100px);object-fit:contain;filter:none;border-radius:8px}
 .photo-compare-interactive{min-width:0;width:100%}
 .compare-frame{aspect-ratio:1.65;touch-action:none;cursor:ew-resize}
 .compare-frame .example-photo{position:absolute;inset:0;background-position:center;background-size:cover}
-.compare-frame .treated{filter:brightness(1.13) contrast(1.06) saturate(1.12)}
+.compare-frame .treated{filter:none}
 .compare-frame .compare-line{pointer-events:none}
 .compare-slider{width:100%;cursor:ew-resize;min-height:22px}
 .compare-slider:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
@@ -752,6 +752,22 @@ h1 em,h2 em,.motion-feature h3 em{font-family:var(--serif);font-weight:400;lette
 #duvidas .sectionhead h2 em{padding-right:.18em}
 @media(max-width:540px){#duvidas .faq summary{padding-right:45px}}
 [data-theme=dark] .sectionhead h2 em,[data-theme=dark] .hero h1 em.hero-shine{color:#b0cef2}
+/* A delicada identidade azul também no cursor, apenas em computadores. */
+@media (hover:hover) and (pointer:fine){
+ html,body{cursor:url("assets/cursor-azul.png") 3 2,auto}
+ a,button,summary,[role="button"],input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],select{cursor:url("assets/cursor-azul-link.png") 3 2,pointer!important}
+ input:not([type]),input[type="text"],input[type="email"],input[type="number"],input[type="search"],textarea,[contenteditable="true"]{cursor:text!important}
+ input[type="range"],.compare-frame{cursor:ew-resize!important}
+ button:disabled,input:disabled{cursor:not-allowed!important}
+ video{cursor:auto}
+}
+.cm-click-spark{position:fixed;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none;z-index:2147483646}
+.cm-click-spark::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border:1.5px solid #80acd9;border-radius:50%;animation:cm-click-ring .52s ease-out both}
+.cm-click-spark::after{content:"✦";position:absolute;left:0;top:0;font-size:13px;line-height:1;color:#80acd9;text-shadow:0 0 5px #d9edff;animation:cm-click-star .62s ease-out both}
+@keyframes cm-click-ring{0%{transform:translate(-50%,-50%) scale(.25);opacity:.72}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+@keyframes cm-click-star{0%{transform:translate(4px,-5px) scale(.35);opacity:0}25%{opacity:.9}100%{transform:translate(12px,-22px) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cm-click-spark{display:none}}
+
 </style></head>
 <body><header><div class="wrap navrow"><a href="#inicio" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><nav id="nav" aria-label="Navegação"><a href="#sobre">Sobre mim</a><a href="#possibilidades">O que eu faço</a><a href="#exemplos">Meu trabalho</a><a href="valores.html">Serviços e valores</a><a href="#avaliacoes">Avaliações</a><a class="nav-secondary" href="#atuacao">Áreas criativas</a><a class="nav-secondary" href="#fotografia">Fotografia</a><a class="nav-secondary" href="#formacao">Formação</a><a class="nav-secondary" href="valores.html#orcamento">Orçamento</a><a href="#contato">Contato</a></nav><div class="tools"><button class="iconbtn" id="theme" aria-label="Ativar modo escuro" title="Alternar tema">☾</button><button class="iconbtn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></div></header>
 <main id="inicio"><section class="wrap hero"><div><span class="eyebrow">Portfólio criativo</span><h1><span class="hero-word">Oi, prazer.</span><br><span class="hero-word">Eu sou</span><br><em class="hero-word hero-shine">Camille.</em></h1><p class="fullname">Camille Martins de Almeida</p><p class="lead">Estudante de Publicidade e Propaganda, apaixonada por fotografia e comunicação. Crio sites, catálogos, portfólios, materiais criativos e experiências digitais personalizadas para conectar pessoas e marcas.</p><div class="actions"><a href="valores.html" class="button">Conheça meus serviços e valores</a><a class="under" href="#exemplos">Ver meu trabalho</a></div></div><div class="heroart" role="img" aria-label="Composição gráfica azul com a inicial C e referências a fotografia e criação visual"><div class="creative-orbit orbit-one"></div><div class="creative-orbit orbit-two"></div><div class="poster-shape"><div class="poster-lines"></div><span class="poster-letter">C</span><span class="poster-star" aria-hidden="true">✧</span><span class="poster-name">camille martins<br>de almeida</span></div><div class="creative-label label-photo"><span class="label-icon" aria-hidden="true">◉</span><span>Fotografia<small>&amp; olhar criativo</small></span></div><div class="creative-label label-creative"><span aria-hidden="true">✳</span> Publicidade &amp; criação</div><span class="small-spark" aria-hidden="true">✦</span></div></section>
@@ -778,7 +794,7 @@ h1 em,h2 em,.motion-feature h3 em{font-family:var(--serif);font-weight:400;lette
 </div>
 <div class="motion-feature"><div><span class="eyebrow">Edição de vídeo &amp; movimento</span><h3>Não é só imagem. <em>É movimento.</em></h3><p>Um pequeno filme publicitário demonstrativo com ilustrações minimalistas, textos animados e transições suaves. Aperte o play para assistir.</p><a class="service-demo" href="modelos.html?tipo=premium#video">Ver no catálogo premium</a></div><figure><video controls playsinline preload="none" poster="assets/nuvem-capa-final.jpg" aria-label="Vídeo demonstrativo da coleção Nuvem"><source src="assets/nuvem-filme-final.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="assets/nuvem-filme-final.mp4">Abrir o vídeo</a>.</video><figcaption>Filme ilustrado · 13 segundos · sem áudio</figcaption></figure></div>
 <div class="other-work"><article><span class="offer-symbol" aria-hidden="true">Aa</span><h3>Portfólio profissional</h3><p>Apresente seu estilo, projetos e trajetória em uma página personalizada.</p><a class="service-demo" href="modelos.html?tipo=portfolio">Ver portfólio conceitual</a></article><article><span class="offer-symbol" aria-hidden="true">◫</span><h3>Site comercial</h3><p>Uma apresentação de sua marca, com serviços e contato em um formato claro.</p><a class="service-demo" href="modelos.html?tipo=comercial">Ver site demonstrativo</a></article></div>
-<div class="photo-example simpler-photo" id="exemplo-foto"><div><h3>Tratamento de fotografia</h3><p>Uma comparação direta usando uma foto autoral: a imagem original e uma simulação de cor e contraste. Cada edição real é ajustada de acordo com a necessidade do cliente.</p><a class="service-demo" href="valores.html#orcamento">Solicitar edição</a></div><div class="photo-compare-interactive"><div class="compare-frame" id="photoCompare" style="--split:50%" aria-hidden="true"><div class="example-photo"></div><div class="example-photo treated"></div><span class="compare-line"></span></div><div class="compare-caption"><span>Original</span><span>Tratamento</span></div><input type="range" min="0" max="100" value="50" class="compare-slider" id="photoCompareSlider" aria-label="Comparar foto original e tratada"><p class="compare-help">Arraste a barra ou o círculo para ver a diferença.</p></div></div>
+<div class="photo-example simpler-photo" id="exemplo-foto"><div><h3>Tratamento de fotografia</h3><p>Uma comparação direta usando uma foto autoral: a imagem original e um tratamento leve de luminosidade e nitidez. Cada edição real é ajustada de acordo com a necessidade do cliente.</p><a class="service-demo" href="valores.html#orcamento">Solicitar edição</a></div><div class="photo-compare-interactive"><div class="compare-frame" id="photoCompare" style="--split:50%" aria-hidden="true"><div class="example-photo"></div><div class="example-photo treated"></div><span class="compare-line"></span></div><div class="compare-caption"><span>Original</span><span>Tratamento</span></div><input type="range" min="0" max="100" value="50" class="compare-slider" id="photoCompareSlider" aria-label="Comparar foto original e tratada"><p class="compare-help">Arraste a barra ou o círculo para ver a diferença.</p></div></div>
 </div></section>
 <section class="gift-section wrap" aria-labelledby="giftTitle"><div class="gift-card" id="welcomeGift"><div class="gift-copy"><span class="eyebrow">Um presente para você</span><h2 id="giftTitle">Gostou do que viu? <em>Tenho uma surpresa.</em></h2><p>Abra a caixinha e descubra um carinho especial para o seu primeiro projeto comigo.</p><button class="button gift-trigger" id="giftOpen" type="button" aria-controls="giftReward" aria-expanded="false">Abrir meu presente <span aria-hidden="true">✧</span></button><div class="gift-reward" id="giftReward" hidden aria-live="polite"><strong>R$ 20 de desconto!</strong><p>No seu primeiro projeto. Apresente este código na hora de solicitar seu orçamento.</p><span class="gift-code">PRIMEIRO20</span><br><a class="button" target="_blank" rel="noopener noreferrer" href="https://wa.me/5527999373101?text=Ol%C3%A1%2C%20Camille%21%20Abri%20a%20caixinha%20do%20seu%20portf%C3%B3lio%20e%20quero%20resgatar%20R%24%2020%20de%20desconto%20no%20meu%20primeiro%20projeto.%20C%C3%B3digo%3A%20PRIMEIRO20.">Resgatar pelo WhatsApp</a></div></div><div class="gift-visual"><button id="giftBox" class="gift-box-button" type="button" aria-label="Abrir a caixa de presente" aria-controls="giftReward" aria-expanded="false"><span class="gift-halo"></span><span class="gift-star one" aria-hidden="true">✧</span><span class="gift-star two" aria-hidden="true">✦</span><span class="gift-star three" aria-hidden="true">✧</span><span class="gift-base"></span><span class="gift-lid"></span><span class="gift-bow"><i></i></span></button><div class="gift-glitter" id="giftGlitter" aria-hidden="true"></div></div></div></section>
 <section class="tint block" id="atuacao"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Áreas criativas</span><h2>O que podemos <em>criar juntos.</em></h2><p>Possibilidades para pessoas e marcas que querem explorar novas formas de se comunicar. Cada proposta pode ser adaptada ao objetivo da colaboração.</p></div><div class="skills">
@@ -787,7 +803,7 @@ h1 em,h2 em,.motion-feature h3 em{font-family:var(--serif);font-weight:400;lette
 <article class="skill"><div class="symbol" aria-hidden="true">◫</div><div><h3>Conceito &amp; identidade visual</h3><p>Exploração de referências, paletas, tipografia e estilos para encontrar uma linguagem visual alinhada à personalidade de uma marca.</p><div class="tagrow"><span class="tag">Referências</span><span class="tag">Moodboards</span><span class="tag">Direção criativa</span></div></div></article>
 <article class="skill"><div class="symbol" aria-hidden="true">✳</div><div><h3>Comunicação publicitária</h3><p>Pesquisa de público, desenvolvimento de ideias e exploração de mensagens para campanhas e ações de comunicação.</p><div class="tagrow"><span class="tag">Conceito</span><span class="tag">Público</span><span class="tag">Campanhas</span></div></div></article>
 </div></div></section>
-<section class="photo-block block" id="fotografia"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Fotografia autoral</span><h2>O mundo pelo <em>meu olhar.</em></h2><p>Gosto de fotografar aquilo que muitas vezes passa despercebido. O céu, os galhos, as cores e os detalhes que fazem de um instante uma lembrança.</p></div><figure class="landscape"><button type="button" class="landscape-open" id="enlargeLandscape" aria-label="Ampliar fotografia autoral"><img loading="lazy" decoding="async" src="assets/camille-paisagem-original.webp" alt="Fotografia autoral de uma árvore e fios elétricos sobre um céu azul" width="2048" height="1536"><span class="photo-enlarge-label"><span aria-hidden="true">⤢</span> Ampliar foto</span></button><figcaption><span class="photo-credit">Fotografia de Camille Martins de Almeida</span><span class="photo-category">Natureza e cotidiano</span></figcaption></figure><div class="photo-text"><h3>Entre o céu e os detalhes.</h3><p>Encontro inspiração na relação entre natureza e cidade, na textura das imagens e no modo como a luz muda a percepção de uma cena. É um olhar que também levo para a comunicação visual.</p></div><div class="photo-specialties"><h3>Minha experiência com fotografia</h3><div class="specialty-grid"><article><h4>Gastronomia</h4><p>Comidas, texturas e detalhes que valorizam a apresentação dos pratos.</p></article><article><h4>Animais</h4><p>Registros espontâneos, expressões e momentos de conexão com os animais.</p></article><article><h4>Paisagens</h4><p>Natureza, céu, luz natural e diferentes atmosferas.</p></article><article><h4>Locais e ambientes</h4><p>Espaços, arquitetura e cenas do cotidiano que revelam a identidade de um lugar.</p></article></div></div></div></section>
+<section class="photo-block block" id="fotografia"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Fotografia autoral</span><h2>O mundo pelo <em>meu olhar.</em></h2><p>Gosto de fotografar aquilo que muitas vezes passa despercebido. O céu, os galhos, as cores e os detalhes que fazem de um instante uma lembrança.</p></div><figure class="landscape"><button type="button" class="landscape-open" id="enlargeLandscape" aria-label="Ampliar fotografia autoral"><img loading="lazy" decoding="async" src="assets/camille-paisagem-tratada.webp" data-original="assets/camille-paisagem-original.webp" alt="Fotografia autoral de uma árvore e fios elétricos sobre um céu azul" width="2048" height="1536"><span class="photo-enlarge-label"><span aria-hidden="true">⤢</span> Ampliar foto</span></button><figcaption><span class="photo-credit">Fotografia de Camille Martins de Almeida</span><span class="photo-category">Natureza e cotidiano</span></figcaption></figure><div class="photo-text"><h3>Entre o céu e os detalhes.</h3><p>Encontro inspiração na relação entre natureza e cidade, na textura das imagens e no modo como a luz muda a percepção de uma cena. É um olhar que também levo para a comunicação visual.</p></div><div class="photo-specialties"><h3>Minha experiência com fotografia</h3><div class="specialty-grid"><article><h4>Gastronomia</h4><p>Comidas, texturas e detalhes que valorizam a apresentação dos pratos.</p></article><article><h4>Animais</h4><p>Registros espontâneos, expressões e momentos de conexão com os animais.</p></article><article><h4>Paisagens</h4><p>Natureza, céu, luz natural e diferentes atmosferas.</p></article><article><h4>Locais e ambientes</h4><p>Espaços, arquitetura e cenas do cotidiano que revelam a identidade de um lugar.</p></article></div></div></div></section>
 <section class="block" id="processo"><div class="wrap process"><div class="sectionhead"><span class="eyebrow">Como penso a criação</span><h2>Da ideia à <em>mensagem.</em></h2><p>Uma forma de desenvolver cada colaboração com organização, criatividade e propósito.</p></div><div class="steps"><article class="step"><span class="n">01</span><div><h3>Entender</h3><p>Conversar sobre o objetivo, conhecer o público e descobrir o que precisa ser comunicado.</p></div></article><article class="step"><span class="n">02</span><div><h3>Pesquisar</h3><p>Organizar referências visuais, observar possibilidades e conectar ideias à identidade da marca.</p></div></article><article class="step"><span class="n">03</span><div><h3>Experimentar</h3><p>Explorar linguagens, palavras, cores e caminhos criativos até encontrar uma direção que faça sentido.</p></div></article><article class="step"><span class="n">04</span><div><h3>Refinar</h3><p>Trocar ideias, ouvir feedback e ajustar a proposta para que a comunicação final tenha clareza e personalidade.</p></div></article></div></div></section>
 <section class="tint block" id="formacao"><div class="wrap">
 <div class="sectionhead"><span class="eyebrow">Formação &amp; repertório</span><h2>Curiosidade que vira <em>conhecimento.</em></h2><p>Minha formação reúne comunicação, estratégia, expressão artística e fotografia. Conheça as áreas que fazem parte do meu repertório criativo.</p></div>
@@ -864,11 +880,12 @@ if('IntersectionObserver' in window){
  for(const link of links){const target=document.querySelector(link.hash);if(target)navObserver.observe(target);}
 }
 
-const originalPhoto=document.querySelector('.landscape img').getAttribute('src');
-function applyExamplePhotos(root=document){root.querySelectorAll('.example-photo').forEach(el=>el.style.backgroundImage='url("'+originalPhoto+'")')}
+const landscapeImage=document.querySelector('.landscape img');
+const originalPhoto=landscapeImage.dataset.original;
+const treatedPhoto=landscapeImage.getAttribute('src');
+function applyExamplePhotos(root=document){root.querySelectorAll('.example-photo').forEach(el=>el.style.backgroundImage='url("'+(el.classList.contains('treated')?treatedPhoto:originalPhoto)+'")')}
 applyExamplePhotos();
-// Compare interaction uses the original photo on both sides.
-// Brightness adjustment is only on the authorial gallery and enlarged view.
+// Comparação real: fotografia original e versão com tratamento leve.
 const compareFrame=document.getElementById('photoCompare'),compareSlider=document.getElementById('photoCompareSlider');
 function updateComparison(value){compareSlider.value=Math.max(0,Math.min(100,Number(value)));compareFrame.style.setProperty('--split',compareSlider.value+'%');compareSlider.setAttribute('aria-valuetext',compareSlider.value+'% imagem original');}
 compareSlider.addEventListener('input',()=>updateComparison(compareSlider.value));
@@ -877,7 +894,7 @@ compareFrame.addEventListener('pointerdown',e=>{compareFrame.setPointerCapture(e
 compareFrame.addEventListener('pointermove',e=>{if(compareFrame.hasPointerCapture(e.pointerId))comparePointer(e)});
 updateComparison(50);
 const landscapeDialog=document.getElementById('landscapeDialog'),enlargeLandscape=document.getElementById('enlargeLandscape'),enlargedPhoto=document.getElementById('enlargedPhoto');
-enlargeLandscape.addEventListener('click',()=>{enlargedPhoto.src=originalPhoto;landscapeDialog.showModal()});
+enlargeLandscape.addEventListener('click',()=>{enlargedPhoto.src=treatedPhoto;landscapeDialog.showModal()});
 document.getElementById('closeLandscape').addEventListener('click',()=>landscapeDialog.close());
 landscapeDialog.addEventListener('click',e=>{if(e.target===landscapeDialog)landscapeDialog.close()});
 landscapeDialog.addEventListener('close',()=>enlargeLandscape.focus({preventScroll:true}));
@@ -916,5 +933,17 @@ function openWelcomeGift(){
  giftReward.querySelector('a').focus({preventScroll:true});
 }
 giftOpen.addEventListener('click',openWelcomeGift);giftBox.addEventListener('click',openWelcomeGift);
+
+;(()=>{
+ const fine=matchMedia('(hover: hover) and (pointer: fine)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('pointerdown',e=>{
+   if(!fine.matches||reduced.matches||e.pointerType!=='mouse'||e.button!==0)return;
+   if(!(e.target instanceof Element)||e.target.closest('input,textarea,select,video,[contenteditable="true"],.compare-frame'))return;
+   const spark=document.createElement('span');
+   spark.className='cm-click-spark';spark.setAttribute('aria-hidden','true');
+   spark.style.setProperty('--x',e.clientX+'px');spark.style.setProperty('--y',e.clientY+'px');
+   document.body.append(spark);setTimeout(()=>spark.remove(),700);
+ },{passive:true});
+})();
 
 </script></body></html>

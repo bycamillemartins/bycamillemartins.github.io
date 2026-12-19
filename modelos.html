@@ -77,6 +77,22 @@
 
 .intro h1,.interactive-copy h2,.premium-copy h2,.commercial-hero h2,.portfolio-hero h2,.film-section h3,.gallery-header h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.05em;line-height:1.1;overflow:visible}
 .intro h1 em,.interactive-copy h2 em,.premium-copy h2 em,.commercial-hero h2 em,.portfolio-hero h2 em,.film-section h3 em,.gallery-header h3 em{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.11;padding-right:.09em;overflow:visible}
+/* A delicada identidade azul também no cursor, apenas em computadores. */
+@media (hover:hover) and (pointer:fine){
+ html,body{cursor:url("assets/cursor-azul.png") 3 2,auto}
+ a,button,summary,[role="button"],input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],select{cursor:url("assets/cursor-azul-link.png") 3 2,pointer!important}
+ input:not([type]),input[type="text"],input[type="email"],input[type="number"],input[type="search"],textarea,[contenteditable="true"]{cursor:text!important}
+ input[type="range"],.compare-frame{cursor:ew-resize!important}
+ button:disabled,input:disabled{cursor:not-allowed!important}
+ video{cursor:auto}
+}
+.cm-click-spark{position:fixed;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none;z-index:2147483646}
+.cm-click-spark::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border:1.5px solid #80acd9;border-radius:50%;animation:cm-click-ring .52s ease-out both}
+.cm-click-spark::after{content:"✦";position:absolute;left:0;top:0;font-size:13px;line-height:1;color:#80acd9;text-shadow:0 0 5px #d9edff;animation:cm-click-star .62s ease-out both}
+@keyframes cm-click-ring{0%{transform:translate(-50%,-50%) scale(.25);opacity:.72}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+@keyframes cm-click-star{0%{transform:translate(4px,-5px) scale(.35);opacity:0}25%{opacity:.9}100%{transform:translate(12px,-22px) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cm-click-spark{display:none}}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a href="./" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><div class="backlinks"><a href="./#exemplos">Portfólio</a><a href="valores.html">Serviços e valores</a></div></div></header>
 <div class="demobar"><div class="wrap"><p><strong>Projeto demonstrativo.</strong> A marca Nuvem e os produtos são ilustrativos, com ilustrações de produto e um filme conceitual criados para o exemplo. Não são vendas reais.</p></div></div>
@@ -171,4 +187,16 @@ document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()
 $('searchProducts').addEventListener('input',renderProducts);renderProducts();updateSelection();
 const gallery=[['campanha','A coleção Nuvem'],['aurora','Vela Aurora · cerâmica branca'],['brisa','Difusor Brisa · presentes']];
 document.querySelectorAll('[data-gallery]').forEach(btn=>btn.addEventListener('click',()=>{const [path,caption]=gallery[Number(btn.dataset.gallery)];const old=$('galleryPhoto');const img=picture(path,caption);img.id='galleryPhoto';img.classList.add('gallery-fade');old.replaceWith(img);$('galleryCaption').textContent=caption;document.querySelectorAll('[data-gallery]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))}));
+;(()=>{
+ const fine=matchMedia('(hover: hover) and (pointer: fine)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('pointerdown',e=>{
+   if(!fine.matches||reduced.matches||e.pointerType!=='mouse'||e.button!==0)return;
+   if(!(e.target instanceof Element)||e.target.closest('input,textarea,select,video,[contenteditable="true"],.compare-frame'))return;
+   const spark=document.createElement('span');
+   spark.className='cm-click-spark';spark.setAttribute('aria-hidden','true');
+   spark.style.setProperty('--x',e.clientX+'px');spark.style.setProperty('--y',e.clientY+'px');
+   document.body.append(spark);setTimeout(()=>spark.remove(),700);
+ },{passive:true});
+})();
+
 </script></body></html>
