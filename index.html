@@ -560,8 +560,111 @@ body.demo-open{overflow:hidden}
 .price-page .services-block{padding-top:30px!important}
 .price-page .footer{margin-top:20px}
 
+
+/* Refinamento: tons claros, menu sem quebrar as palavras e rodapé com espaço. */
+:root:not([data-theme=dark]){--paper:#f4f7fb;--light:#e7eef8;--line:#d0deee;--card:#fcfdff;--blue:#385d8b;--ink:#192d49;--muted:#526781;--bg-a:#f2f6fc;--bg-b:#e1eaf6;--bg-c:#ebf2fa;--section-a:#eff4fa;--section-b:#e1ebf7;--header-a:#f7f9fc;--header-b:#edf3fa}
+header,nav.open{background:linear-gradient(105deg,var(--header-a),var(--header-b))}
+header::after{height:2px;opacity:.65}
+.navrow{min-height:82px;gap:15px}
+.navrow>.logo,.navrow>.tools{flex:none}
+nav{font-size:.81rem;gap:5px;align-items:center}
+nav a{white-space:nowrap;display:block;padding:9px 11px;border:0;border-radius:9px;line-height:1.4;transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible,nav a[aria-current="location"]{background:var(--light);color:var(--blue);box-shadow:none}
+nav .nav-secondary{display:none}
+@media(min-width:1081px){.menu{display:none}nav,nav.open{display:flex;position:static;flex-direction:row;align-items:center;gap:3px;background:none;border:0;padding:0}nav a{padding:8px 9px;border:0}.navrow{width:min(1240px,calc(100% - 48px))}}
+@media(max-width:1080px){.navrow{min-height:73px}.menu{display:grid}nav,nav.open{position:absolute;top:100%;left:0;right:0;padding:15px 22px 21px;gap:7px;align-items:stretch;flex-direction:column;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #14243e12;max-height:calc(100dvh - 76px);overflow:auto}nav{display:none}nav.open{display:flex}nav a,nav .nav-secondary{display:block;padding:11px 13px;border:0;border-radius:9px;white-space:normal;font-size:.93rem}nav a:hover{background:var(--light)}}
+@media(min-width:601px) and (max-width:1080px){nav.open{display:grid;grid-template-columns:1fr 1fr;padding-inline:40px}}
+.footer{display:grid;grid-template-columns: minmax(110px,1fr) minmax(0,2.5fr) minmax(130px,1fr);grid-template-areas:"logo note back" "copyright copyright copyright";gap:20px 24px;align-items:center;padding:33px 0 100px;overflow:visible}
+.footer .logo{grid-area:logo;line-height:1.25}
+.footer-note{grid-area:note;text-align:center;white-space:normal;overflow:visible;min-width:0;max-width:none;padding:7px 8px;font:italic 1.08rem/1.65 var(--serif)}
+.footer>span{grid-area:copyright;text-align:center;white-space:normal}
+.footer>a:last-child{grid-area:back;justify-self:end;white-space:nowrap;padding-block:4px}
+@media(max-width:700px){.footer{grid-template-columns:1fr auto;grid-template-areas:"logo back" "note note" "copyright copyright";gap:12px;padding-bottom:96px}.footer-note{text-align:left;padding:3px 0}.footer>span{text-align:left}.footer>a:last-child{font-size:.77rem;white-space:normal}}
+/* Gentle, repeated motion only while visible. */
+@media(prefers-reduced-motion:no-preference){
+.sectionhead.in-view h2 em,.contactcard h2.in-view em{animation:word-glimmer 5.8s ease-in-out infinite}
+@keyframes word-glimmer{0%,68%,100%{text-shadow:0 0 0 transparent}82%{text-shadow:0 0 15px #83b5f58c,0 0 4px #91bbe8a0}}
+.offer-card,.showcase-card,.skill,.course-card,.other-work article,.service-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover){.offer-card:hover,.showcase-card:hover,.skill:hover,.course-card:hover,.other-work article:hover,.service-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #3c62851a;border-color:var(--blue)}}
+.offer-symbol{transition:transform .25s ease}
+.offer-card:hover .offer-symbol{transform:rotate(-7deg) scale(1.06)}
+.button,.service-demo,.service-action{transition:transform .22s,background .22s,box-shadow .22s}
+.button:hover,.service-demo:hover,.service-action:hover{box-shadow:0 7px 20px #416c9b27}
+}
+
+/* Ilustrações originais de produtos, sem fotografias artificiais. */
+.nuvem-art{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;aspect-ratio:1;background:linear-gradient(150deg,#fff 7%,#f1f5fa 55%,#dfe9f5 100%);color:#47617d;container-type:inline-size}
+.nuvem-art:before{content:"";position:absolute;inset:75% 8% 6%;background:radial-gradient(ellipse,#7694ae29,transparent 67%);filter:blur(4px);z-index:-1}
+.nuvem-art .art-jar{position:absolute;width:34%;height:48%;left:33%;top:31%;border-radius:0 0 14% 14%;background:linear-gradient(90deg,#dfe7f0,#fafcff 28%,#f1f5f8 70%,#d4e0ec);border:1px solid #c9d5e3;box-shadow:5px 9px 15px #1d36571a}
+.nuvem-art .art-jar:before{content:"";position:absolute;left:-1px;width:calc(100% + 2px);height:18%;top:-9%;border-radius:50%;background:#ecedf0;border:2px solid #fff}
+.nuvem-art .art-jar:after{content:"";position:absolute;width:2%;height:7%;top:-6%;left:50%;border-radius:3px;background:#667483}
+.nuvem-art .art-paper{position:absolute;display:grid;place-items:center;left:12%;right:12%;top:33%;bottom:16%;background:#fff9;border:1px solid #fff8;white-space:nowrap;letter-spacing:.12em;font:italic 400 clamp(3px,4.1cqw,14px)/1 Georgia,serif;color:#526d8b}
+.nuvem-art .art-bottle{position:absolute;left:34%;top:48%;width:32%;height:32%;border-radius:10% 10% 15% 15%;background:linear-gradient(90deg,#c4d9ea,#e2eef7 45%,#c3d6e8);border:1px solid #aebfd2;box-shadow:6px 9px 15px #19355219}
+.nuvem-art .art-bottle:before{content:"";position:absolute;left:36%;top:-17%;width:28%;height:20%;border-radius:3px 3px 0 0;background:#a0b6cc;box-shadow:inset 4px 0 #dbe7f0}
+.nuvem-art .art-bottle .art-paper{top:23%;bottom:19%}
+.nuvem-art .art-sticks{position:absolute;left:50%;top:0;height:0;width:1px}
+.nuvem-art .art-sticks i{position:absolute;left:0;bottom:0;width:1.6px;height:24cqw;background:#9cabb8;border-radius:4px;transform-origin:center bottom;transform:rotate(-18deg)}
+.nuvem-art .art-sticks i:nth-child(2){transform:rotate(-7deg);height:28cqw}
+.nuvem-art .art-sticks i:nth-child(3){transform:rotate(8deg);height:26cqw}
+.nuvem-art .art-sticks i:nth-child(4){transform:rotate(19deg);height:24cqw}
+.nuvem-art .art-box{position:absolute;width:34%;height:55%;top:22%;left:36%;border-radius:2%;background:linear-gradient(120deg,#fafbff 0%,#e0e8f2 96%);border:1px solid #d1dce8;box-shadow:6px 11px 16px #19355215}
+.nuvem-art .art-box .art-paper{top:36%;bottom:42%;background:#fff}
+.nuvem-art.campanha .art-box{left:38%;width:24%;height:54%;top:22%}
+.nuvem-art.campanha .art-jar{left:19%;width:30%;height:37%;top:46%}
+.nuvem-art.campanha .art-bottle{left:60%;width:23%;height:31%;top:52%}
+.nuvem-art.campanha .art-paper{font-size:clamp(3px,2.6cqw,12px)}
+.nuvem-art.aurora .art-box,.nuvem-art.aurora .art-bottle,.nuvem-art.brisa .art-jar,.nuvem-art.brisa .art-box{display:none}
+
+.window-simple .nuvem-art{aspect-ratio:1;border-radius:4px}
+.window-products .nuvem-art{aspect-ratio:1.28;border-radius:3px}
+.window-premium>.nuvem-art{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
+.window-premium>.nuvem-art.campanha .art-jar{left:53%;width:19%;top:47%;height:39%}
+.window-premium>.nuvem-art.campanha .art-bottle{left:78%;width:14%;top:50%;height:36%}
+.window-premium>.nuvem-art.campanha .art-box{left:68%;width:16%}
+.window-premium>div:not(.nuvem-art){z-index:2;position:absolute;left:9px;top:14%;max-width:63%}
+.window-premium>.nuvem-art{max-width:none;left:0;top:0;z-index:0}.window-premium>.nuvem-art span{display:block;margin:0;font-size:inherit}.window-premium>.nuvem-art .art-paper{display:grid;font-size:clamp(3px,2.6cqw,8px);font-weight:400;letter-spacing:.12em}
+
+/* Presente de boas-vindas */
+.gift-section{padding:0 0 36px}
+.gift-card{isolation:isolate;position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;overflow:hidden;padding:clamp(24px,5vw,55px);border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 85% 40%,#a7c7ec35,transparent 55%),var(--card);box-shadow:0 18px 47px #355b820d}
+.gift-copy{position:relative;z-index:2}
+.gift-copy h2{font-size:clamp(2.2rem,4.5vw,3.85rem);letter-spacing:-.065em;margin:0 0 12px}
+.gift-copy p{color:var(--muted);max-width:480px}
+.gift-copy .eyebrow{margin-bottom:10px}
+.gift-trigger{margin-top:22px;font:inherit;font-weight:700;cursor:pointer;gap:14px}
+.gift-trigger[hidden],.gift-reward[hidden]{display:none!important}
+.gift-visual{position:relative;min-width:0;display:grid;place-items:center;min-height:270px;perspective:900px}
+.gift-box-button{position:relative;width:240px;height:250px;max-width:100%;border:0;background:none;display:block;padding:0;isolation:isolate;cursor:pointer;transition:transform .3s ease}
+.gift-box-button:disabled{cursor:default}
+.gift-box-button:not(:disabled):hover{transform:translateY(-5px)}
+.gift-box-button:focus-visible{outline-offset:8px;border-radius:20px}
+.gift-base{position:absolute;left:13%;right:13%;height:47%;bottom:13%;border-radius:3px 3px 14px 14px;background:linear-gradient(110deg,#a5bedf,#718fb9 80%);box-shadow:0 16px 24px #203d6540,inset 0 0 0 1px #7b9dc5}
+.gift-base:after,.gift-lid:after{content:"";position:absolute;top:0;bottom:0;left:43%;width:15%;background:linear-gradient(90deg,#f1f5fe,#fff,#dfe9f8);box-shadow:1px 0 3px #425d8730}
+.gift-lid{position:absolute;top:34%;left:9%;right:9%;height:15%;border-radius:8px;background:linear-gradient(110deg,#bed3eb,#91afd3);box-shadow:0 5px 9px #213c6540;z-index:3;transition:transform .75s cubic-bezier(.16,.82,.24,1),opacity .6s}
+.gift-bow{position:absolute;width:105px;height:47px;top:17%;left:50%;transform:translateX(-50%);z-index:4;transition:transform .75s cubic-bezier(.16,.82,.24,1),opacity .6s}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;top:6px;width:45%;height:70%;border:9px solid #ecf3ff;box-shadow:0 2px 5px #36577c40;border-radius:60% 70% 13% 60%;transform:rotate(25deg)}
+.gift-bow:before{left:0}.gift-bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift-bow i{position:absolute;left:45%;width:14%;top:22px;height:17px;border-radius:5px;background:#fff;z-index:2}
+.gift-halo{position:absolute;width:88%;height:88%;border-radius:50%;border:1px solid var(--line);z-index:-1;box-shadow:inset 0 0 45px #b3d1ed20}
+.gift-star{position:absolute;color:var(--blue);font-size:1.4rem;line-height:1;opacity:.6}
+.gift-star.one{top:13%;left:14%}.gift-star.two{top:22%;right:10%;font-size:1.8rem}.gift-star.three{bottom:10%;right:7%;font-size:1rem}
+.gift-glitter{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.gift-glitter span{position:absolute;left:var(--x);top:65%;color:var(--spark);font-size:var(--size);opacity:0;animation:gift-spark 1.65s var(--delay) cubic-bezier(.14,.68,.38,1) both}
+.gift-card.opened .gift-lid{transform:translate(-12px,-90px) rotate(-12deg);opacity:.82}
+.gift-card.opened .gift-bow{transform:translate(calc(-50% - 12px),-90px) rotate(-12deg);opacity:.82}
+.gift-card.opened .gift-base{box-shadow:0 -12px 48px #96c8ff90,0 16px 24px #203d6540}
+.gift-reward{margin-top:20px;border-top:1px solid var(--line);padding-top:17px;position:relative;z-index:2}
+.gift-reward strong{display:block;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.055em;color:var(--blue);margin-bottom:8px}
+.gift-reward p{font-size:.94rem;margin-bottom:13px}
+.gift-reward .gift-code{display:inline-block;background:var(--light);border:1px dashed var(--blue);border-radius:8px;padding:7px 13px;letter-spacing:.1em;font-weight:bold;color:var(--blue);margin:0 0 12px}
+.gift-reward .button{display:inline-flex;justify-content:center}
+@keyframes gift-spark{0%{transform:translate(0,0) scale(.3);opacity:0}12%{opacity:1}78%{opacity:.85}100%{transform:translate(var(--dx),-260px) rotate(var(--rot)) scale(.65);opacity:0}}
+@keyframes gift-twinkle{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.14)}}
+@media(prefers-reduced-motion:no-preference){.gift-card.in-view:not(.opened) .gift-star{animation:gift-twinkle 3.4s ease-in-out infinite}.gift-card.in-view .gift-star.two{animation-delay:.65s}.gift-reward:not([hidden]){animation:soft-rise .6s ease-out both}}
+@media(max-width:700px){.gift-card{grid-template-columns:1fr;gap:14px;padding:24px}.gift-visual{grid-row:1;min-height:215px}.gift-box-button{height:215px;width:215px}.gift-section{padding-bottom:18px}.gift-copy h2{font-size:2.4rem}.gift-trigger,.gift-reward .button{width:100%}.gift-card.opened .gift-lid,.gift-card.opened .gift-bow{opacity:.76}}
+@media(prefers-reduced-motion:reduce){.gift-glitter{display:none}.gift-card *{animation:none!important;transition:none!important}}
 </style></head>
-<body><header><div class="wrap navrow"><a href="#inicio" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><nav id="nav" aria-label="Navegação"><a href="#possibilidades">O que eu faço</a><a href="valores.html">Serviços e valores</a><a href="#exemplos">Meu trabalho</a><a href="#avaliacoes">Avaliações</a><a href="valores.html#orcamento">Orçamento</a><a href="#sobre">Sobre mim</a><a href="#atuacao">Áreas criativas</a><a href="#fotografia">Fotografia</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav><div class="tools"><button class="iconbtn" id="theme" aria-label="Ativar modo escuro" title="Alternar tema">☾</button><button class="iconbtn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></div></header>
+<body><header><div class="wrap navrow"><a href="#inicio" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><nav id="nav" aria-label="Navegação"><a href="#sobre">Sobre mim</a><a href="#possibilidades">O que eu faço</a><a href="#exemplos">Meu trabalho</a><a href="valores.html">Serviços e valores</a><a href="#avaliacoes">Avaliações</a><a class="nav-secondary" href="#atuacao">Áreas criativas</a><a class="nav-secondary" href="#fotografia">Fotografia</a><a class="nav-secondary" href="#formacao">Formação</a><a class="nav-secondary" href="valores.html#orcamento">Orçamento</a><a href="#contato">Contato</a></nav><div class="tools"><button class="iconbtn" id="theme" aria-label="Ativar modo escuro" title="Alternar tema">☾</button><button class="iconbtn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></div></header>
 <main id="inicio"><section class="wrap hero"><div><span class="eyebrow">Portfólio criativo</span><h1><span class="hero-word">Oi, prazer.</span><br><span class="hero-word">Eu sou</span><br><em class="hero-word hero-shine">Camille.</em></h1><p class="fullname">Camille Martins de Almeida</p><p class="lead">Estudante de Publicidade e Propaganda, apaixonada por fotografia e comunicação. Crio sites, catálogos, portfólios, materiais criativos e experiências digitais personalizadas para conectar pessoas e marcas.</p><div class="actions"><a href="valores.html" class="button">Conheça meus serviços e valores</a><a class="under" href="#exemplos">Ver meu trabalho</a></div></div><div class="heroart" role="img" aria-label="Composição gráfica azul com a inicial C e referências a fotografia e criação visual"><div class="creative-orbit orbit-one"></div><div class="creative-orbit orbit-two"></div><div class="poster-shape"><div class="poster-lines"></div><span class="poster-letter">C</span><span class="poster-star" aria-hidden="true">✧</span><span class="poster-name">camille martins<br>de almeida</span></div><div class="creative-label label-photo"><span class="label-icon" aria-hidden="true">◉</span><span>Fotografia<small>&amp; olhar criativo</small></span></div><div class="creative-label label-creative"><span aria-hidden="true">✳</span> Publicidade &amp; criação</div><span class="small-spark" aria-hidden="true">✦</span></div></section>
 <div class="strip"><div class="wrap strip-inner"><span>Publicidade</span><i>✦</i><span>Fotografia</span><i>✦</i><span>Criação visual</span><i>✦</i><span>Comunicação</span></div></div>
 
@@ -576,12 +679,13 @@ body.demo-open{overflow:hidden}
 </div>
 <div class="offer-bottom"><div><strong>Tem uma ideia diferente?</strong><p>Posso conversar com você e criar uma proposta personalizada. Conheça os formatos de projeto e os valores na página de serviços.</p></div><a class="button" href="https://wa.me/5527999373101?text=Ol%C3%A1%2C%20Camille!%20Tenho%20uma%20ideia%20de%20projeto%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">Conversar sobre minha ideia</a><a class="service-demo" href="valores.html">Ver serviços e valores</a></div>
 </div></section>
+<section class="gift-section wrap" aria-labelledby="giftTitle"><div class="gift-card" id="welcomeGift"><div class="gift-copy"><span class="eyebrow">Um presente para você</span><h2 id="giftTitle">Gostou do que viu? <em>Tenho uma surpresa.</em></h2><p>Abra a caixinha e descubra um carinho especial para o seu primeiro projeto comigo.</p><button class="button gift-trigger" id="giftOpen" type="button" aria-controls="giftReward" aria-expanded="false">Abrir meu presente <span aria-hidden="true">✧</span></button><div class="gift-reward" id="giftReward" hidden aria-live="polite"><strong>R$ 20 de desconto!</strong><p>No seu primeiro projeto. Apresente este código na hora de solicitar seu orçamento.</p><span class="gift-code">PRIMEIRO20</span><br><a class="button" target="_blank" rel="noopener noreferrer" href="https://wa.me/5527999373101?text=Ol%C3%A1%2C%20Camille%21%20Abri%20a%20caixinha%20do%20seu%20portf%C3%B3lio%20e%20quero%20resgatar%20R%24%2020%20de%20desconto%20no%20meu%20primeiro%20projeto.%20C%C3%B3digo%3A%20PRIMEIRO20.">Resgatar pelo WhatsApp</a></div></div><div class="gift-visual"><button id="giftBox" class="gift-box-button" type="button" aria-label="Abrir a caixa de presente" aria-controls="giftReward" aria-expanded="false"><span class="gift-halo"></span><span class="gift-star one" aria-hidden="true">✧</span><span class="gift-star two" aria-hidden="true">✦</span><span class="gift-star three" aria-hidden="true">✧</span><span class="gift-base"></span><span class="gift-lid"></span><span class="gift-bow"><i></i></span></button><div class="gift-glitter" id="giftGlitter" aria-hidden="true"></div></div></div></section>
 <section class="tint block showcase-section" id="exemplos"><div class="wrap">
 <div class="sectionhead"><span class="eyebrow">Criação digital na prática</span><h2>Um mesmo produto, <em>três experiências.</em></h2><p>Explore os modelos abaixo para entender o que muda entre um catálogo simples, interativo e premium. São projetos demonstrativos com uma marca fictícia, não trabalhos de clientes.</p></div>
 <div class="showcase-grid">
-<article class="showcase-card"><a class="showcase-thumb thumb-simple" href="modelos.html?tipo=simples" aria-label="Abrir catálogo simples"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>CATÁLOGO</span></div><div class="window-simple"><img src="assets/nuvem-aurora.jpg" alt="Vela branca com acabamento azul"><div><b>Vela Aurora</b><span>Descrição · preço</span><i>Consultar</i></div></div><div class="window-simple second"><img src="assets/nuvem-brisa.jpg" alt="Difusor em vidro com caixa de presente"><div><b>Difusor Brisa</b><span>Descrição · preço</span><i>Consultar</i></div></div></div></a><div class="showcase-details"><h3>Catálogo digital simples</h3><p>Uma lista bonita e organizada de produtos, fotos, descrições e contato.</p><a href="modelos.html?tipo=simples" class="service-demo">Abrir exemplo simples</a></div></article>
-<article class="showcase-card"><a class="showcase-thumb thumb-interactive" href="modelos.html?tipo=interativo" aria-label="Abrir catálogo interativo"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>COLEÇÃO</span></div><div class="window-interact"><strong>Pequenos <em>rituais.</em></strong><div class="window-pills"><span>Todos</span><span>Velas</span><span>Aromas</span></div><div class="window-products"><div><img src="assets/nuvem-aurora.jpg" alt=""><b>Aurora</b><i>Selecionar +</i></div><div><img src="assets/nuvem-brisa.jpg" alt=""><b>Brisa</b><i>Selecionar +</i></div></div></div></div></a><div class="showcase-details"><h3>Catálogo digital interativo</h3><p>Busca, filtros, detalhes em tela, seleção de produtos e identidade visual personalizada.</p><a href="modelos.html?tipo=interativo" class="service-demo">Testar exemplo interativo</a></div></article>
-<article class="showcase-card premium-showcase"><a class="showcase-thumb thumb-premium" href="modelos.html?tipo=premium" aria-label="Abrir catálogo premium"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>ESTÚDIO</span></div><div class="window-premium"><img src="assets/nuvem-campanha.jpg" alt="Coleção de velas brancas em luz natural"><div><span>COLEÇÃO NUVEM</span><strong>O brilho <em>dos detalhes.</em></strong></div></div><div class="window-film"><span>▶</span> Filme da coleção</div></div></a><div class="showcase-details"><h3>Catálogo digital premium</h3><p>Animações de texto, palavras com brilho, vídeo real, galeria editorial e os recursos do interativo.</p><a href="modelos.html?tipo=premium" class="service-demo">Explorar exemplo premium</a></div></article>
+<article class="showcase-card"><a class="showcase-thumb thumb-simple" href="modelos.html?tipo=simples" aria-label="Abrir catálogo simples"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>CATÁLOGO</span></div><div class="window-simple"><div class="nuvem-art aurora" role="img" aria-label="Ilustração da vela Aurora"><span class="art-box"><span class="art-paper">NUVEM</span></span><span class="art-jar"><span class="art-paper">NUVEM</span></span><span class="art-bottle"><span class="art-sticks"><i></i><i></i><i></i><i></i></span><span class="art-paper">NUVEM</span></span></div><div><b>Vela Aurora</b><span>Descrição · preço</span><i>Consultar</i></div></div><div class="window-simple second"><div class="nuvem-art brisa" role="img" aria-label="Ilustração do difusor Brisa"><span class="art-box"><span class="art-paper">NUVEM</span></span><span class="art-jar"><span class="art-paper">NUVEM</span></span><span class="art-bottle"><span class="art-sticks"><i></i><i></i><i></i><i></i></span><span class="art-paper">NUVEM</span></span></div><div><b>Difusor Brisa</b><span>Descrição · preço</span><i>Consultar</i></div></div></div></a><div class="showcase-details"><h3>Catálogo digital simples</h3><p>Uma lista bonita e organizada de produtos, fotos, descrições e contato.</p><a href="modelos.html?tipo=simples" class="service-demo">Abrir exemplo simples</a></div></article>
+<article class="showcase-card"><a class="showcase-thumb thumb-interactive" href="modelos.html?tipo=interativo" aria-label="Abrir catálogo interativo"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>COLEÇÃO</span></div><div class="window-interact"><strong>Pequenos <em>rituais.</em></strong><div class="window-pills"><span>Todos</span><span>Velas</span><span>Aromas</span></div><div class="window-products"><div><div class="nuvem-art aurora" aria-hidden="true"><span class="art-box"><span class="art-paper">NUVEM</span></span><span class="art-jar"><span class="art-paper">NUVEM</span></span><span class="art-bottle"><span class="art-sticks"><i></i><i></i><i></i><i></i></span><span class="art-paper">NUVEM</span></span></div><b>Aurora</b><i>Selecionar +</i></div><div><div class="nuvem-art brisa" aria-hidden="true"><span class="art-box"><span class="art-paper">NUVEM</span></span><span class="art-jar"><span class="art-paper">NUVEM</span></span><span class="art-bottle"><span class="art-sticks"><i></i><i></i><i></i><i></i></span><span class="art-paper">NUVEM</span></span></div><b>Brisa</b><i>Selecionar +</i></div></div></div></div></a><div class="showcase-details"><h3>Catálogo digital interativo</h3><p>Busca, filtros, detalhes em tela, seleção de produtos e identidade visual personalizada.</p><a href="modelos.html?tipo=interativo" class="service-demo">Testar exemplo interativo</a></div></article>
+<article class="showcase-card premium-showcase"><a class="showcase-thumb thumb-premium" href="modelos.html?tipo=premium" aria-label="Abrir catálogo premium"><div class="showcase-window"><div class="window-head"><b>nuvem.</b><span>ESTÚDIO</span></div><div class="window-premium"><div class="nuvem-art campanha" role="img" aria-label="Ilustração da coleção Nuvem"><span class="art-box"><span class="art-paper">NUVEM</span></span><span class="art-jar"><span class="art-paper">NUVEM</span></span><span class="art-bottle"><span class="art-sticks"><i></i><i></i><i></i><i></i></span><span class="art-paper">NUVEM</span></span></div><div><span>COLEÇÃO NUVEM</span><strong>O brilho <em>dos detalhes.</em></strong></div></div><div class="window-film"><span>▶</span> Filme da coleção</div></div></a><div class="showcase-details"><h3>Catálogo digital premium</h3><p>Animações de texto, palavras com brilho, vídeo real, galeria editorial e os recursos do interativo.</p><a href="modelos.html?tipo=premium" class="service-demo">Explorar exemplo premium</a></div></article>
 </div>
 <div class="motion-feature"><div><span class="eyebrow">Edição de vídeo &amp; movimento</span><h3>Não é só imagem. <em>É movimento.</em></h3><p>Um pequeno filme publicitário demonstrativo com fotografia, movimento de câmera, textos animados e cortes. Aperte o play para assistir.</p><a class="service-demo" href="modelos.html?tipo=premium#video">Ver no catálogo premium</a></div><figure><video controls playsinline preload="none" poster="assets/nuvem-campanha.jpg" aria-label="Vídeo demonstrativo da coleção Nuvem"><source src="assets/nuvem-filme.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="assets/nuvem-filme.mp4">Abrir o vídeo</a>.</video><figcaption>Filme conceitual · marca ilustrativa Nuvem</figcaption></figure></div>
 <div class="other-work"><article><span class="offer-symbol" aria-hidden="true">Aa</span><h3>Portfólio profissional</h3><p>Apresente seu estilo, projetos e trajetória em uma página personalizada.</p><a class="service-demo" href="modelos.html?tipo=portfolio">Ver portfólio conceitual</a></article><article><span class="offer-symbol" aria-hidden="true">◫</span><h3>Site comercial</h3><p>Uma apresentação de sua marca, com serviços e contato em um formato claro.</p><a class="service-demo" href="modelos.html?tipo=comercial">Ver site demonstrativo</a></article></div>
@@ -630,7 +734,9 @@ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expand
 menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Fechar menu');menu.textContent='×'}});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-theme.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'light':'dark';theme.textContent=dark?'☾':'☀';theme.setAttribute('aria-label',dark?'Ativar modo escuro':'Ativar modo claro')});
+function setTheme(mode){document.documentElement.dataset.theme=mode;theme.textContent=mode==='dark'?'☀':'☾';theme.setAttribute('aria-label',mode==='dark'?'Ativar modo claro':'Ativar modo escuro');try{localStorage.setItem('camille-theme',mode)}catch(_){}}
+try{const saved=localStorage.getItem('camille-theme');if(saved==='dark'||saved==='light')setTheme(saved)}catch(_){}
+theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
 
 // Os elementos entram uma única vez; não são escondidos antes da rolagem.
@@ -638,7 +744,7 @@ if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Inte
  const revealObserver=new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){if(entry.isIntersecting){observer.unobserve(entry.target);entry.target.classList.add('motion-in');}}
  },{threshold:.12});
- document.querySelectorAll('.sectionhead,.strip-inner,.skill,.course-card,.step,.photo-text,.photo-specialties article,.value,.contactcard h2,.contact-methods,.service-card,.demo-tile,.quote-box,.offer-card,.work-feature,.review-form').forEach(el=>revealObserver.observe(el));
+ document.querySelectorAll('.sectionhead,.strip-inner,.skill,.course-card,.step,.photo-text,.photo-specialties article,.value,.contactcard h2,.contact-methods,.service-card,.demo-tile,.quote-box,.offer-card,.work-feature,.review-form,.showcase-card,.other-work article,.gift-card').forEach(el=>revealObserver.observe(el));
 }
 
 // Somente os pequenos detalhes visíveis se movimentam continuamente.
@@ -646,7 +752,7 @@ if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Inte
  const motionObserver=new IntersectionObserver(entries=>{
   for(const entry of entries) entry.target.classList.toggle('in-view',entry.isIntersecting);
  },{threshold:.18});
- document.querySelectorAll('.heroart,.hero .button').forEach(el=>motionObserver.observe(el));
+ document.querySelectorAll('.heroart,.hero .button,.sectionhead,.contactcard h2,.gift-card').forEach(el=>motionObserver.observe(el));
 }
 // A barra de leitura atualiza no máximo uma vez por frame, sem medir cada seção.
 const progressHeader=document.querySelector('header');
@@ -693,4 +799,16 @@ reviewForm.addEventListener('submit',async e=>{
  }catch(e){reviewStatus.textContent=e.message||'Não foi possível enviar. Tente novamente.';reviewStatus.dataset.state='error'}finally{reviewSubmit.disabled=false;reviewSubmit.textContent='Enviar avaliação'}
 });
 loadReviews();
+
+const giftCard=document.getElementById('welcomeGift'),giftOpen=document.getElementById('giftOpen'),giftBox=document.getElementById('giftBox'),giftReward=document.getElementById('giftReward'),giftGlitter=document.getElementById('giftGlitter');
+function openWelcomeGift(){
+ if(giftCard.classList.contains('opened'))return;
+ giftCard.classList.add('opened');giftOpen.setAttribute('aria-expanded','true');giftBox.setAttribute('aria-expanded','true');giftBox.disabled=true;giftOpen.hidden=true;giftReward.hidden=false;
+ for(let i=0;i<34;i++){const spark=document.createElement('span');spark.textContent=i%3===0?'✧':i%3===1?'✦':'·';spark.style.setProperty('--x',(16+(i*31)%70)+'%');spark.style.setProperty('--dx',((i*37)%190-95)+'px');spark.style.setProperty('--rot',((i*41)%360)+'deg');spark.style.setProperty('--size',(11+i%20)+'px');spark.style.setProperty('--delay',(i%9)*.045+'s');spark.style.setProperty('--spark',['#7ca5d5','#a9c8f0','#b9acce','#fff','#527cae'][i%5]);giftGlitter.append(spark)}
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>giftGlitter.replaceChildren(),2400);
+ else giftGlitter.replaceChildren();
+ giftReward.querySelector('a').focus({preventScroll:true});
+}
+giftOpen.addEventListener('click',openWelcomeGift);giftBox.addEventListener('click',openWelcomeGift);
+
 </script></body></html>
