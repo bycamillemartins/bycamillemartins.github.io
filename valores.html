@@ -600,6 +600,28 @@ nav .nav-secondary{display:none}
 .footer-shell .footer-note{min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.65}
 .floating-wa{right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}
 @media(max-width:700px){.footer-shell .footer{width:calc(100% - 42px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:25px 0 96px}.footer-shell .footer>a:last-child{font-size:.8rem;padding:8px 11px}.floating-wa{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}}
+
+/* Tipografia editorial: contraste com menos peso, e sinais de pontuação inteiros. */
+h1,h2,.motion-feature h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.052em;overflow:visible}
+h1{line-height:1.02}
+h2{line-height:1.12}
+.motion-feature h3{font-weight:600;line-height:1.12;letter-spacing:-.043em}
+h1 em,h2 em,.motion-feature h3 em{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.13;overflow:visible}
+.sectionhead h2 em,.hero h1 em.hero-shine,.contactcard h2 em,.motion-feature h3 em{display:inline-block;max-width:100%;padding:.025em .12em .055em 0;overflow:visible;vertical-align:baseline;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:currentColor!important}
+.sectionhead h2 em,.hero h1 em.hero-shine,.motion-feature h3 em{color:var(--blue)}
+.contactcard h2 em,.photo-block .sectionhead h2 em{color:#c5ddff}
+@media(prefers-reduced-motion:no-preference){
+.sectionhead.in-view h2 em,.hero h1 em.hero-shine{animation:editorial-light 5.8s ease-in-out infinite!important}
+.contactcard h2.in-view em,.photo-block .sectionhead.in-view h2 em{animation:editorial-light-on-dark 5.8s ease-in-out infinite!important}
+@keyframes editorial-light{0%,60%,100%{color:var(--blue);text-shadow:0 0 0 transparent}80%{color:#6690bf;text-shadow:0 0 13px #a1c4ef50}}
+@keyframes editorial-light-on-dark{0%,60%,100%{color:#c5ddff;text-shadow:0 0 0 transparent}80%{color:#f1f7ff;text-shadow:0 0 15px #b3d7ff70}}
+}
+@media(prefers-reduced-motion:reduce){.sectionhead h2 em,.hero h1 em.hero-shine,.contactcard h2 em{animation:none!important}}
+/* The heading question mark remains within the visible box even on narrow screens. */
+#duvidas .sectionhead h2{overflow:visible}
+#duvidas .sectionhead h2 em{padding-right:.18em}
+@media(max-width:540px){#duvidas .faq summary{padding-right:45px}}
+[data-theme=dark] .sectionhead h2 em,[data-theme=dark] .hero h1 em.hero-shine{color:#b0cef2}
 </style></head>
 <body class="price-page"><header><div class="wrap navrow"><a href="./" class="logo">camille<span>.</span><small>Publicidade e Propaganda</small></a><nav id="nav" aria-label="Navegação"><a href="./">Portfólio</a><a href="#servicos">Serviços e valores</a><a href="#orcamento">Simular orçamento</a><a href="./#exemplos">Exemplos</a><a href="./#avaliacoes">Avaliações</a><a class="nav-secondary" href="./#contato">Contato</a></nav><div class="tools"><button class="iconbtn" id="theme" aria-label="Ativar modo escuro" title="Alternar tema">☾</button><button class="iconbtn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></div></header><main id="inicio"><section class="wrap price-intro"><div class="sectionhead"><span class="eyebrow">Investimento no seu projeto</span><h2>Escolha o que <em>faz sentido para você.</em></h2><p>Compare os formatos e explore exemplos distintos antes de pedir um orçamento. Todos os valores são iniciais e o orçamento final depende do projeto.</p><a class="under" href="./">Voltar ao portfólio</a></div></section><section class="block services-block" id="servicos"><div class="wrap">
   <div class="sectionhead"><h3>Serviços e valores</h3><p>Filtre os serviços ou explore o exemplo de cada formato.</p></div>
