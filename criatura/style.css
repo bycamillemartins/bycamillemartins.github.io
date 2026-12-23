@@ -146,14 +146,69 @@
 @media(min-width:700px){.opening-book{transition:transform 1.45s cubic-bezier(.66,.03,.29,1)}.book-opening.is-open .opening-book{transform:translateX(128px)}}
 @media(max-width:699px){.book-opening.is-open .opening-cover{transform:rotateY(-103deg)}.opening-back{opacity:.75}}
 
-/* Original full jacket — the rear panel is framed without changing the artwork. */
-.book-jacket{width:min(100%,350px);perspective:1600px;aspect-ratio:1718/2672}
-.book-jacket .jacket-card{width:100%;max-width:none;height:100%;position:relative;display:block;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.5,.08,.27,1)}
-.book-jacket .jacket-card:hover{transform:translateY(-3px)}
-.book-jacket.show-back .jacket-card{transform:rotateY(180deg)}
-.jacket-front,.jacket-back{position:absolute;inset:0;display:block;backface-visibility:hidden}
-.jacket-front .cover{width:100%;height:100%;object-fit:cover;max-width:none}
-.jacket-back{background:#fff;transform:rotateY(180deg);overflow:hidden;box-shadow:15px 25px 46px #0009,2px 1px 1px #bbb}
+/* Three-dimensional closed book. Both original covers remain unchanged. */
+.book-jacket{
+  --book-depth:clamp(21px,6.5vw,30px);
+  --half-depth:calc(var(--book-depth) / 2);
+  width:min(100%,350px);
+  perspective:2800px;
+  aspect-ratio:1718/2672;
+  margin-block:6px 12px;
+  position:relative;
+  filter:drop-shadow(11px 19px 13px #0009);
+}
+.book-jacket .jacket-card{
+  width:100%;max-width:none;height:100%;position:relative;display:block;
+  transform-style:preserve-3d;
+  transform:rotateX(-2deg) rotateY(13deg);
+  transition:transform 1.5s cubic-bezier(.28,.42,.72,.58);
+}
+.book-jacket .jacket-card:hover{transform:rotateX(-2deg) rotateY(13deg)}
+.book-jacket.show-back .jacket-card,
+.book-jacket.show-back .jacket-card:hover{transform:rotateX(-2deg) rotateY(167deg)}
+.jacket-front,.jacket-back{
+  position:absolute;inset:0;display:block;backface-visibility:hidden;
+  border-radius:1px;overflow:hidden;background:#fff;
+  box-shadow:none;
+}
+.jacket-front{transform:translateZ(var(--half-depth))}
+.jacket-back{transform:rotateY(180deg) translateZ(var(--half-depth))}
+.jacket-front .cover{width:100%;height:100%;object-fit:cover;max-width:none;box-shadow:none;transform:none}
+.jacket-front::after,.jacket-back::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#0003 0%,#0001 1.2%,#fff2 1.8%,transparent 3.6%);
+}
+.jacket-back::after{background:linear-gradient(270deg,#0003 0%,#0001 1.2%,#fff2 1.8%,transparent 3.6%)}
+.jacket-spine{
+  position:absolute;left:0;top:0;width:var(--book-depth);height:100%;
+  transform:translateX(-50%) rotateY(-90deg);backface-visibility:hidden;
+  background:linear-gradient(90deg,#b9b5aa 0%,#ece9e1 13%,#faf8f2 40%,#f5f2e9 70%,#dcd8ce 88%,#aaa69e 100%);
+  box-shadow:inset 1px 0 #766f62,inset -1px 0 #766f62;
+  border-radius:2px;color:#24221e;overflow:hidden;
+  font-family:Bodoni,Georgia,serif;
+}
+.spine-title,.spine-author{
+  position:absolute;left:50%;transform:translateX(-50%);
+  writing-mode:vertical-rl;white-space:nowrap;line-height:1;
+  font-weight:400;letter-spacing:.025em;
+}
+.spine-title{top:9%;font-size:clamp(11px,2.5vw,14px)}
+.spine-author{bottom:9%;font-size:clamp(8px,2vw,10px)}
+.jacket-paper{
+  position:absolute;display:block;backface-visibility:hidden;
+  background-color:#e5dfd2;
+  background-image:linear-gradient(90deg,#b0aa9b 0%,transparent 10%,transparent 90%,#b0aa9b 100%),repeating-linear-gradient(90deg,#f4efe2 0px,#f4efe2 1px,#c8c1b1 1.3px,#e8e1d2 2px);
+  border-left:2px solid #f9f7f0;border-right:2px solid #f9f7f0;box-sizing:border-box;
+}
+.jacket-paper-side{left:100%;top:0;width:var(--book-depth);height:100%;transform:translateX(-50%) rotateY(90deg)}
+.jacket-paper-top,.jacket-paper-bottom{
+  left:0;width:100%;height:var(--book-depth);
+  background-image:linear-gradient(180deg,#b0aa9b 0%,transparent 10%,transparent 90%,#b0aa9b 100%),repeating-linear-gradient(180deg,#f4efe2 0px,#f4efe2 1px,#c8c1b1 1.3px,#e8e1d2 2px);
+  border:0;border-top:2px solid #f9f7f0;border-bottom:2px solid #f9f7f0;
+}
+.jacket-paper-top{top:0;transform:translateY(-50%) rotateX(90deg)}
+.jacket-paper-bottom{top:100%;transform:translateY(-50%) rotateX(-90deg)}
+.book-jacket .jacket-card:focus-visible{outline:2px solid #e9dfcc;outline-offset:7px}
 .jacket-back img,.mini-jacket img{position:absolute;left:0;top:0;height:100%;width:213%;max-width:none;object-fit:fill}
 .cover-toggle{background:none;border:1px solid #9c907d;color:#e9dfcc;border-radius:2px;font:500 .87rem Arial,sans-serif;padding:10px 17px;min-height:40px;cursor:pointer}
 .cover-toggle:hover{background:#ffffff13}
