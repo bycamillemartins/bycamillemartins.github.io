@@ -218,3 +218,38 @@
 @media(prefers-reduced-motion:reduce){.book-jacket .jacket-card{transition:none}}
 
 .download .kindle-guide{max-width:540px;margin:20px auto 0;font:400 .92rem/1.65 Arial,sans-serif}.kindle-guide a{color:#f0e4d0;text-decoration:underline;text-underline-offset:3px}.kindle-guide a:focus-visible{outline:2px solid #f0e4d0;outline-offset:3px}
+
+/* Final accessibility and responsive reading pass. */
+.reader.js{overflow-y:auto;overscroll-behavior-y:contain}
+.reader.js .book-finish{break-inside:auto;padding-top:12px}
+.book-finish h2{break-after:avoid}
+.book-finish .reader-contact{break-inside:avoid}
+.book-finish .mini-jacket{width:min(140px,36vw,22vh)}
+.reader.dark .reading-chapter .num{color:#c5b499}
+.reader.dark .reader-next button{border-color:#8b7c67;color:#ece5d8}
+.reader.dark .reader-next button:disabled{opacity:.45}
+.reader.dark .reader-bar{border-bottom-color:#5e5549}
+.reader.dark .chapter-picker select{border-color:#8b7c67}
+.reader.dark .controls button,.reader.dark .controls a{border-color:#8b7c67}
+.reader.dark .reader-toast{background:#393126;color:#fff4e2}
+.reader.dark .book-reader-sheet{box-shadow:2px 2px 0 #4b443a,4px 4px 0 #292621,6px 6px 0 #4a4237,0 12px 24px #0006}
+.reader .controls button,#counter{font-variant-numeric:tabular-nums}
+.reader .chapter-picker select{min-height:40px;min-width:0}
+.reader .controls a{display:inline-flex;align-items:center}
+.cover-toggle{min-height:44px}
+@media(max-width:750px){
+ .reader .controls button,.reader .controls a{min-height:40px;min-width:32px;padding:6px}
+ .reader.js .reader-bar{row-gap:8px}
+ .reader.js .reading-page{min-height:410px}
+ .reader.js .reader-next button{min-height:44px}
+ .stars label{min-width:38px;padding-block:4px}
+ .hero h1{font-size:clamp(4rem,15vw,7.5rem);overflow-wrap:normal}
+}
+@media(max-width:355px){
+ .reader .controls button,.reader .controls a{padding:5px;min-width:29px}
+ .top nav{gap:12px}
+}
+@media(max-height:520px){
+ .reader.js .reading-page{flex:0 0 auto}
+ .book-reader-stage{min-height:350px}
+}
