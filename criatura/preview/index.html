@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia de leitura — Criatura</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#eee5d3}
+iframe{display:block;width:100%;height:100%;border:0}
+.preview-note{position:fixed;z-index:5;right:12px;bottom:12px;padding:8px 12px;background:#302c26;color:#f5efe4;font:12px Arial,sans-serif;opacity:.85;border-radius:2px}
+</style>
+</head>
+<body>
+<iframe id="book" title="Prévia das ferramentas de leitura de Criatura" src="../ler.html"></iframe>
+<div class="preview-note">PRÉVIA · não altera o livro oficial</div>
+<script>
+const frame=document.getElementById('book');
+frame.addEventListener('load',()=>{
+ const doc=frame.contentDocument;
+ if(!doc)return;
+ const css=doc.createElement('link');css.rel='stylesheet';css.href='./reader-tools.css';doc.head.append(css);
+ const js=doc.createElement('script');js.src='./reader-tools.js';doc.body.append(js);
+});
+</script>
+</body>
+</html>
