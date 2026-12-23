@@ -63,6 +63,7 @@ function paint(push=true){
  bar.style.width=pct+'%';progress.setAttribute('aria-valuenow',pct);
  if(push)history.replaceState(null,'','#cap-'+current);
  safeSet('criatura-chapter',String(current));safeSet('criatura-page',String(page));safeSet('criatura-page-count',String(count));bookmarkState();
+ window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page,count,percent:pct,lastPage:current===chapters.length-1&&page===count-1}}));
 }
 function loadChapter(i){current=Math.max(0,Math.min(chapters.length-1,i));track.replaceChildren(...[...chapters[current].children].map(n=>n.cloneNode(true)));if(current===chapters.length-1){const finish=end.cloneNode(true);finish.removeAttribute('id');finish.hidden=false;finish.className='book-finish';track.append(finish);}measure();}
 function show(i,p=0,push=true){loadChapter(i);page=p==='last'?count-1:p;paint(push);}
