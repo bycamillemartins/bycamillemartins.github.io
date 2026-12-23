@@ -1,7 +1,7 @@
 /* Criatura: measurement starts only after a valid GA4 ID and reader consent. */
 (() => {
   'use strict';
-  const id = ''; // Replace with the author's GA4 measurement ID (G-...).
+  const id = 'G-K19K4N6V0E';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
   const choiceKey = 'criatura-analytics-consent';
   const readKey = 'criatura-analytics-session-events';
@@ -18,9 +18,18 @@
     try { sessionStorage.setItem(readKey, JSON.stringify([...seen])); } catch {}
     event(name, params);
   }
+  // One chapter access per tab session, independently of the progress milestones.
+  function recordChapter() {
+    if (!allowed || !state || document.visibilityState !== 'visible') return;
+    const n = state.chapter;
+    if (!Number.isInteger(n) || n < 0 || n > 12) return;
+    const title = document.getElementById('chapter')?.options[n]?.textContent?.trim() || (n === 0 ? 'Prólogo' : 'Capítulo ' + n);
+    once('criatura_capitulo_' + String(n).padStart(2, '0'), {chapter_number: n, chapter_title: title});
+  }
   function schedule() {
     clearTimeout(timer);
     if (!allowed || !state || document.visibilityState !== 'visible') return;
+    recordChapter();
     const s = state;
     timer = setTimeout(() => {
       if (!allowed || state !== s || document.visibilityState !== 'visible') return;
@@ -44,7 +53,12 @@
     const a = e.target.closest?.('a[href]');
     if (!a || !allowed) return;
     const ext = new URL(a.href, location.href).pathname.match(/\.(pdf|epub)$/i);
-    if (ext) event('criatura_download', {file_format: ext[1].toLowerCase()});
+    if (ext) {
+      const format = ext[1].toLowerCase();
+      // Count clicks, not completed transfers. Keep distinct event names so the
+      // author can compare both formats in standard reports without custom dimensions.
+      event('criatura_download_' + format, {file_format: format});
+    }
   });
   function start() {
     allowed = true;
@@ -71,6 +85,7 @@
       allowed = false;
       window['ga-disable-' + id] = true;
       clearTimeout(timer);
+      seen.clear();
       try { sessionStorage.removeItem(readKey); } catch {}
     }
     panel.hidden = true;
@@ -79,6 +94,8 @@
   // A small optional preference control only appears after the ID is configured.
   const css = document.createElement('style');
   css.textContent = '.criatura-privacy{position:fixed;z-index:9999;bottom:12px;right:12px;font:14px/1.45 system-ui,sans-serif;color:#222}.criatura-privacy button{font:inherit;cursor:pointer;color:#222;background:#f6f1e8;border:1px solid #aaa;border-radius:5px;padding:6px 10px}.criatura-privacy-panel{width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:14px;background:#f6f1e8;border:1px solid #aaa;border-radius:8px;box-shadow:0 5px 24px #0002;margin-bottom:5px}.criatura-privacy-panel p{margin:0 0 10px}.criatura-privacy-panel button+button{margin-left:6px}.criatura-privacy [hidden]{display:none!important}';
+  // Keep the preference button outside the reader's page-turn controls.
+  css.textContent += 'body.reader .criatura-privacy{position:relative;inset:auto;z-index:25;text-align:center;padding:0 12px 12px;flex:none;align-self:center}body.reader .criatura-privacy-panel{position:fixed;bottom:84px;right:12px;text-align:left;z-index:9999}body.reader.dark .criatura-privacy button,body.reader.dark .criatura-privacy-panel{background:#27241e;color:#ece5d8;border-color:#8b7c67}';
   document.head.append(css);
   const wrap = document.createElement('aside');
   wrap.className = 'criatura-privacy';
@@ -86,7 +103,7 @@
   const panel = document.createElement('div');
   panel.className = 'criatura-privacy-panel';
   panel.id = 'criatura-privacy-panel';
-  panel.innerHTML = '<p>Você permite estatísticas de visitas, downloads e progresso de leitura com Google Analytics? Recusar não impede a leitura nem o download.</p>';
+  panel.innerHTML = '<p>Você permite o uso de cookies do Google Analytics para contar visitas, downloads e progresso de leitura? Recusar não impede a leitura nem o download.</p>';
   for (const [v,label] of [['yes','Permitir'],['no','Recusar']]) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => choose(v); panel.append(b);
   }
