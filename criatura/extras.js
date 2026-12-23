@@ -4,7 +4,7 @@
  function openBook(event){
    if(!dialog||typeof dialog.showModal!=='function')return;
    event?.preventDefault();
-   const saved=get('criatura-chapter')!==null;
+   const saved=get('criatura-position-v2')!==null||get('criatura-chapter')!==null||get('criatura-mobile-chapter')!==null;
    document.getElementById('openingContinue').textContent=saved?'Continuar a leitura':'Começar a leitura';
    document.getElementById('openingRestart').hidden=!saved;
    dialog.showModal(); dialog.classList.remove('is-open');requestAnimationFrame(()=>requestAnimationFrame(()=>dialog.classList.add('is-open')));
@@ -30,3 +30,4 @@
   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Abrir o WhatsApp novamente.';status.append(link);window.open(url,'_blank','noopener,noreferrer');
  });
 })();
+
