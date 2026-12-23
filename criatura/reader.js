@@ -1,3 +1,19 @@
+if(new URLSearchParams(location.search).get('modo')==='celular'){
+const body=document.body;body.classList.add('mobile-reading');
+const sections=[...document.querySelectorAll('.reading-chapter')],sel=document.querySelector('#chapter'),end=document.querySelector('#end');
+const get=k=>{try{return localStorage.getItem(k)}catch{}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let font=Math.max(13,Math.min(24,Number(get('criatura-mobile-font'))||16)),theme=get('criatura-mobile-theme')||'sepia';
+const apply=()=>{body.dataset.paper=theme;body.classList.toggle('dark',theme==='dark');body.style.setProperty('--mobile-font',font+'px');put('criatura-mobile-font',font);put('criatura-mobile-theme',theme)};
+apply();end.hidden=false;
+document.querySelector('#dec').onclick=()=>{font=Math.max(13,font-1);apply()};document.querySelector('#inc').onclick=()=>{font=Math.min(24,font+1);apply()};
+const t=document.querySelector('#theme');t.textContent='◐';t.title='Alternar branco, sépia e escuro';t.setAttribute('aria-label',t.title);t.onclick=()=>{theme=({sepia:'dark',dark:'light',light:'sepia'})[theme]||'sepia';apply()};
+document.querySelector('#soundToggle').hidden=true;document.querySelector('#bookmark').hidden=true;
+const link=document.createElement('a');link.textContent='Livro';link.href='ler.html';document.querySelector('.controls').append(link);
+sel.onchange=()=>sections[Number(sel.value)]?.scrollIntoView();
+let current=0;function report(){let i=0;for(let j=0;j<sections.length;j++)if(sections[j].getBoundingClientRect().top<=innerHeight*.35)i=j;current=i;sel.value=i;const s=sections[i],fraction=Math.max(0,Math.min(1,(innerHeight*.35-s.getBoundingClientRect().top)/s.offsetHeight)),pct=Math.round((i+fraction)/sections.length*100);document.querySelector('.progress div').style.width=pct+'%';document.querySelector('.progress').setAttribute('aria-valuenow',pct);put('criatura-mobile-chapter',i);window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:i,page:Math.floor(fraction*10),count:11,percent:pct,lastPage:i===sections.length-1&&fraction>.9}}))}
+let timer;addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(report,180)},{passive:true});
+const initial=location.hash.match(/^#cap-(\d+)$/);requestAnimationFrame(()=>{sections[initial?Number(initial[1]):Number(get('criatura-mobile-chapter'))||0]?.scrollIntoView();report()});
+}else{
 const chapters=[...document.querySelectorAll('.reading-chapter')], select=document.querySelector('#chapter'), prev=document.querySelector('#prev'), next=document.querySelector('#next'), counter=document.querySelector('#counter'), end=document.querySelector('#end'), progress=document.querySelector('.progress'), bar=progress.firstElementChild;
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}}, safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const main=document.querySelector('.reading-page');
@@ -9,10 +25,10 @@ viewport.append(track); sheet.append(viewport); stage.append(sheet); main.insert
 chapters.forEach(c=>c.hidden=true);
 stage.setAttribute('aria-label','Página do livro');
 prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Próxima página');
-let current=0,page=0,count=1,turning=false,font=Number(safeGet('criatura-font'))||19,ready=false;
+let current=0,page=0,count=1,turning=false,font=Number(safeGet('criatura-font'))||(innerWidth<=750?16:19),ready=false;
 document.body.classList.add('js');
 if(safeGet('criatura-theme')==='dark')document.body.classList.add('dark');
-font=Math.max(15,Math.min(27,font));document.body.style.setProperty('--reader-size',font+'px');
+font=Math.max(13,Math.min(27,font));document.body.style.setProperty('--reader-size',font+'px');
 const bookmarkButton=document.getElementById('bookmark'), resumeBookmark=document.getElementById('resumeBookmark'), soundToggle=document.getElementById('soundToggle'), toast=document.getElementById('readerToast');
 let bookmark=null,soundOn=safeGet('criatura-sound')==='on',audioContext=null,toastTime=0;
 try{bookmark=JSON.parse(safeGet('criatura-bookmark')||'null')}catch{}
@@ -125,7 +141,7 @@ function go(delta){
 function resize(){if(!ready)return;removeFlip();const fraction=count>1?page/(count-1):0;measure();page=Math.round(fraction*(count-1));paint(false);}
 select.onchange=()=>{removeFlip();show(Number(select.value));};
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
-for(const [id,delta] of [['dec',-1],['inc',1]])document.getElementById(id).onclick=()=>{font=Math.max(15,Math.min(27,font+delta));document.body.style.setProperty('--reader-size',font+'px');safeSet('criatura-font',String(font));resize();};
+for(const [id,delta] of [['dec',-1],['inc',1]])document.getElementById(id).onclick=()=>{font=Math.max(13,Math.min(27,font+delta));document.body.style.setProperty('--reader-size',font+'px');safeSet('criatura-font',String(font));resize();};
 const themeButton=document.getElementById('theme');
 function updateThemeButton(){
  const dark=document.body.classList.contains('dark'),label=dark?'Ativar modo claro':'Ativar modo escuro';
@@ -152,3 +168,5 @@ const init=()=>{
 };
 let observedW=0,observedH=0;
 if(document.fonts?.ready)document.fonts.ready.then(init,init);else init();
+
+}
