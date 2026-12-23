@@ -18,8 +18,8 @@ const frame=document.getElementById('book');
 frame.addEventListener('load',()=>{
  const doc=frame.contentDocument;
  if(!doc)return;
- const css=doc.createElement('link');css.rel='stylesheet';css.href='./reader-tools.css';doc.head.append(css);
- const js=doc.createElement('script');js.src='./reader-tools.js';doc.body.append(js);
+ const css=doc.createElement('link');css.rel='stylesheet';css.href='/criatura/preview/reader-tools.css';doc.head.append(css);
+ const js=doc.createElement('script');js.src='/criatura/preview/reader-tools.js';doc.body.append(js);
 });
 </script>
 </body>
