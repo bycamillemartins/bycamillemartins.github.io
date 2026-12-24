@@ -318,3 +318,73 @@ body.mobile-reading .appendix-theme{font-style:italic!important;font-size:.9em!i
 body.mobile-reading .appendix-signature{text-align:center!important;font-size:.85em!important}
 body.mobile-reading .reader .appendix-actions{margin-top:1.3em}
 body.mobile-reading .chapter-footnotes{margin-top:1.5em}
+
+/* Ferramentas pessoais de leitura — caderno, cartões e concentração. */
+.reader .reader-estimate{flex:1 1 100%;text-align:right;color:inherit;opacity:.72;font:400 .72rem/1.25 Arial,sans-serif;margin:-3px 0 0;min-height:0}
+.reader .reader-tool#readingNotebook{flex:none}
+.reader .reader-tool#readingNotebook span,.reader .reader-tool#highlightToggle span{white-space:nowrap}
+.reader .toc-list button{grid-template-columns:2.2em minmax(0,1fr) auto}
+.reader .toc-time{font:400 .69rem/1.2 Arial,sans-serif;opacity:.65;white-space:nowrap}
+.reader .reading-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,520px);max-height:min(88dvh,760px);border:1px solid #a99b86;border-radius:9px;padding:0;color:var(--ink,var(--page-ink));background:var(--paper,var(--page-bg));box-shadow:0 16px 60px #0005;overflow-y:auto;z-index:110}
+.reader .reading-dialog:not([open]){display:none}
+.reader .reading-dialog::backdrop{background:#19161187;backdrop-filter:blur(2px)}
+.reader .reading-dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 19px 11px;border-bottom:1px solid #a99b8640;background:inherit;z-index:2}
+.reader .reading-dialog-head h2{font:400 clamp(1.4rem,5vw,1.8rem)/1.2 Bodoni,Georgia,serif;margin:0}
+.reader .reading-dialog-head button{border:0;background:none;color:inherit;font:400 1.6rem Arial,sans-serif;min-width:40px;min-height:40px;padding:0 6px}
+.reader .reading-dialog-body{padding:16px 20px 20px}
+.reader .reader-private{font:400 .8rem/1.55 Arial,sans-serif;opacity:.76;margin:0 0 13px}
+.reader .notebook-tabs{display:flex;gap:8px;margin:0 0 18px}
+.reader .notebook-tabs button,.reader .reading-primary,.reader .reading-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a99b86;color:inherit;border-radius:4px;background:transparent;padding:9px 12px;min-height:40px;font:500 .8rem/1.35 Arial,sans-serif;text-align:center}
+.reader .notebook-tabs button{flex:1}
+.reader .notebook-tabs button[aria-pressed=true],.reader .reading-primary{background:#d9cbae;color:#2e2922;border-color:#a39276}
+.reader.dark .notebook-tabs button[aria-pressed=true],.reader.dark .reading-primary{background:#a58d65;color:#201c16}
+.reader .reading-dialog label{display:block;font:500 .75rem/1.3 Arial,sans-serif;margin:0 0 7px;color:inherit}
+.reader .reading-dialog textarea,.reader .reading-dialog select{display:block;width:100%;border:1px solid #ab9b82;border-radius:4px;background:transparent;color:inherit;padding:10px;box-sizing:border-box;font:400 .9rem/1.55 Georgia,serif}
+.reader .reading-dialog select{margin:0 0 14px;background:var(--paper,var(--page-bg));font:400 .87rem/1.4 Arial,sans-serif}
+.reader .reading-dialog textarea{resize:vertical;min-height:100px;max-height:40vh}
+.reader .reading-dialog textarea::placeholder{color:inherit;opacity:.52}
+.reader .note-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:8px 0 16px;font:.72rem/1.4 Arial,sans-serif}
+.reader .note-meta span{opacity:.78}
+.reader .reading-text-button{border:0;background:none;color:inherit;font:500 .75rem/1.35 Arial,sans-serif;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.reader .note-meta .reading-text-button{padding:0;white-space:nowrap}
+.reader .reading-entries{display:grid;gap:10px}
+.reader .reading-list-heading{font:400 1.15rem Georgia,serif;margin:5px 0 0}
+.reader .reading-entry{border:1px solid #ae9d802f;background:#b5a07e0b;padding:12px;border-radius:4px;min-width:0}
+.reader .reading-entry h3{font:400 1.08rem/1.3 Georgia,serif;margin:0 0 7px}
+.reader .reading-entry p{font:400 .89rem/1.55 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
+.reader .favorite-entry p{font-style:italic}
+.reader .favorite-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.reader .favorite-actions .reading-secondary{min-height:36px;padding:7px 10px}
+.reader .focus-settings{border-top:1px solid #a99b8640;margin-top:19px;padding-top:14px}
+.reader .focus-settings button{width:100%}
+.reader .quote-dialog{width:min(93vw,450px)}
+.reader .quote-dialog canvas{display:block;width:min(100%,310px);height:auto;margin:0 auto 12px;border:1px solid #a99b8680;box-shadow:0 4px 12px #0002}
+.reader .quote-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.reader .quote-actions button{flex:1}
+.reader #quoteTextFallback{margin-top:12px}
+.reader #quoteStatus{margin:10px 0 0}
+.reader .highlight-actions{flex-wrap:wrap;gap:5px}
+.reader .highlight-actions button{padding-inline:8px}
+.reader .highlight-actions #shareSelected:disabled{opacity:.45}
+.reader .focus-exit{position:fixed;z-index:35;right:10px;top:9px;padding:7px 10px;min-height:36px;background:var(--paper,var(--page-bg));color:inherit;border:1px solid #9c8d74;border-radius:4px;font:500 .72rem Arial,sans-serif;opacity:.77}
+.reader .focus-exit:hover,.reader .focus-exit:focus-visible{opacity:1}
+.reader.concentration-mode .reader-bar{visibility:hidden;pointer-events:none}
+.reader.js.concentration-mode .reader-bar{display:none}
+.reader.concentration-mode .page-ribbon,.reader.concentration-mode .criatura-privacy,.reader.concentration-mode #resumeBookmark,.reader.concentration-mode .reader-position,.reader.concentration-mode .highlight-panel{display:none!important}
+.reader.js.concentration-mode .reader-next button{opacity:.6}
+.reader.js.concentration-mode .reader-next button:hover,.reader.js.concentration-mode .reader-next button:focus-visible{opacity:1}
+.reader.js.concentration-mode .reading-page{padding-top:43px}
+@media(max-width:600px){
+ .reader.enhanced-reader .chapter-picker{gap:5px}
+ .reader .chapter-picker .reader-tool{font-size:.76rem;gap:4px;padding:6px 7px}
+ .reader .chapter-picker .toc-current{display:none}
+ .reader .reader-estimate{font-size:.68rem;margin:-3px 0 0}
+ .reader .reading-dialog-body{padding:13px 15px 16px}
+ .reader .reading-dialog-head{padding:12px 15px 9px}
+ .reader .reading-dialog{max-height:89dvh}
+}
+@media(max-width:355px){
+ .reader .chapter-picker .reader-tool svg{width:14px;height:14px}
+ .reader .chapter-picker .reader-tool{padding:5px 5px;font-size:.72rem}
+ .reader .highlight-actions button{font-size:.73rem;padding-inline:6px}
+}
