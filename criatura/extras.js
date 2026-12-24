@@ -4,9 +4,10 @@
  function openBook(event){
    if(!dialog||typeof dialog.showModal!=='function')return;
    event?.preventDefault();
-   const saved=get('criatura-chapter')!==null;
-   document.getElementById('openingContinue').textContent=saved?'Continuar a leitura':'Começar a leitura';
+   const saved=get('criatura-chapter')!==null||get('criatura-mobile-chapter')!==null;
+   document.getElementById('openingContinue').textContent=saved?'Continuar de onde parei':'Começar a leitura';
    document.getElementById('openingRestart').hidden=!saved;
+   document.getElementById('resumeMessage').hidden=!saved;
    dialog.showModal(); dialog.classList.remove('is-open');requestAnimationFrame(()=>requestAnimationFrame(()=>dialog.classList.add('is-open')));
  }
  opener?.addEventListener('click',openBook);cover?.addEventListener('click',openBook);

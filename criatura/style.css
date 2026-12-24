@@ -256,3 +256,45 @@
 
 /* Mobile ebook edition */
 body.mobile-reading{--paper:#f7eed8;--ink:#40392e;background:var(--paper)!important;color:var(--ink)!important;display:block!important;height:auto!important;overflow:auto!important}body.mobile-reading[data-paper=light]{--paper:#fff;--ink:#292622}body.mobile-reading[data-paper=dark]{--paper:#201f1c;--ink:#ddd5c5}body.mobile-reading .reader-bar{position:sticky;top:0;z-index:20;background:var(--paper)!important;color:var(--ink)!important;padding:8px 14px;box-shadow:none}body.mobile-reading .reader-bar a,body.mobile-reading .reader-bar button,body.mobile-reading select{color:var(--ink)!important;background:var(--paper)!important}body.mobile-reading .reading-page{display:block!important;width:min(100%,650px)!important;max-width:650px!important;margin:auto!important;padding:0 24px!important;background:none!important;box-shadow:none!important;height:auto!important;overflow:visible!important}body.mobile-reading .reading-chapter{display:block!important;position:static!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important;columns:auto!important;background:none!important;box-shadow:none!important;border:0!important;padding:64px 0 35px!important;margin:0!important;scroll-margin-top:125px;color:var(--ink)!important;font:var(--mobile-font,16px)/1.65 Georgia,serif!important}body.mobile-reading .reading-chapter h1{font:400 1.35em/1.3 Georgia,serif!important;text-align:center;margin:10px 0 44px!important}body.mobile-reading .reading-chapter .num{text-align:center;font-size:.9em}body.mobile-reading .reading-chapter p{font:inherit!important;text-align:justify;text-indent:1.3em;margin:0!important;hyphens:auto}body.mobile-reading .reading-chapter p.open{text-indent:0}body.mobile-reading .reading-chapter p.diary{font-style:italic!important}body.mobile-reading .reader-next,body.mobile-reading [hidden]{display:none!important}body.mobile-reading #end{color:var(--ink);padding:30px 0} .opening-leaf .opening-imprint{font-size:1.25rem}.opening-leaf p{font-size:.85rem;max-width:15em}.opening-leaf span{font-size:.6rem}@media(max-width:750px){.reader.js .book-reader-sheet{border-radius:1px}.reader.js .book-reader-track h1{font-size:1.45em}.reader.js .book-reader-track p{line-height:1.55}.reader.js .reader-bar .wordmark{font-size:1.35rem}}
+
+/* Além das páginas: mesmas cores, papel e ornamento da edição. */
+.reader .appendix-leaf{padding:clamp(6px,2vh,22px) 0;text-align:center}
+.reader .appendix-leaf h1{margin-bottom:1em}
+.reader .appendix-leaf p{max-width:28em;margin:0 auto .9em!important;text-indent:0;text-align:center}
+.reader .appendix-lead{font-style:italic}
+.reader .spoiler-warning{font-size:.83em;line-height:1.55}
+.reader .appendix-actions{display:grid;gap:9px;margin:1.15em auto 0;max-width:24em;break-inside:avoid}
+.reader .appendix-actions button{min-height:44px;padding:9px 13px;border:1px solid #a6957d;background:transparent;color:inherit;border-radius:3px;font:500 .8rem/1.35 Arial,sans-serif;transition:background .2s}
+.reader .appendix-actions button:first-child{background:#e5d9c1;color:#352e25;border-color:#a28e6e}
+.reader.dark .appendix-actions button:first-child{background:#a58d65;color:#191713;border-color:#bca47c}
+.reader .appendix-actions button:hover{box-shadow:0 0 0 1px #bca47c}
+.reader .appendix-theme{font-style:italic;font-size:.85em;text-indent:0;margin-top:1.35em!important;break-inside:avoid}
+.reader .appendix-quote{font-family:Bodoni,Georgia,serif;font-style:italic;text-align:center;font-size:1.15em;line-height:1.45;margin:1em 0 .5em;break-inside:avoid}
+.reader .appendix-signature{text-indent:0;text-align:center;font-size:.8em}
+.reader .page-ribbon{position:absolute;z-index:8;right:18px;top:-3px;width:42px;height:51px;border:0;background:none;color:#9b8060;padding:0;display:grid;place-items:start center;cursor:pointer;filter:drop-shadow(0 2px 2px #1a160b30);transition:height .22s,color .22s}
+.reader .page-ribbon .bookmark-glyph{width:24px;height:37px;background:currentColor;opacity:1;transition:height .22s;background-image:linear-gradient(90deg,#0002,transparent 20%,#fff2 50%,#0002)}
+.reader .page-ribbon .bookmark-glyph::before{inset:2px;background:var(--page-bg)}
+.reader .page-ribbon[aria-pressed=true]{color:#744f45;height:67px}
+.reader .page-ribbon[aria-pressed=true] .bookmark-glyph{height:51px}
+.reader.dark .page-ribbon{color:#bba17a}
+.reader.dark .page-ribbon[aria-pressed=true]{color:#c29483}
+.reader .page-ribbon:focus-visible{outline-offset:1px}
+.reader.js .book-reader-viewport{top:clamp(30px,5vh,52px)}
+@media(max-width:750px){
+ .reader.js .book-reader-viewport{top:36px}
+ .reader .page-ribbon{right:8px;width:39px;height:45px}
+ .reader .page-ribbon .bookmark-glyph{width:19px;height:30px}
+ .reader .page-ribbon[aria-pressed=true] .bookmark-glyph{height:39px}
+ .reader .appendix-actions button{font-size:.78rem}
+}
+@media(min-width:1050px) and (min-height:650px){
+ .reader.js.two-page .reading-page{width:min(100%,1350px);padding-inline:28px}
+ .reader.js.two-page .book-reader-viewport{left:clamp(42px,4vw,66px);right:clamp(42px,4vw,66px)}
+ .reader.js.two-page .book-reader-sheet{border-radius:7px 7px 6px 6px;box-shadow:-6px 5px 0 #b8ae9c,6px 5px 0 #b8ae9c,0 13px 26px #322b2030}
+ .reader.js.two-page .book-reader-sheet::after{background:linear-gradient(90deg,#6e60402a 0%,transparent 4%,transparent 45%,#6e604024 48%,#54462866 49.8%,#f8f0db88 50.15%,#6e604022 51%,transparent 55%,transparent 96%,#6e60401b 100%)}
+ .reader.js.two-page.dark .book-reader-sheet{box-shadow:-6px 5px 0 #433d34,6px 5px 0 #433d34,0 13px 26px #0006}
+ .reader.js.two-page.dark .book-reader-sheet::after{background:linear-gradient(90deg,#0003,transparent 4%,transparent 45%,#0002 48%,#0009 49.8%,#9a896b25 50.15%,#0003 51%,transparent 55%,transparent 96%,#0003)}
+ .reader.js.two-page .book-reader-sheet.has-footnotes .book-reader-viewport{bottom:calc(clamp(22px,4.6vh,50px) + 84px)}
+ .reader.two-page .page-footnotes{left:clamp(42px,4vw,66px);right:calc(50% + 40px)}
+ .reader.two-page .book-reader-track h1{font-size:clamp(1.65rem,2.6vw,2.55rem)}
+}
