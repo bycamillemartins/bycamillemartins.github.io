@@ -21,7 +21,8 @@ const stage=document.createElement('div'); stage.className='book-reader-stage';
 const sheet=document.createElement('div'); sheet.className='book-reader-sheet';
 const viewport=document.createElement('div'); viewport.className='book-reader-viewport';
 const track=document.createElement('div'); track.className='book-reader-track reading-chapter';
-viewport.append(track); sheet.append(viewport); stage.append(sheet); main.insertBefore(stage,chapters[0]);
+const footnoteArea=document.createElement('aside');footnoteArea.className='page-footnotes';footnoteArea.hidden=true;footnoteArea.setAttribute('aria-label','Notas de rodapé desta página');
+viewport.append(track); sheet.append(viewport,footnoteArea); stage.append(sheet); main.insertBefore(stage,chapters[0]);
 chapters.forEach(c=>c.hidden=true);
 stage.setAttribute('aria-label','Página do livro');
 prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Próxima página');
@@ -63,10 +64,12 @@ const step=()=>viewport.clientWidth+32;
 function position(){
  track.style.transform='translateX('+(-page*step())+'px)';
  const bounds=viewport.getBoundingClientRect();
- for(const link of track.querySelectorAll('a')){
+ for(const link of track.querySelectorAll('a,[data-footnote]')){
    const rect=link.getBoundingClientRect();
    link.tabIndex=rect.right>bounds.left+1&&rect.left<bounds.right-1&&rect.bottom>bounds.top&&rect.top<bounds.bottom?0:-1;
  }
+ const ids=[...track.querySelectorAll('[data-footnote]')].filter(word=>{const r=word.getBoundingClientRect();return r.right>bounds.left+1&&r.left<bounds.right-1&&r.bottom>bounds.top&&r.top<bounds.bottom;}).map(word=>word.dataset.footnote);
+ if(window.CriaturaFootnotes){window.CriaturaFootnotes.fill(footnoteArea,ids);footnoteArea.scrollTop=0;footnoteArea.tabIndex=!footnoteArea.hidden&&footnoteArea.scrollHeight>footnoteArea.clientHeight?0:-1;}
 }
 function measure(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;track.style.width=w+'px';track.style.height=h+'px';track.style.columnWidth=w+'px';track.style.transform='none';count=Math.max(1,Math.ceil((track.scrollWidth-w-2)/step())+1);}
 function paint(push=true){
@@ -81,7 +84,7 @@ function paint(push=true){
  safeSet('criatura-chapter',String(current));safeSet('criatura-page',String(page));safeSet('criatura-page-count',String(count));bookmarkState();
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page,count,percent:pct,lastPage:current===chapters.length-1&&page===count-1}}));
 }
-function loadChapter(i){current=Math.max(0,Math.min(chapters.length-1,i));track.replaceChildren(...[...chapters[current].children].map(n=>n.cloneNode(true)));if(current===chapters.length-1){const finish=end.cloneNode(true);finish.removeAttribute('id');finish.hidden=false;finish.className='book-finish';track.append(finish);}measure();}
+function loadChapter(i){current=Math.max(0,Math.min(chapters.length-1,i));track.replaceChildren(...[...chapters[current].children].map(n=>n.cloneNode(true)));sheet.classList.toggle('has-footnotes',!!track.querySelector('[data-footnote]'));if(current===chapters.length-1){const finish=end.cloneNode(true);finish.removeAttribute('id');finish.hidden=false;finish.className='book-finish';track.append(finish);}measure();}
 function show(i,p=0,push=true){loadChapter(i);page=p==='last'?count-1:p;paint(push);}
 let flipFrame=0;
 function removeFlip(){
