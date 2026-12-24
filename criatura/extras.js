@@ -20,13 +20,21 @@
  dialog?.addEventListener('close',()=>dialog.classList.remove('is-open'));
  if(new URLSearchParams(location.search).has('contracapa'))flip?.click();
  const form=document.getElementById('reviewForm');
- form?.addEventListener('submit',e=>{
+ form?.addEventListener('submit',async e=>{
   e.preventDefault();
   const rating=new FormData(form).get('rating'),name=document.getElementById('reviewName').value.trim(),message=document.getElementById('reviewText').value.trim(),status=document.getElementById('reviewStatus');
   if(!rating||!message){status.textContent='Escolha as estrelas e escreva seu comentário.';return;}
   const text='Olá, Camille! Gostaria de deixar uma avaliação de Criatura.\n\nAvaliação: '+rating+'/5 estrelas\nNome: '+(name||'Anônimo')+'\nComentário: '+message;
-  const url='https://wa.me/5527999373101?text='+encodeURIComponent(text);
-  status.textContent='O WhatsApp será aberto com a avaliação pronta. Confirme o envio por lá.';
-  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Abrir o WhatsApp novamente.';status.append(link);window.open(url,'_blank','noopener,noreferrer');
+  const url='https://www.instagram.com/mille_.mart/';
+  const copy=document.getElementById('reviewCopy');
+  copy.hidden=true;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent='Avaliação copiada! Abra o Instagram, toque em Mensagem, cole o texto e envie.';
+  } catch {
+    copy.value=text;copy.hidden=false;copy.focus();copy.select();
+    status.textContent='Não foi possível copiar automaticamente. Copie o texto abaixo, abra o Instagram e cole em uma mensagem direta.';
+  }
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Abrir Instagram (@mille_.mart).';status.append(link);
  });
 })();
