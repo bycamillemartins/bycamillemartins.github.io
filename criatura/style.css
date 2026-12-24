@@ -298,3 +298,23 @@ body.mobile-reading{--paper:#f7eed8;--ink:#40392e;background:var(--paper)!import
  .reader.two-page .page-footnotes{left:clamp(42px,4vw,66px);right:calc(50% + 40px)}
  .reader.two-page .book-reader-track h1{font-size:clamp(1.65rem,2.6vw,2.55rem)}
 }
+
+/* Leitura contínua no celular, sem botão de modo livro. */
+body.mobile-reading{--page-bg:var(--paper);--page-ink:var(--ink)}
+body.mobile-reading .progress{margin:0}
+body.mobile-reading .page-ribbon{position:fixed;top:calc(var(--scroll-header-height,110px) - 3px);right:3px;z-index:21;width:34px;height:43px;filter:drop-shadow(0 2px 2px #1a160b24)}
+body.mobile-reading .page-ribbon .bookmark-glyph{width:17px;height:30px}
+body.mobile-reading .page-ribbon[aria-pressed=true] .bookmark-glyph{height:40px}
+body.mobile-reading .reading-page{padding-right:clamp(25px,6vw,39px)!important;padding-left:clamp(23px,5vw,33px)!important}
+body.mobile-reading .scroll-resume-bookmark{display:block;margin:10px 18px 4px;padding:10px;border:1px solid #aa9b83;border-radius:4px;color:inherit;background:transparent;font:500 .85rem Arial,sans-serif;min-height:42px}
+body.mobile-reading .appendix-gate,body.mobile-reading .appendix-summary{min-height:max(350px,calc(100svh - var(--scroll-header-height,110px)))}
+body.mobile-reading .appendix-leaf{padding:0}
+body.mobile-reading .appendix-leaf p{font:inherit!important;text-align:center!important;text-indent:0!important;margin:0 auto .9em!important}
+body.mobile-reading .appendix-leaf .appendix-lead{font-style:italic!important}
+body.mobile-reading .appendix-leaf .spoiler-warning{font-size:.87em!important}
+body.mobile-reading .appendix-summary p{margin:0 0 .7em!important}
+body.mobile-reading .appendix-theme,body.mobile-reading .appendix-signature{text-indent:0!important}
+body.mobile-reading .appendix-theme{font-style:italic!important;font-size:.9em!important;margin-top:1.3em!important}
+body.mobile-reading .appendix-signature{text-align:center!important;font-size:.85em!important}
+body.mobile-reading .reader .appendix-actions{margin-top:1.3em}
+body.mobile-reading .chapter-footnotes{margin-top:1.5em}
