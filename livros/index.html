@@ -66,15 +66,43 @@
  .author{padding:26px 0 40px}
 }
 @media(max-width:340px){.section-head{flex-wrap:wrap}.book{padding:12px;gap:11px}.nav{gap:16px}}
+
+/* Catalog: real covers on a compact shelf; add a list item for every new book. */
+.latest{padding-bottom:44px}
+.library{padding:0 0 54px;scroll-margin-top:18px}
+.shelf{list-style:none;margin:0;padding:22px clamp(12px,3vw,30px) 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.shelf-item{min-width:0}
+.shelf-link{display:block;text-decoration:none}
+.shelf-art{height:242px;display:flex;align-items:flex-end;justify-content:center;padding:10px 8px 3px;border-bottom:7px solid var(--accent);box-shadow:0 5px 8px -6px #0008}
+.shelf-art img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:1050 / 1633;object-fit:contain;box-shadow:5px 4px 12px #0003;border-radius:2px;transition:transform .2s ease}
+.shelf-link:hover .shelf-art img{transform:translateY(-4px)}
+.shelf-info{padding:15px 6px 10px;text-align:center}
+.shelf-info h3{font-size:clamp(25px,3vw,33px);line-height:1.1;overflow-wrap:anywhere}
+.shelf-info p{font-size:12px;color:var(--muted);margin:5px 0 8px}
+.shelf-read{font:500 12px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+@media(max-width:800px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf-art{height:211px}}
+@media(max-width:650px){.nav{gap:16px}.nav a{font-size:12px}.latest{padding-bottom:32px}.library{padding-bottom:36px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:12px 12px 8px}.shelf-art{height:clamp(134px,44vw,190px);padding:6px 4px 2px;border-bottom-width:5px}.shelf-info{padding:11px 0 8px}.shelf-info h3{font-size:25px}.shelf-info p{font-size:11px;line-height:1.4}.shelf-read{font-size:11px}.library .future{font-size:13px;max-width:310px;margin:15px auto 0}}
+@media(prefers-reduced-motion:reduce){.shelf-art img{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="wordmark" href="/livros/">Camille Martins</a><nav class="nav" aria-label="Menu"><a href="#obras">Obras</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="wordmark" href="/livros/">Camille Martins</a><nav class="nav" aria-label="Menu"><a href="#recente">Mais recente</a><a href="#obras">Biblioteca</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap"><h1>Livros de Camille Martins</h1><p>Cada livro, uma maneira diferente de existir.</p><div class="rule" aria-hidden="true"></div></div></section>
-<section class="books wrap" id="obras"><div class="section-head"><h2>Obras literárias</h2><span class="small">1 obra publicada</span></div>
+<section class="books latest wrap" id="recente"><div class="section-head"><h2>Publicação mais recente</h2></div>
 <article class="book"><a href="/criatura/" aria-label="Conhecer o livro Criatura"><img class="cover" src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original do livro Criatura"></a><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3><p class="by">Camille Martins de Almeida</p></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
-<p class="future">Novas obras serão reunidas aqui.</p>
+</section>
+<section class="library wrap" id="obras" aria-labelledby="library-title">
+  <div class="section-head"><h2 id="library-title">Biblioteca</h2><span class="small">1 livro</span></div>
+  <ul class="shelf" role="list">
+    <li class="shelf-item">
+      <a href="/criatura/" class="shelf-link" aria-label="Conhecer e ler Criatura">
+        <div class="shelf-art"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa de Criatura" loading="lazy"></div>
+        <div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Ler gratuitamente <span aria-hidden="true">↗</span></span></div>
+      </a>
+    </li>
+  </ul>
+  <p class="future">Novos livros serão adicionados à estante conforme forem publicados.</p>
 </section>
 <section class="author wrap" id="autora"><img class="portrait" src="/criatura/assets/autora-original.webp?v=88d2595a" alt="Retrato de Camille Martins" width="132" height="132" loading="lazy"><div><div class="label">Sobre a autora</div><h2>Camille Martins</h2><p>Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.</p><a class="plain" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Fale com a autora pelo Instagram</a></div></section>
 </main>
