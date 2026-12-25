@@ -83,6 +83,19 @@
 @media(max-width:800px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf-art{height:211px}}
 @media(max-width:650px){.nav{gap:16px}.nav a{font-size:12px}.latest{padding-bottom:32px}.library{padding-bottom:36px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:12px 12px 8px}.shelf-art{height:clamp(134px,44vw,190px);padding:6px 4px 2px;border-bottom-width:5px}.shelf-info{padding:11px 0 8px}.shelf-info h3{font-size:25px}.shelf-info p{font-size:11px;line-height:1.4}.shelf-read{font-size:11px}.library .future{font-size:13px;max-width:310px;margin:15px auto 0}}
 @media(prefers-reduced-motion:reduce){.shelf-art img{transition:none}}
+
+/* The complete catalog remains in the HTML for accessibility and search engines. */
+.library [hidden]{display:none!important}
+.catalog-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(145px,1fr) minmax(145px,1fr);gap:12px;margin:-4px 0 18px}
+.catalog-field{display:flex;flex-direction:column;gap:5px;font:12px system-ui,sans-serif;color:var(--muted);min-width:0}
+.catalog-field input,.catalog-field select{min-width:0;min-height:42px;width:100%;border:1px solid var(--line);border-radius:3px;color:var(--ink);background:var(--paper);padding:9px 10px;font:14px system-ui,sans-serif}
+.catalog-field input::placeholder{color:var(--muted);opacity:1}.catalog-field :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.catalog-pagination{text-align:center;margin:18px 0 0}.catalog-pagination .small{margin:0 0 10px}
+.catalog-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.catalog-buttons button{cursor:pointer;background:var(--paper);color:var(--ink)}
+.catalog-buttons #catalogMore{background:var(--button);color:var(--paper);border-color:var(--button)}
+.catalog-empty{padding:20px;border:1px solid var(--line);color:var(--muted);text-align:center}
+@media(max-width:650px){.catalog-tools{grid-template-columns:1fr 1fr;gap:10px}.catalog-search{grid-column:1 / -1}.catalog-field input,.catalog-field select{font-size:16px}.catalog-pagination{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -93,15 +106,28 @@
 <article class="book"><a href="/criatura/" aria-label="Conhecer o livro Criatura"><img class="cover" src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original do livro Criatura"></a><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3><p class="by">Camille Martins de Almeida</p></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
 </section>
 <section class="library wrap" id="obras" aria-labelledby="library-title">
-  <div class="section-head"><h2 id="library-title">Biblioteca</h2><span class="small">1 livro</span></div>
-  <ul class="shelf" role="list">
-    <li class="shelf-item">
+  <div class="section-head"><h2 id="library-title">Biblioteca</h2><span class="small" id="bookCount">1 livro</span></div>
+  <div class="catalog-tools" id="catalogTools" hidden>
+    <label class="catalog-field catalog-search"><span>Buscar livro</span><input id="bookSearch" type="search" placeholder="Título ou gênero" autocomplete="off"></label>
+    <label class="catalog-field"><span>Ordenar</span><select id="bookOrder"><option value="newest">Mais recentes</option><option value="oldest">Mais antigos</option><option value="title">Título (A–Z)</option></select></label>
+    <label class="catalog-field" id="genreField" hidden><span>Gênero</span><select id="bookGenre"><option value="">Todos os gêneros</option></select></label>
+  </div>
+  <ul class="shelf" id="bookShelf" role="list">
+    <li class="shelf-item" data-title="Criatura" data-genre="Romance psicológico" data-published="2026">
       <a href="/criatura/" class="shelf-link" aria-label="Conhecer e ler Criatura">
         <div class="shelf-art"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa de Criatura" loading="lazy"></div>
         <div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Ler gratuitamente <span aria-hidden="true">↗</span></span></div>
       </a>
     </li>
   </ul>
+  <p class="catalog-empty" id="catalogEmpty" hidden>Nenhum livro encontrado. Tente outro título ou gênero.</p>
+  <div class="catalog-pagination" id="catalogPagination" hidden>
+    <p class="small" id="catalogStatus" role="status" aria-live="polite"></p>
+    <div class="catalog-buttons">
+      <button type="button" class="btn" id="catalogMore" aria-controls="bookShelf">Ver mais livros</button>
+      <button type="button" class="btn" id="catalogLess" aria-controls="bookShelf" hidden>Ver menos</button>
+    </div>
+  </div>
   <p class="future">Novos livros serão adicionados à estante conforme forem publicados.</p>
 </section>
 <section class="author wrap" id="autora"><img class="portrait" src="/criatura/assets/autora-original.webp?v=88d2595a" alt="Retrato de Camille Martins" width="132" height="132" loading="lazy"><div><div class="label">Sobre a autora</div><h2>Camille Martins</h2><p>Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.</p><a class="plain" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Fale com a autora pelo Instagram</a></div></section>
@@ -110,6 +136,45 @@
 <details class="privacy wrap" id="stats"><summary>Preferências de estatísticas</summary><p>Se permitir, o Google Analytics será usado para contar visitas a esta biblioteca. Recusar não impede o acesso.</p><button id="allow" type="button">Permitir</button><button id="deny" type="button">Recusar</button><p role="status" id="statsStatus"></p></details>
 <script>
 (()=>{const id='G-K19K4N6V0E',key='livros-analytics-consent';let loaded=false;const status=document.getElementById('statsStatus');function choose(value,save=true){if(save){try{localStorage.setItem(key,value)}catch{}}window['ga-disable-'+id]=value!=='yes';if(value==='yes'&&!loaded){loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)}status.textContent=value==='yes'?'Estatísticas permitidas.':'Estatísticas não permitidas.'}document.getElementById('allow').onclick=()=>choose('yes');document.getElementById('deny').onclick=()=>choose('no');try{const v=localStorage.getItem(key);if(v==='yes'||v==='no')choose(v,false)}catch{}})();
+</script>
+<script>
+/* Add future published books as shelf-item entries with title, genre and publication date. */
+(()=>{
+const shelf=document.getElementById('bookShelf'),items=Array.from(shelf.querySelectorAll('.shelf-item'));
+const tools=document.getElementById('catalogTools'),search=document.getElementById('bookSearch'),order=document.getElementById('bookOrder'),genre=document.getElementById('bookGenre');
+const count=document.getElementById('bookCount'),empty=document.getElementById('catalogEmpty'),pagination=document.getElementById('catalogPagination'),status=document.getElementById('catalogStatus'),more=document.getElementById('catalogMore'),less=document.getElementById('catalogLess');
+const phone=matchMedia('(max-width:650px)'),tablet=matchMedia('(max-width:800px)');
+const perPage=()=>phone.matches?4:tablet.matches?6:8;
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+const title=i=>i.dataset.title||i.querySelector('h3')?.textContent||'';
+const category=i=>i.dataset.genre||i.querySelector('.shelf-info p')?.textContent||'';
+const published=i=>i.dataset.published||'';
+const genres=[...new Set(items.map(category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+for(const name of genres){const option=document.createElement('option');option.value=name;option.textContent=name;genre.append(option)}
+document.getElementById('genreField').hidden=genres.length<2;
+tools.hidden=items.length<5;
+count.textContent=items.length+' '+(items.length===1?'livro':'livros');
+let extra=0;
+function render(){
+ const query=normalize(search.value),selected=genre.value;
+ const results=items.filter(i=>(!selected||category(i)===selected)&&normalize(title(i)+' '+category(i)).includes(query));
+ results.sort((a,b)=>order.value==='title'?title(a).localeCompare(title(b),'pt-BR'):order.value==='oldest'?published(a).localeCompare(published(b)):published(b).localeCompare(published(a)));
+ const base=perPage(),visible=Math.min(results.length,base+extra);
+ const visibleSet=new Set(results.slice(0,visible));
+ for(const i of items)i.hidden=!visibleSet.has(i);
+ for(const i of results)shelf.append(i);
+ empty.hidden=results.length!==0;shelf.hidden=results.length===0;
+ more.hidden=visible>=results.length;less.hidden=extra===0||results.length<=base;
+ pagination.hidden=items.length<5&&results.length<=base;
+ status.textContent=results.length?'Mostrando '+visible+' de '+results.length+' '+(results.length===1?'livro':'livros'):'Nenhum resultado';
+}
+function reset(){extra=0;render()}
+search.addEventListener('input',reset);order.addEventListener('change',reset);genre.addEventListener('change',reset);
+more.addEventListener('click',()=>{const previouslyVisible=Array.from(shelf.querySelectorAll('.shelf-item:not([hidden])')).length;extra+=perPage();render();if(more.hidden){const revealed=Array.from(shelf.querySelectorAll('.shelf-item:not([hidden])'))[previouslyVisible];revealed?.querySelector('a')?.focus({preventScroll:true})}});
+less.addEventListener('click',()=>{reset();more.focus({preventScroll:true})});
+for(const media of [phone,tablet])media.addEventListener?.('change',reset);
+render();
+})();
 </script>
 </body>
 </html>
