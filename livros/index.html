@@ -161,13 +161,40 @@
 .shelf-art .flip-spine .flip-spine-title{font-size:8px}
 .shelf-art .flip-spine .flip-spine-author{font-size:6px}
 @media(max-width:650px){.book-visual .flip-spine .flip-spine-title{font-size:8px}.book-visual .flip-spine .flip-spine-author{font-size:6px}}
+
+:root[data-theme="light"]{color-scheme:light;--paper:#f4efe5;--ink:#3f3025;--muted:#705d4d;--line:#d8cab8;--accent:#765d47;--panel:#eae0d1;--button:#5b4534}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#241f1b;--ink:#f2e8d9;--muted:#c6b7a4;--line:#57483b;--accent:#d9bfa1;--panel:#302820;--button:#e2c9ac}
+.theme-toggle{border:1px solid var(--line);border-radius:4px;color:var(--ink);background:transparent;cursor:pointer;padding:7px 10px;font:12px system-ui,sans-serif;white-space:nowrap}
+.catalog-tools{grid-template-columns:minmax(0,1.5fr) minmax(130px,1fr) minmax(130px,1fr)}
+.catalog-tools:has(#genreField[hidden]){grid-template-columns:minmax(0,1.6fr) minmax(130px,1fr)}
+.catalog-tabs{display:flex;gap:9px;margin:0 0 15px}
+.catalog-tab{border:1px solid var(--line);border-radius:3px;padding:8px 15px;background:transparent;color:var(--ink);font:500 13px system-ui,sans-serif;cursor:pointer}
+.catalog-tab[aria-pressed="true"]{background:var(--button);color:var(--paper);border-color:var(--button)}
+.book-dialog{width:min(840px,calc(100% - 30px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:18px;box-shadow:0 14px 70px #0006;border-radius:8px}
+.book-dialog::backdrop{background:#100d0ac0}
+.dialog-header{display:flex;justify-content:space-between;align-items:center;margin:0 5px 12px}
+.dialog-close{width:40px;height:40px;background:transparent;color:var(--ink);border:1px solid var(--line);font:26px/1 system-ui;cursor:pointer;border-radius:4px}
+.detail-book{padding:24px;gap:26px;grid-template-columns:minmax(120px,200px) minmax(0,1fr)}
+.detail-book h3{font-size:clamp(34px,6vw,54px)}
+.detail-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.detail-extra .btn{cursor:pointer;background:transparent;color:var(--ink)}
+.detail-extra #detailFavorite[aria-pressed="true"]{background:var(--button);color:var(--paper)}
+.share-feedback:empty{display:none}
+#detailCopy{display:block;width:100%;padding:10px;border:1px solid var(--line);color:var(--ink);background:var(--panel);font:13px system-ui}
+[hidden]{display:none!important}
+.resume-section{padding:0 0 26px}
+.resume-list{display:flex;flex-wrap:wrap;gap:10px}
+.resume-card{display:flex;align-items:center;gap:12px;flex:1 1 230px;padding:12px 16px;border:1px solid var(--line);border-radius:4px;text-decoration:none;background:var(--panel)}
+.resume-card img{width:38px;height:auto;max-height:60px;object-fit:contain}
+.resume-card strong{font-size:17px;font-weight:400}.resume-card span{display:block}
+@media(max-width:650px){.theme-toggle{font-size:11px;padding:5px 8px}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools:has(#genreField[hidden]){grid-template-columns:1fr}.catalog-search{grid-column:1 / -1}.catalog-field select{min-height:40px}.catalog-tab{padding:8px 12px;font-size:12px}.book-dialog{padding:12px;max-height:92dvh}.detail-book{grid-template-columns:clamp(88px,27vw,120px) minmax(0,1fr);gap:12px;padding:14px}.detail-book h3{font-size:clamp(30px,9vw,40px)}.detail-extra{gap:7px}.detail-extra .btn{flex:1;font-size:11px;padding:8px 6px}.dialog-header{margin-bottom:8px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="wordmark" href="/livros/">Camille Martins</a><nav class="nav" aria-label="Menu"><a href="#recente">Mais recente</a><a href="#obras">Biblioteca</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="wordmark" href="/livros/">Camille Martins</a><nav class="nav" aria-label="Menu"><a href="#recente">Mais recente</a><a href="#obras">Biblioteca</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
 <main>
 <section class="hero"><div class="wrap"><h1>Livros de Camille Martins</h1><p>Cada livro, uma maneira diferente de existir.</p><div class="rule" aria-hidden="true"></div></div></section>
-<section class="books latest wrap" id="recente"><div class="section-head"><h2>Publicação mais recente</h2></div>
+<section class="wrap resume-section" id="continueSection" hidden><div class="section-head"><h2>Continuar lendo</h2></div><div class="resume-list" id="resumeList"></div></section><section class="books latest wrap" id="recente"><div class="section-head"><h2>Publicação mais recente</h2></div>
 <article class="book"><div class="book-visual"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (lançamento)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span><span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Criatura</span><span class="flip-spine-author">Camille Martins de Almeida</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3><p class="by">Camille Martins de Almeida</p></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
 </section>
 <section class="library wrap" id="obras" aria-labelledby="library-title">
@@ -177,10 +204,11 @@
     <label class="catalog-field"><span>Ordenar</span><select id="bookOrder"><option value="newest">Mais recentes</option><option value="oldest">Mais antigos</option><option value="title">Título (A–Z)</option></select></label>
     <label class="catalog-field" id="genreField" hidden><span>Gênero</span><select id="bookGenre"><option value="">Todos os gêneros</option></select></label>
   </div>
+  <div class="catalog-tabs" id="catalogTabs" hidden><button type="button" class="catalog-tab" id="allBooks" aria-pressed="true">Todos</button><button type="button" class="catalog-tab" id="myShelf" aria-pressed="false">Minha estante <span id="favoriteCount"></span></button></div>
   <ul class="shelf" id="bookShelf" role="list">
-    <li class="shelf-item" data-title="Criatura" data-genre="Romance psicológico" data-published="2026">
+    <li class="shelf-item" data-title="Criatura" data-genre="Romance psicológico" data-published="2026" data-author="Camille Martins de Almeida" data-description="Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si." data-read="/criatura/ler.html" data-formats="Leitura integral gratuita · PDF e EPUB disponíveis" data-progress-keys="criatura-chapter,criatura-mobile-chapter">
       <div class="shelf-art"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (biblioteca)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span><span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Criatura</span><span class="flip-spine-author">Camille Martins de Almeida</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div>
-      <a href="/criatura/" class="shelf-link" aria-label="Conhecer e ler Criatura"><div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Ler gratuitamente <span aria-hidden="true">↗</span></span></div></a>
+      <a href="/criatura/" class="shelf-link" aria-label="Conhecer livro Criatura" aria-haspopup="dialog"><div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Conhecer livro <span aria-hidden="true">↗</span></span></div></a>
     </li>
   </ul>
   <p class="catalog-empty" id="catalogEmpty" hidden>Nenhum livro encontrado. Tente outro título ou gênero.</p>
@@ -195,6 +223,18 @@
 </section>
 <section class="author wrap" id="autora"><img class="portrait" src="/criatura/assets/autora-original.webp?v=88d2595a" alt="Retrato de Camille Martins" width="132" height="132" loading="lazy"><div><div class="label">Sobre a autora</div><h2>Camille Martins</h2><p>Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.</p><a class="plain" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Fale com a autora pelo Instagram</a></div></section>
 </main>
+<dialog id="bookDetails" class="book-dialog" aria-labelledby="detailTitle">
+<div class="dialog-header"><span class="small">Sobre o livro</span><button class="dialog-close" type="button" id="detailClose" aria-label="Fechar apresentação" autofocus>×</button></div>
+<article class="book detail-book">
+<div class="book-visual" id="detailCover"></div><div class="book-copy">
+<div class="book-heading"><div class="label" id="detailMeta"></div><h3 id="detailTitle"></h3><p class="by" id="detailAuthor"></p></div>
+<p class="desc" id="detailDescription"></p>
+<div class="actions"><a class="btn primary" id="detailInfo" href="/criatura/">Conhecer e ler</a><a class="btn" id="detailRead" href="/criatura/ler.html">Começar leitura</a></div>
+<p class="small" id="detailFormats"></p>
+</div></article>
+<div class="detail-extra"><button class="btn" type="button" id="detailFavorite" aria-pressed="false">Salvar na minha estante</button><button class="btn" type="button" id="detailShare">Compartilhar</button></div>
+<p class="small share-feedback" id="detailStatus" role="status"></p><input id="detailCopy" type="url" aria-label="Link para copiar" readonly hidden>
+</dialog>
 <footer class="footer"><div class="wrap"><span>© Camille Martins de Almeida</span><a href="/criatura/">Criatura</a></div></footer>
 <details class="privacy wrap" id="stats"><summary>Preferências de estatísticas</summary><p>Se permitir, o Google Analytics será usado para contar visitas a esta biblioteca. Recusar não impede o acesso.</p><button id="allow" type="button">Permitir</button><button id="deny" type="button">Recusar</button><p role="status" id="statsStatus"></p></details>
 <script>
@@ -215,18 +255,24 @@ const published=i=>i.dataset.published||'';
 const genres=[...new Set(items.map(category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 for(const name of genres){const option=document.createElement('option');option.value=name;option.textContent=name;genre.append(option)}
 document.getElementById('genreField').hidden=genres.length<2;
-tools.hidden=items.length<5;
+tools.hidden=false;
+const tabs=document.getElementById('catalogTabs'),allBooks=document.getElementById('allBooks'),myShelf=document.getElementById('myShelf'),favoriteCount=document.getElementById('favoriteCount');
+const favoriteKey='livros-camille-favoritos';let favorites=new Set();try{const saved=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch{}
+const bookId=i=>i.querySelector('.shelf-link').pathname;let favoritesOnly=false;tabs.hidden=false;
+function updateFavorites(){favoriteCount.textContent=favorites.size?'('+favorites.size+')':'';allBooks.setAttribute('aria-pressed',String(!favoritesOnly));myShelf.setAttribute('aria-pressed',String(favoritesOnly))}
+function hasProgress(i){try{return (i.dataset.progressKeys||'').split(',').filter(Boolean).some(k=>localStorage.getItem(k)!==null)}catch{return false}}
+updateFavorites();
 count.textContent=items.length+' '+(items.length===1?'livro':'livros');
 let extra=0;
 function render(){
  const query=normalize(search.value),selected=genre.value;
- const results=items.filter(i=>(!selected||category(i)===selected)&&normalize(title(i)+' '+category(i)).includes(query));
+ const results=items.filter(i=>(!favoritesOnly||favorites.has(bookId(i)))&&(!selected||category(i)===selected)&&normalize(title(i)+' '+category(i)).includes(query));
  results.sort((a,b)=>order.value==='title'?title(a).localeCompare(title(b),'pt-BR'):order.value==='oldest'?published(a).localeCompare(published(b)):published(b).localeCompare(published(a)));
  const base=perPage(),visible=Math.min(results.length,base+extra);
  const visibleSet=new Set(results.slice(0,visible));
  for(const i of items)i.hidden=!visibleSet.has(i);
  for(const i of results)shelf.append(i);
- empty.hidden=results.length!==0;shelf.hidden=results.length===0;
+ empty.hidden=results.length!==0;shelf.hidden=results.length===0;empty.textContent=favoritesOnly&&!results.length&&!query&&!selected?'Sua estante ainda não tem livros salvos. Abra uma obra e salve-a aqui.':'Nenhum livro encontrado. Tente outro título ou gênero.';
  more.hidden=visible>=results.length;less.hidden=extra===0||results.length<=base;
  pagination.hidden=items.length<5&&results.length<=base;
  status.textContent=results.length?'Mostrando '+visible+' de '+results.length+' '+(results.length===1?'livro':'livros'):'Nenhum resultado';
@@ -235,6 +281,32 @@ function reset(){extra=0;render()}
 search.addEventListener('input',reset);order.addEventListener('change',reset);genre.addEventListener('change',reset);
 more.addEventListener('click',()=>{const previouslyVisible=Array.from(shelf.querySelectorAll('.shelf-item:not([hidden])')).length;extra+=perPage();render();if(more.hidden){const revealed=Array.from(shelf.querySelectorAll('.shelf-item:not([hidden])'))[previouslyVisible];revealed?.querySelector('a')?.focus({preventScroll:true})}});
 less.addEventListener('click',()=>{reset();more.focus({preventScroll:true})});
+allBooks.addEventListener('click',()=>{favoritesOnly=false;updateFavorites();reset()});
+myShelf.addEventListener('click',()=>{favoritesOnly=true;updateFavorites();reset()});
+const dialog=document.getElementById('bookDetails'),cover=document.getElementById('detailCover'),detailTitle=document.getElementById('detailTitle'),detailFavorite=document.getElementById('detailFavorite'),detailStatus=document.getElementById('detailStatus'),detailCopy=document.getElementById('detailCopy');
+let current=null,opener=null;
+function favoriteState(){const yes=current&&favorites.has(bookId(current));detailFavorite.setAttribute('aria-pressed',String(Boolean(yes)));detailFavorite.textContent=yes?'Remover da minha estante':'Salvar na minha estante'}
+function openDetails(i,link){
+ if(!dialog.showModal)return false;
+ current=i;opener=link;detailTitle.textContent=title(i);
+ document.getElementById('detailMeta').textContent=category(i)+(published(i)?' · '+published(i).slice(0,4):'');
+ document.getElementById('detailAuthor').textContent=i.dataset.author||'Camille Martins de Almeida';
+ document.getElementById('detailDescription').textContent=i.dataset.description||'';
+ document.getElementById('detailInfo').href=link.href;
+ const read=document.getElementById('detailRead');read.href=i.dataset.read||link.href;read.textContent=hasProgress(i)?'Continuar leitura':'Começar leitura';
+ document.getElementById('detailFormats').textContent=i.dataset.formats||'';
+ cover.replaceChildren();const original=i.querySelector('.flip-control');if(original){const flip=original.cloneNode(true);flip.setAttribute('aria-pressed','false');flip.setAttribute('aria-label','Virar capa de '+title(i));flip.querySelector('.flip-label').firstChild.textContent='Ver contracapa ';cover.append(flip)}
+ favoriteState();detailStatus.textContent='';detailCopy.hidden=true;dialog.showModal();return true;
+}
+shelf.addEventListener('click',e=>{const link=e.target.closest('.shelf-link');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;const item=link.closest('.shelf-item');if(item&&openDetails(item,link))e.preventDefault()});
+document.getElementById('detailClose').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener('close',()=>{if(opener&&!opener.closest('.shelf-item').hidden)opener.focus();else myShelf.focus()});
+detailFavorite.onclick=()=>{if(!current)return;const id=bookId(current);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]));detailStatus.textContent=favorites.has(id)?'Livro salvo na sua estante.':'Livro removido da sua estante.'}catch{detailStatus.textContent='A escolha será mantida apenas enquanto esta página estiver aberta.'}favoriteState();updateFavorites();render()};
+document.getElementById('detailShare').onclick=async()=>{if(!current)return;const url=current.querySelector('.shelf-link').href;const name=title(current);try{if(navigator.share){await navigator.share({title:name,text:'Leia '+name+', de Camille Martins.',url});return}if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);detailStatus.textContent='Link copiado.';return}}catch(e){if(e.name==='AbortError')return}detailCopy.value=url;detailCopy.hidden=false;detailCopy.select();detailStatus.textContent='Copie o endereço do livro.'};
+const resumeList=document.getElementById('resumeList'),resumeSection=document.getElementById('continueSection');
+for(const item of items.filter(hasProgress)){const a=document.createElement('a');a.className='resume-card';a.href=item.dataset.read||item.querySelector('.shelf-link').href;const image=item.querySelector('.flip-front img');if(image){const img=document.createElement('img');img.src=image.src;img.alt='';a.append(img)}const text=document.createElement('span'),name=document.createElement('strong'),label=document.createElement('span');name.textContent=title(item);label.className='small';label.textContent='Continuar de onde parei';text.append(name,label);a.append(text);resumeList.append(a)}
+resumeSection.hidden=!resumeList.children.length;
 for(const media of [phone,tablet])media.addEventListener?.('change',reset);
 render();
 })();
@@ -246,6 +318,9 @@ document.addEventListener('click',event=>{
  button.setAttribute('aria-pressed',String(turned));
  button.querySelector('.flip-label').firstChild.textContent=turned?'Ver capa ':'Ver contracapa ';
 });
+</script>
+<script>
+(()=>{const root=document.documentElement,button=document.getElementById('libraryTheme'),media=matchMedia('(prefers-color-scheme:dark)'),key='camille-library-theme';let choice;try{choice=localStorage.getItem(key)}catch{}if(choice==='light'||choice==='dark')root.dataset.theme=choice;function update(){const dark=(root.dataset.theme|| (media.matches?'dark':'light'))==='dark';button.textContent=dark?'☀ Tema claro':'☾ Tema escuro';button.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro')}button.hidden=false;button.onclick=()=>{const dark=(root.dataset.theme||(media.matches?'dark':'light'))==='dark';root.dataset.theme=dark?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch{}update()};media.addEventListener?.('change',update);update()})();
 </script>
 </body>
 </html>
