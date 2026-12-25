@@ -6,7 +6,7 @@ const sections=[...main.querySelectorAll('.reading-chapter')],byId=new Map(secti
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 const gate=16,isAppendix=i=>i>=17&&byId.has(i);
 let spoilers=false;try{spoilers=sessionStorage.getItem('criatura-appendix-consent')==='yes'}catch{}
-const query=new URLSearchParams(location.search),restart=query.has('start'),position=window.CriaturaPosition;
+const query=new URLSearchParams(location.search),restart=query.has('start'),position=window.CriaturaPosition;const shared=query.get('trecho')?.match(/^(\d+-\d+):(\d+):(\d+)$/);const sharedMark=shared?position?.anchor(shared[1],Number(shared[2]),Number(shared[3])):null;
 if(restart){spoilers=false;try{sessionStorage.removeItem('criatura-appendix-consent')}catch{}}
 function allow(i){return byId.has(i)&&(!isAppendix(i)||spoilers)}
 function safe(i){return allow(i)?i:isAppendix(i)?gate:0}
@@ -56,9 +56,9 @@ function report(){
  bar.style.width=(reachedEnd?100:pct)+'%';progress.setAttribute('aria-valuenow',reachedEnd?100:pct);
  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
  history.replaceState(null,'',url.pathname+url.search+url.hash);
- put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);
+ if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);}
  bookmarkState();
- if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact){position?.set(savedExact);exactHold=null}position?.decorate(main,bookmark?.anchor);
+ if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact){if(!sharedMark)position?.set(savedExact);exactHold=null}position?.decorate(main,sharedMark||bookmark?.anchor);
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:reachedEnd?100:pct,lastPage:reachedEnd}}));
 }
 function jump(i,toFraction=0){
@@ -99,7 +99,7 @@ const init=()=>{
  const requested=restart?0:m?Number(m[1]):saved,id=safe(requested);
  const count=Number(get('criatura-page-count'))||1;
  const savedFraction=count>1?(Number(get('criatura-page'))||0)/(count-1):Number(get('criatura-mobile-fraction'))||0;
- initializing=false;bookmarkState();const anchor=position?.get();if(restart||id!==requested||id!==saved||anchor?.chapter!==id||!jumpAnchor(anchor))jump(id,!restart&&id===saved&&id===requested?savedFraction:0);
+ initializing=false;bookmarkState();if(sharedMark&&allow(sharedMark.chapter)&&jumpAnchor(sharedMark)){notice('Trecho compartilhado · seu progresso anterior foi preservado.');return;}const anchor=position?.get();if(restart||id!==requested||id!==saved||anchor?.chapter!==id||!jumpAnchor(anchor))jump(id,!restart&&id===saved&&id===requested?savedFraction:0);
 };
 if(document.fonts?.ready)document.fonts.ready.then(init,init);else init();
 })();
