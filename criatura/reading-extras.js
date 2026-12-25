@@ -168,11 +168,11 @@ quoteDialog.addEventListener('close',()=>{activeDrawing++;if(quoteReturn==='favo
 download.onclick=()=>{
  const a=document.createElement('a');a.download='Criatura-citacao.png';a.href=canvas.toDataURL('image/png');document.body.append(a);a.click();a.remove();quoteStatus.textContent='Imagem pronta para salvar.';
 };
-share.onclick=async()=>{if(!activeFile)return;try{await navigator.share({files:[activeFile],title:'Criatura',text:activeQuote.text+'\n'+activeQuote.url});}catch(e){if(e.name!=='AbortError')quoteStatus.textContent='Você também pode baixar a imagem e compartilhá-la.'}};
+share.onclick=async()=>{if(!activeFile)return;try{await navigator.share({files:[activeFile],title:'Criatura',text:activeQuote.text+'\n'+activeQuote.url});window.dispatchEvent(new CustomEvent('criatura:quote-shared',{detail:{chapter:activeQuote.chapter}}));}catch(e){if(e.name!=='AbortError')quoteStatus.textContent='Você também pode baixar a imagem e compartilhá-la.'}};
 copy.onclick=async()=>{
  if(!activeQuote)return;
  const text='“'+activeQuote.text+'”\n— Camille Martins de Almeida, Criatura\n'+activeQuote.url;
- try{await navigator.clipboard.writeText(text);quoteStatus.textContent='Citação copiada.';}
+ try{await navigator.clipboard.writeText(text);quoteStatus.textContent='Citação copiada.';window.dispatchEvent(new CustomEvent('criatura:quote-shared',{detail:{chapter:activeQuote.chapter}}));}
  catch{const t=$('quoteTextFallback');t.value=text;t.hidden=false;t.focus();t.select();quoteStatus.textContent='Selecione e copie o texto abaixo.';}
 };
 })();
