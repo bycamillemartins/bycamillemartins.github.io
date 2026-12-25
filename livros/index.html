@@ -195,14 +195,28 @@
 .theme-toggle{width:36px;height:36px;display:inline-grid;place-items:center;font:20px/1 system-ui,sans-serif;padding:0}
 @media(min-width:651px){.theme-toggle{position:absolute;right:0}}
 @media(max-width:650px){.top{padding:10px 0}.top .wrap{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:8px 12px}.nav{gap:12px}.nav a{font-size:12px}.theme-toggle{width:31px;height:31px;font-size:17px}.hero{padding-top:26px}.author h2{margin-top:0}.book-heading h3{margin-bottom:0}}
+
+/* Reader interactions */
+.reader-tools{margin-bottom:56px}.reader-panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(18px,3vw,32px)}
+.reader-panel h3{font-size:clamp(25px,4vw,34px);margin-bottom:12px}.mood-row{display:flex;flex-wrap:wrap;gap:8px}.mood-row .btn,.reader-panel button,.reading-status button{cursor:pointer;color:var(--ink);background:transparent}.mood-row .btn[aria-pressed=true]{color:var(--paper);background:var(--button);border-color:var(--button)}.mood-result{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mood-result p{flex:1 1 160px;margin:0}.mood-result .btn{white-space:nowrap}.reader-panel details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.reader-panel summary,.reader-private summary{cursor:pointer;font:600 14px/1.5 system-ui,sans-serif}.fragment-text{font:italic clamp(19px,3vw,24px)/1.5 Bodoni,Georgia,serif;margin:12px 0}.fragment-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reading-status{margin-top:12px;display:grid;gap:6px}.reader-field{display:grid;gap:6px;font:13px/1.5 system-ui,sans-serif;color:var(--muted)}.reader-field select,.reader-field textarea{width:100%;border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--paper);color:var(--ink);font:inherit;min-height:42px}.reader-field textarea{resize:vertical;min-height:90px}.reader-private{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.reader-private .reader-field{margin:12px 0}.reader-private p{margin:6px 0}.reader-tools .small{margin:8px 0}.shelf-state{font:11px system-ui,sans-serif;color:var(--muted);margin-top:5px}.shelf-filter{margin-bottom:12px;max-width:320px}.upcoming{border-top:1px solid var(--line);padding:19px 0;margin-top:22px}.upcoming h3{font-size:26px}.upcoming p{margin:5px 0 8px}.reader-private .btn{background:transparent;color:var(--ink);cursor:pointer}.reader-private .btn.primary{background:var(--button);color:var(--paper)}.reader-tools [hidden]{display:none!important}
+@media(max-width:650px){.reader-tools{margin-bottom:36px}.reader-panel{padding:18px 14px}.mood-row .btn{flex:1 1 42%;padding:8px 9px;font-size:12px}.mood-result .btn{width:100%}.reader-private .btn{min-height:44px}.upcoming{margin-top:17px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="#recente">Mais recente</a><a href="#obras">Biblioteca</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
+<header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="#recente">Mais recente</a><a href="#obras">Biblioteca</a><a href="#descobrir">Descobrir</a><a href="#autora">A autora</a><a href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Contato</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
 <main>
 <section class="hero"><div class="wrap"><h1>Livros de Camille Martins</h1><p>Cada livro, uma maneira diferente de existir.</p><div class="rule" aria-hidden="true"></div></div></section>
 <section class="wrap resume-section" id="continueSection" hidden><div class="section-head"><h2>Continuar lendo</h2></div><div class="resume-list" id="resumeList"></div></section><section class="books latest wrap" id="recente"><div class="section-head"><h2>Publicação mais recente</h2></div>
 <article class="book"><div class="book-visual"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (lançamento)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound" role="img" aria-label="Contracapa original de Criatura"></span><span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Criatura</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
+</section>
+<section class="reader-tools wrap" id="descobrir" aria-labelledby="discoverHeading" hidden>
+<div class="section-head"><h2 id="discoverHeading">Descubra sua próxima leitura</h2></div>
+<div class="reader-panel">
+<h3>O que você gostaria de sentir hoje?</h3>
+<div class="mood-row" id="moodChoices"><button class="btn" type="button" data-mood="melancolia" aria-pressed="false">Melancolia</button><button class="btn" type="button" data-mood="mistério" aria-pressed="false">Mistério</button><button class="btn" type="button" data-mood="amor" aria-pressed="false">Amor</button><button class="btn" type="button" data-mood="reflexão" aria-pressed="false">Reflexão</button><button class="btn" type="button" data-mood="surpresa" aria-pressed="false">Surpreenda-me ↻</button></div>
+<div class="mood-result" id="moodResult" hidden><p id="moodMessage" role="status"></p><button class="btn" type="button" id="moodOpen" hidden>Conhecer livro</button></div>
+<details><summary>Fragmentos literários</summary><blockquote class="fragment-text" id="fragmentText"></blockquote><div class="fragment-line"><span class="small" id="fragmentSource"></span><button class="btn" id="nextFragment" type="button">Outro fragmento ↻</button></div></details>
+</div>
 </section>
 <section class="library wrap" id="obras" aria-labelledby="library-title">
   <div class="section-head"><h2 id="library-title">Biblioteca</h2><span class="small" id="bookCount">1 livro</span></div>
@@ -212,8 +226,9 @@
     <label class="catalog-field" id="genreField" hidden><span>Gênero</span><select id="bookGenre"><option value="">Todos os gêneros</option></select></label>
   </div>
   <div class="catalog-tabs" id="catalogTabs" hidden><button type="button" class="catalog-tab" id="allBooks" aria-pressed="true">Todos</button><button type="button" class="catalog-tab" id="myShelf" aria-pressed="false">Minha estante <span id="favoriteCount"></span></button></div>
+  <label class="reader-field shelf-filter" id="shelfFilterWrap" hidden><span>Minha estante</span><select id="shelfFilter"><option value="">Todos os salvos</option><option value="want">Quero ler</option><option value="reading">Estou lendo</option><option value="done">Já li</option></select></label>
   <ul class="shelf" id="bookShelf" role="list">
-    <li class="shelf-item" data-title="Criatura" data-genre="Romance psicológico" data-published="2026" data-description="Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si." data-read="/criatura/ler.html" data-formats="Leitura integral gratuita · PDF e EPUB disponíveis" data-progress-keys="criatura-chapter,criatura-mobile-chapter">
+    <li class="shelf-item" data-title="Criatura" data-moods="melancolia,mistério,reflexão" data-genre="Romance psicológico" data-published="2026" data-description="Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si." data-read="/criatura/ler.html" data-formats="Leitura integral gratuita · PDF e EPUB disponíveis" data-progress-keys="criatura-chapter,criatura-mobile-chapter">
       <div class="shelf-art"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (biblioteca)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound" role="img" aria-label="Contracapa original de Criatura"></span><span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Criatura</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div>
       <a href="/criatura/" class="shelf-link" aria-label="Conhecer livro Criatura" aria-haspopup="dialog"><div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Conhecer livro <span aria-hidden="true">↗</span></span></div></a>
     </li>
@@ -226,7 +241,7 @@
       <button type="button" class="btn" id="catalogLess" aria-controls="bookShelf" hidden>Ver menos</button>
     </div>
   </div>
-  <p class="future">Novos livros serão adicionados à estante conforme forem publicados.</p>
+  <div class="upcoming"><h3>Próximas publicações</h3><p class="small">Novas obras serão reunidas aqui assim que forem anunciadas.</p><a class="plain small" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Acompanhar novidades pelo Instagram ↗</a></div>
 </section>
 <section class="author wrap" id="autora"><img class="portrait" src="/criatura/assets/autora-original.webp?v=88d2595a" alt="Retrato da autora" width="132" height="132" loading="lazy"><div><h2>Sobre a autora</h2><p>Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.</p><a class="plain" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Fale com a autora pelo Instagram</a></div></section>
 </main>
@@ -240,6 +255,8 @@
 <p class="small" id="detailFormats"></p>
 </div></article>
 <div class="detail-extra"><button class="btn" type="button" id="detailFavorite" aria-pressed="false">Salvar na minha estante</button><button class="btn" type="button" id="detailShare">Compartilhar</button></div>
+<div class="reading-status"><label class="reader-field"><span>Meu progresso</span><select id="readingState"><option value="">Não adicionar à estante</option><option value="want">Quero ler</option><option value="reading">Estou lendo</option><option value="done">Já li</option></select></label></div>
+<details class="reader-private" id="privateDetails"><summary>Meu diário e avaliação</summary><p class="small">Suas anotações e avaliação ficam somente neste navegador.</p><label class="reader-field">Minha avaliação<select id="readerRating"><option value="">Sem avaliação</option><option value="1">1 de 5 estrelas</option><option value="2">2 de 5 estrelas</option><option value="3">3 de 5 estrelas</option><option value="4">4 de 5 estrelas</option><option value="5">5 de 5 estrelas</option></select></label><label class="reader-field">Minhas reflexões<textarea id="readerNotes" maxlength="10000" placeholder="O que este livro despertou em você?"></textarea></label><button type="button" class="btn primary" id="saveJournal">Salvar diário</button><p class="small" id="journalStatus" role="status"></p><a class="plain small" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Enviar uma opinião à autora pelo Instagram ↗</a></details>
 <p class="small share-feedback" id="detailStatus" role="status"></p><input id="detailCopy" type="url" aria-label="Link para copiar" readonly hidden>
 </dialog>
 <footer class="footer"><div class="wrap"><span>© 2026</span><a href="/criatura/">Criatura</a></div></footer>
@@ -266,20 +283,31 @@ tools.hidden=false;
 const tabs=document.getElementById('catalogTabs'),allBooks=document.getElementById('allBooks'),myShelf=document.getElementById('myShelf'),favoriteCount=document.getElementById('favoriteCount');
 const favoriteKey='livros-camille-favoritos';let favorites=new Set();try{const saved=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch{}
 const bookId=i=>i.querySelector('.shelf-link').pathname;let favoritesOnly=false;tabs.hidden=false;
-function updateFavorites(){favoriteCount.textContent=favorites.size?'('+favorites.size+')':'';allBooks.setAttribute('aria-pressed',String(!favoritesOnly));myShelf.setAttribute('aria-pressed',String(favoritesOnly))}
+const shelfFilter=document.getElementById('shelfFilter'),shelfFilterWrap=document.getElementById('shelfFilterWrap'),readingState=document.getElementById('readingState'),readerRating=document.getElementById('readerRating'),readerNotes=document.getElementById('readerNotes'),journalStatus=document.getElementById('journalStatus'),stateKey='livros-reading-state-v1',journalKey='livros-journal-v1';
+function getRecord(key){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
+const reading=getRecord(stateKey),journals=getRecord(journalKey),stateLabels={want:'Quero ler',reading:'Estou lendo',done:'Já li'};
+function stateFor(i){const id=bookId(i);return favorites.has(id)?(stateLabels[reading[id]]?reading[id]:'want'):''}
+function storeRecord(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function refreshShelfState(){shelfFilterWrap.hidden=!favoritesOnly;for(const i of items){let tag=i.querySelector('.shelf-state');if(!tag){tag=document.createElement('div');tag.className='shelf-state';i.querySelector('.shelf-info').append(tag)}const value=stateFor(i);tag.hidden=!value;tag.textContent=stateLabels[value]||''}}
+function saveReading(value){if(!current)return;const id=bookId(current);if(value){favorites.add(id);reading[id]=value}else{favorites.delete(id);delete reading[id]}const a=storeRecord(favoriteKey,[...favorites]),b=storeRecord(stateKey,reading);detailStatus.textContent=a&&b?(value?'Estante atualizada.':'Livro removido da estante.'):'Escolha mantida apenas nesta sessão.';favoriteState();updateFavorites();render()}
+readingState.onchange=()=>saveReading(readingState.value);
+shelfFilter.onchange=()=>reset();
+document.getElementById('saveJournal').onclick=()=>{if(!current)return;const id=bookId(current);journals[id]={rating:readerRating.value,notes:readerNotes.value};journalStatus.textContent=storeRecord(journalKey,journals)?'Diário salvo neste navegador.':'Não foi possível salvar neste navegador.'};
+
+function updateFavorites(){refreshShelfState();favoriteCount.textContent=favorites.size?'('+favorites.size+')':'';allBooks.setAttribute('aria-pressed',String(!favoritesOnly));myShelf.setAttribute('aria-pressed',String(favoritesOnly))}
 function hasProgress(i){try{return (i.dataset.progressKeys||'').split(',').filter(Boolean).some(k=>localStorage.getItem(k)!==null)}catch{return false}}
 updateFavorites();
 count.textContent=items.length+' '+(items.length===1?'livro':'livros');
 let extra=0;
 function render(){
  const query=normalize(search.value),selected=genre.value;
- const results=items.filter(i=>(!favoritesOnly||favorites.has(bookId(i)))&&(!selected||category(i)===selected)&&normalize(title(i)+' '+category(i)).includes(query));
+ const results=items.filter(i=>(!favoritesOnly||(favorites.has(bookId(i))&&(!shelfFilter.value||stateFor(i)===shelfFilter.value)))&&(!selected||category(i)===selected)&&normalize(title(i)+' '+category(i)).includes(query));
  results.sort((a,b)=>order.value==='title'?title(a).localeCompare(title(b),'pt-BR'):order.value==='oldest'?published(a).localeCompare(published(b)):published(b).localeCompare(published(a)));
  const base=perPage(),visible=Math.min(results.length,base+extra);
  const visibleSet=new Set(results.slice(0,visible));
  for(const i of items)i.hidden=!visibleSet.has(i);
  for(const i of results)shelf.append(i);
- empty.hidden=results.length!==0;shelf.hidden=results.length===0;empty.textContent=favoritesOnly&&!results.length&&!query&&!selected?'Sua estante ainda não tem livros salvos. Abra uma obra e salve-a aqui.':'Nenhum livro encontrado. Tente outro título ou gênero.';
+ empty.hidden=results.length!==0;shelf.hidden=results.length===0;empty.textContent=favoritesOnly&&!results.length&&!query&&!selected?'Nenhum livro nesta categoria. Abra uma obra para atualizar sua estante.':'Nenhum livro encontrado. Tente outro título ou gênero.';
  more.hidden=visible>=results.length;less.hidden=extra===0||results.length<=base;
  pagination.hidden=items.length<5&&results.length<=base;
  status.textContent=results.length?'Mostrando '+visible+' de '+results.length+' '+(results.length===1?'livro':'livros'):'Nenhum resultado';
@@ -292,14 +320,14 @@ allBooks.addEventListener('click',()=>{favoritesOnly=false;updateFavorites();res
 myShelf.addEventListener('click',()=>{favoritesOnly=true;updateFavorites();reset()});
 const dialog=document.getElementById('bookDetails'),cover=document.getElementById('detailCover'),detailTitle=document.getElementById('detailTitle'),detailFavorite=document.getElementById('detailFavorite'),detailStatus=document.getElementById('detailStatus'),detailCopy=document.getElementById('detailCopy');
 let current=null,opener=null;
-function favoriteState(){const yes=current&&favorites.has(bookId(current));detailFavorite.setAttribute('aria-pressed',String(Boolean(yes)));detailFavorite.textContent=yes?'Remover da minha estante':'Salvar na minha estante'}
+function favoriteState(){const yes=current&&favorites.has(bookId(current));readingState.value=current?stateFor(current):'';detailFavorite.setAttribute('aria-pressed',String(Boolean(yes)));detailFavorite.textContent=yes?'Remover da minha estante':'Salvar na minha estante'}
 function openDetails(i,link){
  if(!dialog.showModal)return false;
- current=i;opener=link;detailTitle.textContent=title(i);
+ current=i;opener=link;detailTitle.textContent=title(i);const entry=journals[bookId(i)]||{};readerRating.value=entry.rating||'';readerNotes.value=entry.notes||'';journalStatus.textContent='';document.getElementById('privateDetails').open=false;
  document.getElementById('detailMeta').textContent=category(i)+(published(i)?' · '+published(i).slice(0,4):'');
  document.getElementById('detailDescription').textContent=i.dataset.description||'';
- document.getElementById('detailInfo').href=link.href;
- const read=document.getElementById('detailRead');read.href=i.dataset.read||link.href;read.textContent=hasProgress(i)?'Continuar leitura':'Começar leitura';
+ document.getElementById('detailInfo').href=i.querySelector('.shelf-link').href;
+ const read=document.getElementById('detailRead');read.href=i.dataset.read||i.querySelector('.shelf-link').href;read.textContent=hasProgress(i)?'Continuar leitura':'Começar leitura';
  document.getElementById('detailFormats').textContent=i.dataset.formats||'';
  cover.replaceChildren();const original=i.querySelector('.flip-control');if(original){const flip=original.cloneNode(true);flip.setAttribute('aria-pressed','false');flip.setAttribute('aria-label','Virar capa de '+title(i));flip.querySelector('.flip-label').firstChild.textContent='Ver contracapa ';cover.append(flip)}
  favoriteState();detailStatus.textContent='';detailCopy.hidden=true;dialog.showModal();return true;
@@ -307,9 +335,16 @@ function openDetails(i,link){
 shelf.addEventListener('click',e=>{const link=e.target.closest('.shelf-link');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;const item=link.closest('.shelf-item');if(item&&openDetails(item,link))e.preventDefault()});
 document.getElementById('detailClose').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{if(opener&&!opener.closest('.shelf-item').hidden)opener.focus();else myShelf.focus()});
-detailFavorite.onclick=()=>{if(!current)return;const id=bookId(current);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]));detailStatus.textContent=favorites.has(id)?'Livro salvo na sua estante.':'Livro removido da sua estante.'}catch{detailStatus.textContent='A escolha será mantida apenas enquanto esta página estiver aberta.'}favoriteState();updateFavorites();render()};
+dialog.addEventListener('close',()=>{if(opener&&!opener.closest('.shelf-item')?.hidden)opener.focus();else myShelf.focus()});
+detailFavorite.onclick=()=>{if(current)saveReading(favorites.has(bookId(current))?'':'want')};
 document.getElementById('detailShare').onclick=async()=>{if(!current)return;const url=current.querySelector('.shelf-link').href;const name=title(current);try{if(navigator.share){await navigator.share({title:name,text:'Leia '+name+'.',url});return}if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);detailStatus.textContent='Link copiado.';return}}catch(e){if(e.name==='AbortError')return}detailCopy.value=url;detailCopy.hidden=false;detailCopy.select();detailStatus.textContent='Copie o endereço do livro.'};
+const discovery=document.getElementById('descobrir'),moodResult=document.getElementById('moodResult'),moodMessage=document.getElementById('moodMessage'),moodOpen=document.getElementById('moodOpen'),choices=document.getElementById('moodChoices');let suggested=null;
+discovery.hidden=false;
+choices.addEventListener('click',e=>{const button=e.target.closest('button[data-mood]');if(!button)return;const mood=button.dataset.mood;for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));const matches=mood==='surpresa'?items:items.filter(i=>(i.dataset.moods||'').split(',').includes(mood));suggested=matches.length?matches[Math.floor(Math.random()*matches.length)]:null;moodResult.hidden=false;moodOpen.hidden=!suggested;moodMessage.textContent=suggested?(mood==='surpresa'?'Sua leitura surpresa: ':'Para esse momento: ')+title(suggested)+'.':'Ainda não há uma obra com esse sentimento. Novos livros chegarão à biblioteca.'});
+moodOpen.onclick=()=>{if(suggested){const link=suggested.querySelector('.shelf-link');if(!openDetails(suggested,moodOpen))location.href=link.href;else{document.getElementById('detailInfo').href=link.href}}};
+const fragments=[{text:'Há culpas que não precisam de crime. Há solidões que não fazem ruído.',source:'Criatura · contracapa'},{text:'para quem já se sentiu estranho na própria existência',source:'Criatura · dedicatória'}];let fragmentIndex=0;
+function showFragment(){const f=fragments[fragmentIndex];document.getElementById('fragmentText').textContent='“'+f.text+'”';document.getElementById('fragmentSource').textContent=f.source}
+document.getElementById('nextFragment').onclick=()=>{fragmentIndex=(fragmentIndex+1)%fragments.length;showFragment()};showFragment();
 const resumeList=document.getElementById('resumeList'),resumeSection=document.getElementById('continueSection');
 for(const item of items.filter(hasProgress)){const a=document.createElement('a');a.className='resume-card';a.href=item.dataset.read||item.querySelector('.shelf-link').href;const image=item.querySelector('.flip-front img');if(image){const img=document.createElement('img');img.src=image.src;img.alt='';a.append(img)}const text=document.createElement('span'),name=document.createElement('strong'),label=document.createElement('span');name.textContent=title(item);label.className='small';label.textContent='Continuar de onde parei';text.append(name,label);a.append(text);resumeList.append(a)}
 resumeSection.hidden=!resumeList.children.length;
