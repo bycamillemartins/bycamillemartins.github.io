@@ -126,6 +126,33 @@
  .shelf-art .flip-label{font-size:10px;line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+
+/* A closed volume, rather than a flat flip card. All six sides share the same depth. */
+.flip-frame{--book-depth:24px;--half-depth:calc(var(--book-depth) / 2);perspective:1100px}
+.flip-frame::before{content:"";position:absolute;inset:5% 2% 0 8%;border-radius:6px;background:#0003;transform:translate(7px,10px) scale(.97);filter:blur(8px);pointer-events:none}
+.flip-inner{transform:rotateX(-6deg) rotateY(-22deg);transition:transform 1.1s cubic-bezier(.25,.7,.25,1)}
+.flip-control[aria-pressed="true"] .flip-inner{transform:rotateX(-6deg) rotateY(158deg)}
+.flip-face{box-shadow:0 0 1px #2018108c;border-radius:1px}
+.flip-front{transform:translateZ(var(--half-depth))}
+.flip-back{transform:rotateY(180deg) translateZ(var(--half-depth))}
+.flip-edge{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.flip-spine,.flip-pages{top:0;height:100%;width:var(--book-depth)}
+.flip-spine{left:calc(0px - var(--half-depth));transform:rotateY(-90deg);background:linear-gradient(90deg,#171714,#45433d 18%,#2a2824 52%,#3d3931 90%,#171714);border-inline:1px solid #161410;color:#eee8df;display:flex;align-items:center;justify-content:center}
+.flip-spine span{writing-mode:vertical-rl;text-orientation:mixed;font:italic clamp(8px,1vw,11px) Bodoni,Georgia,serif;letter-spacing:.05em}
+.flip-pages{left:calc(100% - var(--half-depth));transform:rotateY(90deg);background:linear-gradient(0deg,#c9bda8,transparent 9%,transparent 94%,#a99b83),repeating-linear-gradient(90deg,#e8dfd0 0,#e8dfd0 1px,#c9bda9 1px,#f4eee2 2px);border-inline:2px solid #615b4d}
+.flip-top,.flip-bottom{left:0;width:100%;height:var(--book-depth);background:repeating-linear-gradient(0deg,#e7dece 0,#e7dece 1px,#c4b7a2 1px,#f5f0e7 2px);border-block:2px solid #504b43}
+.flip-top{top:calc(0px - var(--half-depth));transform:rotateX(90deg)}
+.flip-bottom{top:calc(100% - var(--half-depth));transform:rotateX(-90deg)}
+.shelf-art .flip-frame{--book-depth:16px;perspective:800px}
+.shelf-art .flip-frame::before{transform:translate(5px,6px) scale(.97);filter:blur(5px)}
+.shelf-art .flip-frame::after{bottom:-8px}
+@media(max-width:650px){
+ .book-visual .flip-frame{--book-depth:16px;perspective:800px}
+ .shelf-art .flip-frame{--book-depth:13px;perspective:700px}
+ .flip-spine span{font-size:7px}
+ .flip-frame::before{transform:translate(4px,5px) scale(.97);filter:blur(4px)}
+}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
 </style>
 </head>
 <body>
@@ -133,7 +160,7 @@
 <main>
 <section class="hero"><div class="wrap"><h1>Livros de Camille Martins</h1><p>Cada livro, uma maneira diferente de existir.</p><div class="rule" aria-hidden="true"></div></div></section>
 <section class="books latest wrap" id="recente"><div class="section-head"><h2>Publicação mais recente</h2></div>
-<article class="book"><div class="book-visual"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (lançamento)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3><p class="by">Camille Martins de Almeida</p></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
+<article class="book"><div class="book-visual"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (lançamento)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span><span class="flip-edge flip-spine" aria-hidden="true"><span>Criatura</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div><div class="book-copy"><div class="book-heading"><div class="label">Romance psicológico · 2026</div><h3>Criatura</h3><p class="by">Camille Martins de Almeida</p></div><p class="desc">Um romance sobre a culpa, a solidão e a dificuldade de pertencer. Em um quarto marcado pela umidade, uma mulher se vê diante de um julgamento que só existe dentro de si.</p><div class="actions"><a class="btn primary" href="/criatura/">Conhecer e ler</a><a class="btn" href="/criatura/ler.html">Começar leitura</a></div><p class="small">Leitura integral gratuita · PDF e EPUB disponíveis</p></div></article>
 </section>
 <section class="library wrap" id="obras" aria-labelledby="library-title">
   <div class="section-head"><h2 id="library-title">Biblioteca</h2><span class="small" id="bookCount">1 livro</span></div>
@@ -144,7 +171,7 @@
   </div>
   <ul class="shelf" id="bookShelf" role="list">
     <li class="shelf-item" data-title="Criatura" data-genre="Romance psicológico" data-published="2026">
-      <div class="shelf-art"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (biblioteca)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div>
+      <div class="shelf-art"><button type="button" class="flip-control" aria-label="Virar capa de Criatura (biblioteca)" aria-pressed="false"><span class="flip-frame"><span class="flip-inner"><span class="flip-face flip-front"><img src="/criatura/assets/cover-web.webp" width="1050" height="1633" alt="Capa original de Criatura" decoding="async"></span><span class="flip-face flip-back flip-wraparound"><img src="/criatura/assets/capa-completa.webp" alt="Contracapa original de Criatura" loading="lazy" decoding="async"></span><span class="flip-edge flip-spine" aria-hidden="true"><span>Criatura</span></span><span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span></span></span><span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span></button></div>
       <a href="/criatura/" class="shelf-link" aria-label="Conhecer e ler Criatura"><div class="shelf-info"><h3>Criatura</h3><p>Romance psicológico</p><span class="shelf-read">Ler gratuitamente <span aria-hidden="true">↗</span></span></div></a>
     </li>
   </ul>
