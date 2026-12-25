@@ -152,7 +152,7 @@ function openQuote(detail){
  const full=clean(detail.text);if(!full)return;
  const cut=full.length>430;let text=cut?full.slice(0,427).replace(/\s+\S*$/,'').trim()+'…':full;
  if(!text.trim())text=full.slice(0,427)+'…';
- activeQuote={text,chapter:Number.isInteger(detail.chapter)?detail.chapter:null};
+ activeQuote={text,chapter:Number.isInteger(detail.chapter)?detail.chapter:null,url:detail.anchor?'https://bycamillemartins.github.io/criatura/ler.html?modo=celular&trecho='+encodeURIComponent(detail.anchor.id+':'+detail.anchor.a+':'+detail.anchor.b)+'#cap-'+detail.anchor.chapter:'https://bycamillemartins.github.io/criatura/'};
  activeFile=null;quoteStatus.textContent='';$('quoteTextFallback').hidden=true;share.hidden=true;
  $('quoteNotice').textContent=cut?'Trecho abreviado para caber no cartão. Salve a imagem para compartilhar.':'Salve a imagem para compartilhar onde quiser.';
  drawCard(activeQuote);quoteDialog.showModal();const generation=++activeDrawing;
@@ -168,10 +168,10 @@ quoteDialog.addEventListener('close',()=>{activeDrawing++;if(quoteReturn==='favo
 download.onclick=()=>{
  const a=document.createElement('a');a.download='Criatura-citacao.png';a.href=canvas.toDataURL('image/png');document.body.append(a);a.click();a.remove();quoteStatus.textContent='Imagem pronta para salvar.';
 };
-share.onclick=async()=>{if(!activeFile)return;try{await navigator.share({files:[activeFile],title:'Criatura'});}catch(e){if(e.name!=='AbortError')quoteStatus.textContent='Você também pode baixar a imagem e compartilhá-la.'}};
+share.onclick=async()=>{if(!activeFile)return;try{await navigator.share({files:[activeFile],title:'Criatura',text:activeQuote.text+'\n'+activeQuote.url});}catch(e){if(e.name!=='AbortError')quoteStatus.textContent='Você também pode baixar a imagem e compartilhá-la.'}};
 copy.onclick=async()=>{
  if(!activeQuote)return;
- const text='“'+activeQuote.text+'”\n— Camille Martins de Almeida, Criatura\nhttps://bycamillemartins.github.io/criatura/';
+ const text='“'+activeQuote.text+'”\n— Camille Martins de Almeida, Criatura\n'+activeQuote.url;
  try{await navigator.clipboard.writeText(text);quoteStatus.textContent='Citação copiada.';}
  catch{const t=$('quoteTextFallback');t.value=text;t.hidden=false;t.focus();t.select();quoteStatus.textContent='Selecione e copie o texto abaixo.';}
 };
