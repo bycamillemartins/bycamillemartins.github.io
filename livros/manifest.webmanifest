@@ -1,0 +1,26 @@
+{
+  "id": "/livros/",
+  "name": "Biblioteca — Camille Martins de Almeida",
+  "short_name": "Biblioteca Camille",
+  "description": "Obras literárias de Camille Martins de Almeida.",
+  "lang": "pt-BR",
+  "start_url": "/livros/",
+  "scope": "/livros/",
+  "display": "standalone",
+  "background_color": "#f4efe5",
+  "theme_color": "#5b4534",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

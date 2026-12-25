@@ -1,0 +1,4 @@
+const CACHE='camille-livros-v1';const HOME='/livros/';const CORE=[HOME,'/livros/library-extras.js','/livros/icon-192.png','/livros/icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('camille-livros-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith('/livros/'))return;if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{if(res.ok&&u.pathname===HOME&&!u.search){const copy=res.clone();caches.open(CACHE).then(c=>c.put(HOME,copy))}return res}).catch(()=>caches.match(HOME)));return}if(CORE.includes(u.pathname)){e.respondWith(fetch(r).catch(()=>caches.match(r)));}});
