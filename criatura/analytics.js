@@ -60,6 +60,7 @@
       event('criatura_download_' + format, {file_format: format});
     }
   });
+  window.addEventListener('criatura:quote-shared', e => { const n=e.detail?.chapter; event('criatura_trecho_compartilhado', Number.isInteger(n)?{chapter_number:n}:{}); });
   function start() {
     allowed = true;
     window['ga-disable-' + id] = false;
