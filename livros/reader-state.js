@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const AUTH='camille-auth-session-v1', URL='https://qunugdtpztdeipipcqvo.supabase.co', KEY='sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J';
-const KEYS=new Set(['livros-camille-favoritos','livros-liked-v1','livros-history-v1','livros-reading-state-v1','livros-journal-v1','livros-personal-goal-v1','livros-fragments-v1','criatura-highlights-v1','criatura-private-notes-v1','criatura-bookmark','criatura-mobile-chapter','criatura-mobile-fraction','criatura-chapter','criatura-page','criatura-page-count','criatura-exact-position-v1','criatura-active-reading-ms-v1','criatura-reading-stop']);
+const KEYS=new Set(['livros-camille-favoritos','livros-liked-v1','livros-history-v1','livros-reading-state-v1','livros-journal-v1','livros-personal-goal-v1','livros-fragments-v1','criatura-highlights-v1','criatura-private-notes-v1','criatura-bookmark','criatura-mobile-chapter','criatura-mobile-fraction','criatura-chapter','criatura-page','criatura-page-count','criatura-exact-position-v1','criatura-active-reading-ms-v1','criatura-reading-stop','voronova-position-v1']);
 const raw=localStorage;
 function cachedUser(){try{const id=JSON.parse(raw.getItem(AUTH)||'null')?.user?.id;return /^[a-f0-9-]{36}$/i.test(id||'')?id:null}catch(_){return null}}
 const pageUser=cachedUser();

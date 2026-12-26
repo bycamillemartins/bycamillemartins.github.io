@@ -14,7 +14,24 @@ const verified=await client.auth.getUser();if(verified.error||!verified.data.use
 user=verified.data.user;$('guest').hidden=true;$('signed').hidden=false;$('accountEmail').textContent=user.email||'Conta do leitor';$('passwordBox').hidden=!needsPassword;status(needsPassword?'Defina sua senha para voltar quando quiser.':'Você está conectado.');
 if(needsPassword)$('newPassword').focus();
 renderSync();if(D.enabled(user.id))await doSync();await loadAccess();}
-async function loadAccess(){if(!user)return;try{const {data,error}=await client.from('book_access').select('book_slug,approved_at').eq('user_id',user.id);if(error)throw error;const names=(data||[]).map(x=>x.book_slug==='voronova'?'Voronova':String(x.book_slug));note('accessStatus',names.length?'Acesso aprovado: '+names.join(', ')+'. A leitura protegida ainda está em preparação.':'Você ainda não possui livros adquiridos.')}catch(e){note('accessStatus','Não foi possível consultar seus acessos. Tente novamente mais tarde.')}}
+async function loadAccess(){if(!user)return;try{
+const [access,membership,sales]=await Promise.all([client.from('book_access').select('book_slug,approved_at').eq('user_id',user.id),client.from('library_admins').select('user_id').eq('user_id',user.id).maybeSingle(),client.from('library_sales').select('enabled').eq('book_slug','voronova').maybeSingle()]);
+if(access.error)throw access.error;
+const has=(access.data||[]).some(x=>x.book_slug==='voronova'),admin=!!membership.data;
+note('accessStatus',has?'Voronova · acesso aprovado.':admin?'Prévia privada da autora disponível.':'Você ainda não possui livros adquiridos.');
+$('readVoronova').hidden=!(has||admin);$('readVoronova').textContent=admin&&!has?'Conferir leitura do Voronova':'Ler Voronova';
+$('saleNotice').textContent=sales.data?.enabled?'Compra via Pix · R$ 5,99.':'Voronova: venda ainda desativada.';
+$('adminBox').hidden=!admin;if(admin)await loadOrders();
+}catch(e){note('accessStatus','Não foi possível consultar seus acessos. Tente novamente mais tarde.')}}
+async function loadOrders(){
+ const panel=$('ordersList');panel.replaceChildren();note('ordersStatus','Consultando pedidos…');
+ const {data,error}=await client.from('book_orders').select('id,buyer_email,payer_name,payment_reference,amount_cents,status,created_at,approved_at').order('created_at',{ascending:false}).limit(100);
+ if(error){note('ordersStatus','Não foi possível abrir os pedidos.');return}note('ordersStatus',data?.length?'Confira cada Pix no seu Nubank antes de liberar.':'Nenhum pedido recebido.');
+ for(const o of data||[]){const item=document.createElement('div');item.className='order-row';const title=document.createElement('strong');title.textContent='Voronova · R$ '+(o.amount_cents/100).toFixed(2).replace('.',',');const email=document.createElement('p');email.className='email';email.textContent=o.buyer_email;const details=document.createElement('p');details.className='small';details.textContent='Pagador: '+o.payer_name+' · '+new Date(o.created_at).toLocaleString('pt-BR')+(o.payment_reference?' · Referência: '+o.payment_reference:'');const state=document.createElement('p');state.className='small';state.textContent=o.status==='pending'?'Aguardando conferência':o.status==='approved'?'Acesso liberado':'Pedido não aprovado';item.append(title,email,details,state);
+ if(o.status==='pending'){const approve=document.createElement('button');approve.type='button';approve.textContent='Confirmar Pix e liberar';approve.onclick=()=>run(async()=>{if(!confirm('Você conferiu o Pix de R$ 5,99 deste pedido no Nubank? Ao confirmar, o livro será liberado para esta conta.'))return;const result=await client.from('book_orders').update({status:'approved'}).eq('id',o.id).eq('status','pending').select('status,approved_at').single();if(result.error||result.data?.status!=='approved'){note('ordersStatus','Não foi possível liberar. Confira e tente novamente.');return}await loadOrders();note('ordersStatus','Pagamento confirmado e leitura liberada.');});item.append(approve);}
+ panel.append(item);
+ }
+}
 function renderSync(){if(!user)return;const on=D.enabled(user.id);$('syncEnable').textContent=on?'Pausar sincronização':'Ativar sincronização';$('syncNow').hidden=!on;note('syncStatus',on?'Sincronização ativada neste dispositivo.':'Dados desta conta guardados neste dispositivo.')}
 async function doSync(){if(!user)return;note('syncStatus','Sincronizando…');try{await D.sync(user.id);note('syncStatus','Dados sincronizados.')}catch(e){note('syncStatus','Ainda não foi possível sincronizar. Seus dados locais foram preservados; tente novamente mais tarde.')}}
 $('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');$('forgot').onclick=()=>setMode(mode==='reset'?'login':'reset');
@@ -24,7 +41,7 @@ const {error}=await client.auth.signInWithPassword({email,password});if(error)th
 $('newPasswordForm').onsubmit=e=>{e.preventDefault();run(async()=>{if(!user)return;const {error}=await client.auth.updateUser({password:$('newPassword').value});if(error){note('passwordStatus',explain(error));return}$('newPassword').value='';needsPassword=false;$('passwordBox').hidden=true;status('Senha definida. Sua conta está pronta para entrar com e-mail e senha.')})}
 $('signout').onclick=()=>run(async()=>{if(user&&D.enabled(user.id)){try{await D.sync(user.id,{pull:false})}catch(_){}}const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;location.replace('/livros/conta.html')})
 $('syncEnable').onclick=()=>run(async()=>{if(!user)return;const on=D.enabled(user.id);D.setEnabled(user.id,!on);renderSync();if(!on)await doSync()});
-$('syncNow').onclick=()=>run(doSync);
+$('syncNow').onclick=()=>run(doSync);$('refreshOrders').onclick=()=>run(loadOrders);
 $('importGuest').onclick=()=>run(async()=>{if(!user)return;if(!confirm('Copiar dados de leitura deste navegador para sua conta? Dados já existentes na conta não serão substituídos.'))return;if(D.enabled(user.id)){try{await D.sync(user.id)}catch(_){note('syncStatus','Não foi possível conferir os dados da conta. A importação foi adiada.');return}}const n=D.importGuest(user.id);if(D.enabled(user.id))await doSync();note('syncStatus',n?n+' tipos de dados locais importados. Abra sua estante para conferir.':'Não há novos dados locais para importar.')})
 ;(async()=>{try{if(!D)throw Error('storage');client=await D.client();client.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')needsPassword=true});await showSession();if(hash.get('error_description')&&!user)status('Este link pode ter expirado. Peça um novo link de recuperação.',true);}catch(e){$('guest').hidden=true;$('signed').hidden=true;status('O serviço de conta não está disponível agora. Você ainda pode ler os livros gratuitos.',true)}})();
 })();
