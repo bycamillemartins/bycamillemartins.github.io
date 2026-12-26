@@ -16,9 +16,9 @@ const tabs={notes:$('notesTab'),favorites:$('favoritesTab')};
 const quoteDialog=$('quoteDialog'),canvas=$('quoteCanvas'),ctx=canvas.getContext('2d'),download=$('quoteDownload'),share=$('quoteShare'),copy=$('quoteCopy'),quoteStatus=$('quoteStatus');
 let current=0,notes={},activePanel='notes',activeQuote=null,activeFile=null,quoteReturn=null,notebookOpener=null,activeDrawing=0;
 const noteKey='criatura-private-notes-v1';
-try{const v=JSON.parse(localStorage.getItem(noteKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id,value] of Object.entries(v))if(chapterMap.has(Number(id))&&typeof value==='string')notes[id]=value.slice(0,4000)}catch{}
+try{const v=JSON.parse((window.ReaderData||localStorage).getItem(noteKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id,value] of Object.entries(v))if(chapterMap.has(Number(id))&&typeof value==='string')notes[id]=value.slice(0,4000)}catch{}
 function persist(){
- try{localStorage.setItem(noteKey,JSON.stringify(notes));noteStatus.textContent='Anotação salva neste navegador.';return true;}
+ try{(window.ReaderData||localStorage).setItem(noteKey,JSON.stringify(notes));noteStatus.textContent='Anotação salva neste navegador.';return true;}
  catch{noteStatus.textContent='Não foi possível salvar. A anotação ficará apenas nesta sessão.';return false;}
 }
 for(const {id,title} of chapterMap.values()){

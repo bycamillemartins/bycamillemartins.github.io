@@ -3,7 +3,7 @@ if (new URLSearchParams(location.search).get('modo')==='celular'||matchMedia('(m
 'use strict';
 const body=document.body,header=document.querySelector('.reader-bar'),main=document.querySelector('.reading-page'),select=document.getElementById('chapter'),progress=document.querySelector('.progress'),bar=progress.firstElementChild;
 const sections=[...main.querySelectorAll('.reading-chapter')],byId=new Map(sections.map(s=>[Number(s.id.slice(4)),s]));
-const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const get=k=>{try{return (window.ReaderData||localStorage).getItem(k)}catch{return null}},put=(k,v)=>{try{(window.ReaderData||localStorage).setItem(k,v);return true}catch{return false}};
 const gate=16,isAppendix=i=>i>=17&&byId.has(i);
 let spoilers=false;try{spoilers=sessionStorage.getItem('criatura-appendix-consent')==='yes'}catch{}
 const query=new URLSearchParams(location.search),restart=query.has('start'),position=window.CriaturaPosition;const shared=query.get('trecho')?.match(/^(\d+-\d+):(\d+):(\d+)$/);const sharedMark=shared?position?.anchor(shared[1],Number(shared[2]),Number(shared[3])):null;
@@ -105,7 +105,7 @@ if(document.fonts?.ready)document.fonts.ready.then(init,init);else init();
 })();
 } else {
 const chapters=[...document.querySelectorAll('.reading-chapter')], select=document.querySelector('#chapter'), prev=document.querySelector('#prev'), next=document.querySelector('#next'), counter=document.querySelector('#counter'), end=document.querySelector('#end'), progress=document.querySelector('.progress'), bar=progress.firstElementChild;
-const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}}, safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const safeGet=k=>{try{return (window.ReaderData||localStorage).getItem(k)}catch{return null}}, safeSet=(k,v)=>{try{(window.ReaderData||localStorage).setItem(k,v);return true}catch{return false}};
 const main=document.querySelector('.reading-page');
 const byId=new Map(chapters.map(c=>[Number(c.id.slice(4)),c]));
 const order=chapters.map(c=>Number(c.id.slice(4)));

@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const KEY='criatura-exact-position-v1', get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}},set=a=>{if(!a)return false;try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{return false}};
+const KEY='criatura-exact-position-v1', get=()=>{try{return JSON.parse((window.ReaderData||localStorage).getItem(KEY)||'null')}catch{return null}},set=a=>{if(!a)return false;try{(window.ReaderData||localStorage).setItem(KEY,JSON.stringify(a));return true}catch{return false}};
 function anchor(id,a,b){if(!/^\d+-\d+$/.test(id||'')||!Number.isFinite(a))return null;return {id,chapter:Number(id.split('-')[0]),a:Math.max(0,a),b:Math.max(a+1,Number(b)||a+1)}}
 function paragraph(root,id){return root?.querySelector('[data-hl-id="'+id+'"]')||null}
 function point(p,offset){const walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n,last;while(n=walk.nextNode()){last=n;if(offset<=n.length)return[n,Math.max(0,offset)];offset-=n.length}return last?[last,last.length]:null}

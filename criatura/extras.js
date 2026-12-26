@@ -1,6 +1,6 @@
 (() => {
  const dialog=document.getElementById('bookOpening'), opener=document.getElementById('openBook'), cover=document.getElementById('coverTrigger');
- const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const get=k=>{try{return (window.ReaderData||localStorage).getItem(k)}catch{return null}};
  function openBook(event){
    if(!dialog||typeof dialog.showModal!=='function')return;
    event?.preventDefault();
