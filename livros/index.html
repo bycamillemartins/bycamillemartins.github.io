@@ -422,6 +422,14 @@
 </style><style id="criatura-consistent-volume">#recente .flip-frame{--book-depth:clamp(15px,3vw,24px)}#recente .flip-inner{transform:rotateX(-6deg) rotateY(-22deg)}#recente .flip-control[aria-pressed=true] .flip-inner{transform:rotateX(-6deg) rotateY(158deg)}</style><style id="cover-optical-finish">
 .flip-face::after,#voronova .flip-face::after{background-image:linear-gradient(112deg,transparent 15%,rgba(255,255,255,.12) 23%,rgba(255,255,255,.49) 30%,rgba(255,255,255,.23) 35%,transparent 47%,transparent 82%,rgba(255,255,255,.12) 96%);opacity:1}
 .flip-face img{image-rendering:auto;filter:none}
+</style><style id="responsive-cover-light">
+.flip-face::after,#voronova .flip-face::after{background-position:var(--shine-x,100%) 0}
+.flip-control[aria-pressed=true] .flip-face::after{background-position:var(--shine-x,0%) 0}
+.flip-control[aria-label*="Linger"] .flip-face::after{opacity:.65}
+.flip-control[aria-label*="Voronova"] .flip-face::after{opacity:.85}
+[data-theme=dark] .flip-face::after{opacity:.78}
+.flip-control .flip-pages{background:repeating-linear-gradient(90deg,#f4eee3 0px,#e8dfd0 1px,#bdb3a4 1.5px,#f4eee3 2.5px)}
+@media(prefers-reduced-motion:no-preference){.flip-control[data-light-active] .flip-face::after{transition:background-position .16s linear}}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="/livros/#obras" id="navLibrary">Biblioteca</a><a href="/livros/?estante=1" id="navShelf">Minha estante</a><a href="/livros/#autora" id="navAuthor">A autora</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
@@ -691,5 +699,5 @@ document.addEventListener('click',event=>{
 (()=>{const root=document.documentElement,button=document.getElementById('libraryTheme'),media=matchMedia('(prefers-color-scheme:dark)'),key='camille-library-theme';let choice;try{choice=localStorage.getItem(key)}catch{}if(choice==='light'||choice==='dark')root.dataset.theme=choice;function update(){const dark=(root.dataset.theme|| (media.matches?'dark':'light'))==='dark';button.textContent=dark?'☀':'☾';button.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro')}button.hidden=false;button.onclick=()=>{const dark=(root.dataset.theme||(media.matches?'dark':'light'))==='dark';root.dataset.theme=dark?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch{}update()};media.addEventListener?.('change',update);update()})();
 </script>
 <script src="/livros/library-extras.js" defer></script><script src="/livros/reading-tools.js" defer></script>
-<script>(()=>{const f=document.querySelector('#voronova .flip-frame');if(!f)return;const resize=()=>f.style.setProperty('--book-depth',Math.max(1,f.clientWidth*14/360)+'px');resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(f);else window.addEventListener('resize',resize)})();</script></body>
+<script>(()=>{const f=document.querySelector('#voronova .flip-frame');if(!f)return;const resize=()=>f.style.setProperty('--book-depth',Math.max(1,f.clientWidth*14/360)+'px');resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(f);else window.addEventListener('resize',resize)})();</script><script id="responsive-cover-light-js">(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let frame=0;document.addEventListener('pointermove',e=>{const b=e.target.closest('.flip-control');if(!b||e.pointerType==='touch'&&!e.buttons)return;const rect=b.getBoundingClientRect();const x=Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100));cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{b.setAttribute('data-light-active','');b.style.setProperty('--shine-x',(100-x)+'%')})},{passive:true});function clear(e){const b=e.target.closest('.flip-control');if(b&&(!e.relatedTarget||!b.contains(e.relatedTarget))){b.removeAttribute('data-light-active');b.style.removeProperty('--shine-x')}}document.addEventListener('pointerout',clear);document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')clear(e)});})();</script></body>
 </html>
