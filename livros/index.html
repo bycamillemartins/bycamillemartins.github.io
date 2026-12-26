@@ -335,6 +335,20 @@
  .linger-flip .flip-label{margin-top:17px}
 }
 
+
+/* Linger: align the volume precisely and carry the sea photograph over the spine. */
+.linger-flip .flip-frame{margin-left:auto;margin-right:auto}
+.linger-flip .flip-inner{transform:rotateX(0deg) rotateY(0deg)!important;transform-origin:50% 50%}
+.linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(180deg)!important}
+.linger-flip .flip-spine{position:absolute;overflow:hidden;background:linear-gradient(90deg,#d5d0c5 0%,#f5f1e7 18%,#eee9dc 82%,#c9c3b8 100%)}
+.linger-flip .flip-spine::before{content:"";position:absolute;z-index:0;left:0;right:0;top:38%;height:24%;background-image:url('/livros/assets/linger-cover-hd.svg?v=20261226d');background-repeat:no-repeat;background-size:auto 415%;background-position:50% 44%;box-shadow:inset 0 1px #d4e7ee66,inset 0 -1px #102f4966}
+.linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{z-index:1;text-shadow:0 1px 2px #f4f0e6,0 0 3px #f4f0e6}
+@media(max-width:650px){
+ .linger-flip .flip-frame{width:min(90%,330px);margin-inline:auto}
+ .linger-flip .flip-inner{transform:rotateX(0deg) rotateY(0deg)!important}
+ .linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(180deg)!important}
+}
+
 </style>
 </head>
 <body>
