@@ -404,13 +404,9 @@
 #voronova .flip-bottom{top:calc(100% - var(--half-depth));transform:rotateX(-90deg)}
 @media(prefers-reduced-motion:reduce){#voronova .flip-inner{transition:none!important}}</style>
 <style id="library-lightweight-finish">
-/* Static finish: no animated filters or permanent GPU layers. */
-.flip-frame::before{filter:none!important;background:transparent!important;box-shadow:5px 9px 15px #0003}
-.flip-face::after,#voronova .flip-face::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,.13),transparent 23%,transparent 65%,rgba(255,255,255,.07) 83%,transparent),linear-gradient(90deg,rgba(0,0,0,.16),transparent 4%,transparent 98%,rgba(0,0,0,.09));border-radius:inherit}
-.flip-inner{will-change:auto}
+.flip-frame::before{display:none!important}
+.flip-face::after,#voronova .flip-face::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 22%,transparent 43%,transparent 69%,rgba(255,255,255,.13) 87%,transparent);border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip-face img{image-rendering:auto}
-.linger-flip .flip-face{box-shadow:0 0 1px #151f26,1px 2px 4px #0003}
-@media(max-width:650px){.flip-frame::before{box-shadow:3px 5px 8px #0003}.flip-control{max-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip-inner{transition:none!important}}
 </style></head>
 <body>
