@@ -413,6 +413,12 @@
 .flip-face{border-radius:1px;box-shadow:inset 0 0 0 1px #0002}
 .linger-flip .flip-face{border-radius:2px;box-shadow:inset 0 0 0 1px #0003}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip-inner,.flip-face::after{transition:none!important}}
+</style><style id="moving-varnish">
+@media(prefers-reduced-motion:no-preference){
+.flip-control .flip-inner{transition:transform 2.6s cubic-bezier(.42,0,.58,1)}
+.flip-face::after,#voronova .flip-face::after{background-size:220% 100%;background-position:100% 0;transition:background-position 2.6s cubic-bezier(.42,0,.58,1),opacity 2.6s ease}
+.flip-control[aria-pressed=true] .flip-face::after{background-position:0% 0}
+}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="/livros/#obras" id="navLibrary">Biblioteca</a><a href="/livros/?estante=1" id="navShelf">Minha estante</a><a href="/livros/#autora" id="navAuthor">A autora</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
