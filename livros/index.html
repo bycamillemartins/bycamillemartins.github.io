@@ -405,9 +405,14 @@
 @media(prefers-reduced-motion:reduce){#voronova .flip-inner{transition:none!important}}</style>
 <style id="library-lightweight-finish">
 .flip-frame::before{display:none!important}
-.flip-face::after,#voronova .flip-face::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 22%,transparent 43%,transparent 69%,rgba(255,255,255,.13) 87%,transparent);border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-face::after,#voronova .flip-face::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 4%,rgba(255,255,255,.08) 19%,rgba(255,255,255,.33) 29%,rgba(255,255,255,.12) 38%,transparent 53%,transparent 80%,rgba(255,255,255,.09) 95%);border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .45s ease;opacity:.85}
+.flip-control[aria-pressed=true] .flip-face::after{opacity:1}
 .flip-face img{image-rendering:auto}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip-inner{transition:none!important}}
+.book-visual .flip-frame,.shelf-art .flip-frame{--book-depth:clamp(12px,2vw,22px)}
+.flip-pages{border-inline:2px solid #82776b;background:repeating-linear-gradient(90deg,#eee7d9 0px,#eee7d9 1px,#c8beae 1px,#f9f5ed 2px)}
+.flip-face{border-radius:1px;box-shadow:inset 0 0 0 1px #0002}
+.linger-flip .flip-face{border-radius:2px;box-shadow:inset 0 0 0 1px #0003}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip-inner,.flip-face::after{transition:none!important}}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="/livros/#obras" id="navLibrary">Biblioteca</a><a href="/livros/?estante=1" id="navShelf">Minha estante</a><a href="/livros/#autora" id="navAuthor">A autora</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
