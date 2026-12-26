@@ -465,7 +465,14 @@
 #bookShelf .voronova-ed span,#bookShelf .upcoming-spine svg{display:none}
 #bookShelf.spines .shelf-item[data-title="Criatura"] .spine-link{width:23px!important;height:calc(var(--spine-height,185px)*.88)!important;background:linear-gradient(90deg,#d5d0c5,#faf8f2 22%,#f5f2e9 78%,#b9b5aa)!important}
 #bookShelf.spines .shelf-item[data-title="Criatura"] .spine-link span{top:12%!important;font:normal 12px Georgia,serif!important}
-</style><style id="stable-theme">body,.linger-stage,.shelf.spines{transition:none!important}</style></head>
+</style><style id="stable-theme">body,.linger-stage,.shelf.spines{transition:none!important}</style><style id="shelf-realism-correction">
+#bookShelf.spines .upcoming-spine.linger-ed a{border-radius:2px 5px 5px 2px;transform:rotate(-3deg);transform-origin:bottom center;box-shadow:3px 2px 5px #0004,inset 2px 0 3px #0002,inset -3px 0 4px #0002}
+#bookShelf .linger-ed span{top:7%;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+#bookShelf .linger-ed a::after{top:62%;bottom:auto;left:50%;transform:translateX(-50%);font-size:7px;white-space:nowrap;line-height:1}
+#bookShelf.spines .upcoming-spine.voronova-ed a{background:url('/livros/assets/voronova-spine.svg?v=3') center/100% 100% no-repeat;transform:rotate(4deg);transform-origin:bottom center;border-radius:1px 3px 3px 1px;box-shadow:3px 2px 5px #0004,inset -2px 0 3px #0002}
+#bookShelf.spines .upcoming-spine{margin-inline:3px}
+#bookShelf.spines .shelf-item[data-title="Criatura"] .spine-link{border-radius:2px 4px 4px 2px;box-shadow:2px 2px 4px #0004,inset 2px 0 3px #0002,inset -2px 0 3px #0002}
+</style></head>
 <body>
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="/livros/#obras" id="navLibrary">Biblioteca</a><a href="/livros/?estante=1" id="navShelf">Minha estante</a><a href="/livros/#autora" id="navAuthor">A autora</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
 <main>
