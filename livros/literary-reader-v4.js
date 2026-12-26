@@ -39,7 +39,7 @@ function mount(root, opts){
     if(/^\s{2,}\S/.test(line)&&para.length)flush();para.push(t);
    }flush();
   }
-  const num=document.createElement('span');num.className='lit-num';num.textContent=n;pg.append(num);if(slug==='voronova'&&pg.classList.contains('lit-floral'))embroidery(pg,n);return pg
+  const num=document.createElement('span');num.className='lit-num';num.textContent=n;pg.append(num);if(slug==='voronova'&&(pg.classList.contains('lit-floral')||(pg.classList.contains('lit-chapter-page')&&!pg.classList.contains('lit-author-page'))))embroidery(pg,n);return pg
  }
  const frag=document.createDocumentFragment();for(const row of rows)frag.append(addPage(row));pageBox.append(frag);const allPages=[...pageMap.values()];
  function prefsSave(){saveJSON(store,'settings',{font,leading,theme,lastLight})}
