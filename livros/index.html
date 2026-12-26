@@ -300,10 +300,12 @@
 .linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(-3deg) rotateY(163deg)}
 .linger-flip .flip-face{background:#eeece3;box-shadow:0 0 2px #151f26;border-radius:1px}
 .linger-flip .flip-frame::before{background:#0c080bb0;transform:translate(10px,15px) scale(.96);filter:blur(13px);pointer-events:none}
-.linger-flip .flip-spine{background:#eeece3 url(/livros/assets/linger-spine.webp) center / 100% 100% no-repeat;border:0;box-shadow:inset 1px 0 #b9b9ae66,inset -1px 0 #b9b9ae66}
+.linger-flip .flip-spine{background:linear-gradient(90deg,#dedbd1 0%,#f8f6ee 24%,#f5f3e9 72%,#d8d4c9 100%);border:0;box-shadow:inset 1px 0 #b9b9ae66,inset -1px 0 #b9b9ae66}
 .linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{color:#6b181d;font-style:normal}
 .linger-flip .flip-spine .flip-spine-title{font-size:14px;top:9%}
 .linger-flip .flip-spine .flip-spine-author{font-size:10px;bottom:8%}
+.linger-flip .flip-spine{isolation:isolate;transform:rotateY(-90deg) translateZ(.15px)}
+.linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{color:#4d5558;text-shadow:0 0 .2px currentColor}
 .linger-flip .flip-pages{background:linear-gradient(0deg,#b7a18d66,transparent 10%,transparent 90%,#b09a8166),repeating-linear-gradient(90deg,#f1e6d5 0px,#f1e6d5 1px,#d1bfa8 1px,#f3e9dc 2px);border-inline:2px solid #b4a08b}
 .linger-flip .flip-top,.linger-flip .flip-bottom{background:repeating-linear-gradient(0deg,#eee0ce 0,#eee0ce 1px,#cdbcaa 1px,#f3eadc 2px);border-block:2px solid #b8a38e}
 .linger-flip .flip-label{display:table;padding:10px 17px;margin:22px auto 0;min-height:44px;border:1px solid #bca794;border-radius:2px;color:#f2e1d1;font:600 14px/1.5 system-ui,sans-serif;text-decoration:none}
@@ -387,7 +389,7 @@
           <span class="flip-frame"><span class="flip-inner">
             <span class="flip-face flip-front"><img src="/livros/assets/linger-cover-hd.svg?v=20261226" width="810" height="1260" alt="Capa de Linger, com pássaros sobre o mar azul e fundo creme" loading="lazy" decoding="async"></span>
             <span class="flip-face flip-back"><img src="/livros/assets/linger-back-hd.svg?v=20261226" width="810" height="1260" alt="Contracapa de Linger, continuação da fotografia do mar e sinopse do romance." loading="lazy" decoding="async"></span>
-            <span class="flip-edge flip-spine" aria-hidden="true"></span>
+            <span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Linger</span><span class="flip-spine-author">Camille Martins de Almeida</span></span>
             <span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span>
           </span></span>
           <span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span>
