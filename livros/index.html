@@ -419,7 +419,10 @@
 .flip-face::after,#voronova .flip-face::after{background-size:220% 100%;background-position:100% 0;transition:background-position 2.6s cubic-bezier(.42,0,.58,1),opacity 2.6s ease}
 .flip-control[aria-pressed=true] .flip-face::after{background-position:0% 0}
 }
-</style><style id="criatura-consistent-volume">#recente .flip-frame{--book-depth:clamp(15px,3vw,24px)}#recente .flip-inner{transform:rotateX(-6deg) rotateY(-22deg)}#recente .flip-control[aria-pressed=true] .flip-inner{transform:rotateX(-6deg) rotateY(158deg)}</style></head>
+</style><style id="criatura-consistent-volume">#recente .flip-frame{--book-depth:clamp(15px,3vw,24px)}#recente .flip-inner{transform:rotateX(-6deg) rotateY(-22deg)}#recente .flip-control[aria-pressed=true] .flip-inner{transform:rotateX(-6deg) rotateY(158deg)}</style><style id="cover-optical-finish">
+.flip-face::after,#voronova .flip-face::after{background-image:linear-gradient(112deg,transparent 15%,rgba(255,255,255,.12) 23%,rgba(255,255,255,.49) 30%,rgba(255,255,255,.23) 35%,transparent 47%,transparent 82%,rgba(255,255,255,.12) 96%);opacity:1}
+.flip-face img{image-rendering:auto;filter:none}
+</style></head>
 <body>
 <header class="top"><div class="wrap"><nav class="nav" aria-label="Menu"><a href="/livros/#obras" id="navLibrary">Biblioteca</a><a href="/livros/?estante=1" id="navShelf">Minha estante</a><a href="/livros/#autora" id="navAuthor">A autora</a></nav><button class="theme-toggle" id="libraryTheme" type="button" hidden aria-label="Alterar tema da biblioteca">Tema escuro</button></div></header>
 <main>
