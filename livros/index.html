@@ -349,6 +349,30 @@
  .linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(180deg)!important}
 }
 
+
+/* Linger spine: use the real cover artwork at its natural scale.
+   The sea band sits at the same vertical position on the front, spine and back. */
+.linger-flip .flip-inner{transform:rotateX(0deg) rotateY(5deg)!important;transform-origin:50% 50%}
+.linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(185deg)!important}
+.linger-flip .flip-frame{margin-inline:auto}
+.linger-flip .flip-spine{overflow:hidden;isolation:isolate}
+.linger-flip .flip-spine::before{
+ content:"";position:absolute;z-index:0;inset:0;
+ background-image:url('/livros/assets/linger-cover-hd.svg?v=20261226e');
+ background-repeat:no-repeat;background-size:auto 100%;background-position:50% 0;
+ opacity:1
+}
+.linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{
+ z-index:1;color:#394b55;text-shadow:0 0 2px #f5f1e8,0 1px 3px #f5f1e8
+}
+@media(max-width:650px){
+ .linger-stage{justify-items:center}
+ .linger-flip{margin-inline:auto}
+ .linger-flip .flip-frame{width:min(90%,330px);margin-inline:auto;--book-depth:24px}
+ .linger-flip .flip-inner{transform:rotateX(0deg) rotateY(5deg)!important}
+ .linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(185deg)!important}
+}
+
 </style>
 </head>
 <body>
