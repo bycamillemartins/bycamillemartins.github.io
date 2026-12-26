@@ -319,6 +319,20 @@
 @media(max-width:350px){.linger-stage{padding:27px 20px 18px}.linger-flip .flip-frame{--book-depth:25px}.linger-flip .flip-label{margin-top:17px}.linger-flip .flip-spine .flip-spine-author{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.linger-flip .flip-inner{transition:none!important}}
 
+
+/* Linger mobile correction: show the cover face-on, not edge-on. */
+.linger-stage{background:radial-gradient(ellipse at 50% 42%,#30495b 0%,#223440 62%,#17252e 100%)}
+.linger-flip .flip-frame{width:min(92%,330px);perspective:1500px}
+.linger-flip .flip-inner{transform:rotateX(0deg) rotateY(-4deg);transform-origin:50% 50%}
+.linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(0deg) rotateY(176deg)}
+.linger-flip .flip-frame::before{display:none}
+.linger-flip .flip-face{box-shadow:0 10px 26px #0004}
+@media(max-width:650px){
+ .linger-stage{padding:25px 16px 18px}
+ .linger-flip .flip-frame{width:min(92%,330px);--book-depth:22px;perspective:1500px}
+ .linger-flip .flip-label{margin-top:17px}
+}
+
 </style>
 </head>
 <body>
