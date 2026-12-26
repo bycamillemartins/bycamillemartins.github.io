@@ -287,6 +287,38 @@
 .rotate-stage{display:grid;place-items:center;height:min(56vh,510px);touch-action:pan-y;cursor:grab;overflow:hidden;padding:20px 30px}.rotate-stage:active{cursor:grabbing}.rotate-stage .flip-frame{width:min(60vw,260px,34vh);max-width:none;perspective:1050px;touch-action:pan-y}.rotate-stage .flip-inner{transition:none!important;will-change:transform}.rotate-stage .flip-face{cursor:inherit}.rotation-hint{text-align:center;margin:4px 0}.rotation-controls{display:flex;align-items:center;gap:12px;max-width:350px;margin:12px auto;font:13px system-ui}.rotation-controls input{flex:1;min-width:0;accent-color:var(--accent)}.rotation-controls output{min-width:70px;text-align:center}
 #qrImage{width:min(240px,80%);height:auto;display:block;margin:14px auto;background:white}#qrAddress{overflow-wrap:anywhere;text-align:center}#downloadQR{display:flex;justify-content:center}.personal-actions{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.personal-actions button{background:var(--panel);color:var(--ink);cursor:pointer}:root[data-page=estante] .personal-actions{display:flex}.release-link{display:block;margin:8px 0;color:var(--accent)}#releaseAlert{border-left:2px solid var(--accent);padding-left:10px}.share-card-dialog #copyFeed{display:block;margin-top:12px}.detail-book #detailEdition{margin:4px 0 0}.detail-book #detailEdition:empty{display:none}
 @media(prefers-reduced-motion:no-preference){.share-card-dialog[open],.install-dialog[open],.immersive-dialog[open]{animation:libraryEnter .2s ease-out both}@keyframes libraryEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Linger: the forthcoming novel as a six-sided, closed volume. */
+.linger-upcoming{scroll-margin-top:25px;padding-top:24px;margin-top:32px}
+.linger-upcoming .section-head{margin-bottom:16px}
+.linger-upcoming .section-head h3{margin:0;font:400 clamp(27px,4vw,36px)/1.1 Bodoni,Georgia,serif}
+.linger-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch;gap:0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
+.linger-stage{display:grid;justify-items:center;align-content:center;min-width:0;background:radial-gradient(ellipse at 50% 38%,#4b272a 0%,#2d1d20 46%,#21191b 100%);padding:clamp(29px,4vw,48px) 25px 22px;color:#e9d8c3}
+.linger-flip{width:100%;max-width:320px;min-width:0;color:#e9d8c3}
+.linger-flip .flip-frame{--book-depth:clamp(27px,4.9vw,39px);width:min(88%,270px);max-width:none;aspect-ratio:810 / 1260;perspective:1300px}
+.linger-flip .flip-inner{transform:rotateX(-3deg) rotateY(-17deg);transition:transform 1.05s cubic-bezier(.25,.68,.19,1)}
+.linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(-3deg) rotateY(163deg)}
+.linger-flip .flip-face{background:#e0d1bd;box-shadow:0 0 2px #1d1316;border-radius:1px}
+.linger-flip .flip-frame::before{background:#0c080bb0;transform:translate(10px,15px) scale(.96);filter:blur(13px);pointer-events:none}
+.linger-flip .flip-spine{background:linear-gradient(90deg,#a99582,#d5c2ab 12%,#e6d6c1 44%,#e2d1bc 75%,#ae9984 100%);border-inline:1px solid #a38a76}
+.linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{color:#6b181d;font-style:normal}
+.linger-flip .flip-spine .flip-spine-title{font-size:14px;top:9%}
+.linger-flip .flip-spine .flip-spine-author{font-size:10px;bottom:8%}
+.linger-flip .flip-pages{background:linear-gradient(0deg,#b7a18d66,transparent 10%,transparent 90%,#b09a8166),repeating-linear-gradient(90deg,#f1e6d5 0px,#f1e6d5 1px,#d1bfa8 1px,#f3e9dc 2px);border-inline:2px solid #b4a08b}
+.linger-flip .flip-top,.linger-flip .flip-bottom{background:repeating-linear-gradient(0deg,#eee0ce 0,#eee0ce 1px,#cdbcaa 1px,#f3eadc 2px);border-block:2px solid #b8a38e}
+.linger-flip .flip-label{display:table;padding:10px 17px;margin:22px auto 0;min-height:44px;border:1px solid #bca794;border-radius:2px;color:#f2e1d1;font:600 14px/1.5 system-ui,sans-serif;text-decoration:none}
+.linger-flip:hover .flip-label,.linger-flip:focus-visible .flip-label{color:#fff5e6;background:#ffffff0e}
+.linger-edition{font:12px/1.5 system-ui,sans-serif;color:#d1bca8;text-align:center;margin:11px 0 0!important}
+.linger-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,5vw,52px);min-width:0}
+.linger-copy h4{font:400 clamp(52px,7vw,78px)/1 Bodoni,Georgia,serif;margin:7px 0 14px;letter-spacing:-.035em;color:var(--ink)}
+.linger-copy .linger-quote{font:italic clamp(22px,3vw,28px)/1.32 Bodoni,Georgia,serif;margin:0 0 17px;color:var(--accent)}
+.linger-copy p:not(.small):not(.linger-quote){font-size:16px;line-height:1.7;margin:0 0 12px}
+.linger-copy .linger-actions{margin:10px 0 12px;max-width:100%}
+.linger-actions .btn{cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid var(--line);white-space:normal;min-height:44px}
+@media(max-width:650px){.linger-feature{grid-template-columns:1fr}.linger-stage{padding:31px 24px 20px}.linger-flip .flip-frame{width:min(87%,260px);--book-depth:30px;perspective:1000px}.linger-copy{padding:24px 21px 28px}.linger-copy h4{font-size:54px}.linger-copy .linger-actions .btn{max-width:100%;min-height:44px}}
+@media(max-width:350px){.linger-stage{padding:27px 20px 18px}.linger-flip .flip-frame{--book-depth:25px}.linger-flip .flip-label{margin-top:17px}.linger-flip .flip-spine .flip-spine-author{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.linger-flip .flip-inner{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -333,7 +365,32 @@
 <details><summary>Fragmentos literários</summary><blockquote class="fragment-text" id="fragmentText"></blockquote><div class="fragment-line"><span class="small" id="fragmentSource"></span><button class="btn" id="nextFragment" type="button">Outro fragmento ↻</button></div><div class="collection-actions"><button type="button" class="btn" id="saveFragment" aria-pressed="false">Guardar frase</button><button type="button" class="btn" id="downloadFragment">Baixar cartão</button></div><p class="small" id="fragmentStatus" role="status"></p><details class="quote-collection"><summary>Minhas frases guardadas</summary><ul id="savedFragments"></ul><p class="small" id="savedFragmentsEmpty">Nenhuma frase guardada ainda.</p></details></details><div class="daily-book" id="dailyBook" hidden><h3>Livro do dia</h3><p id="dailyTitle"></p><button type="button" class="btn" id="dailyOpen">Conhecer livro</button></div>
 </div>
 </details>
-  <div class="upcoming"><h3>Obras futuras</h3><div style="display:flex;align-items:center;gap:16px;margin:14px 0"><div aria-label="Capa provisória tipográfica" style="flex:0 0 84px;height:122px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,#c2ae93,#e9dfcb 9%,#f1e8d7 15%,#e9dfcb);box-shadow:3px 5px 9px #0003;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:9px;color:#493c31;border-right:3px solid #b9a78e"><span style="font:italic 12px/1.2 Georgia">Fora de foco</span><span style="font:7px Georgia;margin-top:12px">Camille Martins de Almeida</span></div><div><span class="small">Próximo lançamento</span><h4 style="font:normal 21px/1.2 Georgia;margin:5px 0">Fora de foco</h4><p class="small" style="margin:5px 0">Romance psicológico e sentimental · Em desenvolvimento</p><p style="font-style:italic;margin:7px 0">Antes de sermos lembranças, fomos desconhecidos.</p><span class="small">Em breve · Capa provisória</span></div></div><details><summary style="cursor:pointer">Ver mais</summary><div style="padding-top:10px"><button class="install-link release-link" type="button" id="openRelease">Receber avisos de novas obras</button><p class="small" id="releaseAlert" role="status" hidden></p><p class="small">Uma jovem fotógrafa encontra o mesmo desconhecido em várias fotografias. Entre coincidências e pequenos gestos, nasce uma história sobre amar alguém e descobrir o quanto ainda não sabemos sobre essa pessoa. Previsão editorial: aproximadamente 130 páginas. Data de lançamento a definir.</p><a class="plain small" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Acompanhar novidades pelo Instagram ↗</a></div></details></div>
+  <div class="upcoming linger-upcoming" id="linger" aria-labelledby="lingerTitle">
+    <div class="section-head"><h3>Próximo lançamento</h3></div>
+    <article class="linger-feature">
+      <div class="linger-stage">
+        <button type="button" class="flip-control linger-flip" aria-label="Virar capa de Linger" aria-pressed="false">
+          <span class="flip-frame"><span class="flip-inner">
+            <span class="flip-face flip-front"><img src="/livros/assets/linger-cover.webp" width="810" height="1260" alt="Capa de Linger, com retrato desenhado em carmim sobre papel envelhecido" loading="lazy" decoding="async"></span>
+            <span class="flip-face flip-back"><img src="/livros/assets/linger-back.webp" width="810" height="1260" alt="Contracapa de Linger: Há pessoas que vão embora sem deixar de permanecer." loading="lazy" decoding="async"></span>
+            <span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Linger</span><span class="flip-spine-author">Camille Martins de Almeida</span></span>
+            <span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span>
+          </span></span>
+          <span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span>
+        </button>
+        <p class="linger-edition">Edição independente · 198 páginas</p>
+      </div>
+      <div class="linger-copy">
+        <p class="small">Romance psicológico e sentimental</p>
+        <h4 id="lingerTitle">Linger</h4>
+        <p class="linger-quote">Há pessoas que vão embora sem deixar de permanecer.</p>
+        <p>Em 2017, Clara fotografa desconhecidos. Tomás fotografa lugares prestes a desaparecer. Entre cafés, negativos e mensagens de madrugada, os dois descobrem um amor que não sabem como guardar.</p>
+        <p class="small">Em breve · Data de lançamento a definir</p>
+        <div class="linger-actions"><button class="btn" type="button" id="openRelease">Receber avisos de novas obras</button><p class="small" id="releaseAlert" role="status" hidden></p></div>
+        <a class="plain small" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Acompanhar novidades pelo Instagram ↗</a>
+      </div>
+    </article>
+  </div>
 </section>
 <section class="author wrap" id="autora"><img class="portrait" src="/criatura/assets/autora-original.webp?v=88d2595a" alt="Retrato da autora" width="132" height="132" loading="lazy"><div><h2>Sobre a autora</h2><p>Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.</p><a class="plain" href="https://www.instagram.com/mille_.mart/" target="_blank" rel="noopener noreferrer">Fale com a autora pelo Instagram</a></div></section>
 </main>
