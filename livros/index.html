@@ -293,14 +293,14 @@
 .linger-upcoming .section-head{margin-bottom:16px}
 .linger-upcoming .section-head h3{margin:0;font:400 clamp(27px,4vw,36px)/1.1 Bodoni,Georgia,serif}
 .linger-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch;gap:0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
-.linger-stage{display:grid;justify-items:center;align-content:center;min-width:0;background:radial-gradient(ellipse at 50% 38%,#4b272a 0%,#2d1d20 46%,#21191b 100%);padding:clamp(29px,4vw,48px) 25px 22px;color:#e9d8c3}
+.linger-stage{display:grid;justify-items:center;align-content:center;min-width:0;background:radial-gradient(ellipse at 50% 38%,#344c60 0%,#223440 46%,#17252e 100%);padding:clamp(29px,4vw,48px) 25px 22px;color:#e9d8c3}
 .linger-flip{width:100%;max-width:320px;min-width:0;color:#e9d8c3}
 .linger-flip .flip-frame{--book-depth:clamp(27px,4.9vw,39px);width:min(88%,270px);max-width:none;aspect-ratio:810 / 1260;perspective:1300px}
 .linger-flip .flip-inner{transform:rotateX(-3deg) rotateY(-17deg);transition:transform 1.05s cubic-bezier(.25,.68,.19,1)}
 .linger-flip[aria-pressed="true"] .flip-inner{transform:rotateX(-3deg) rotateY(163deg)}
-.linger-flip .flip-face{background:#e0d1bd;box-shadow:0 0 2px #1d1316;border-radius:1px}
+.linger-flip .flip-face{background:#eeece3;box-shadow:0 0 2px #151f26;border-radius:1px}
 .linger-flip .flip-frame::before{background:#0c080bb0;transform:translate(10px,15px) scale(.96);filter:blur(13px);pointer-events:none}
-.linger-flip .flip-spine{background:linear-gradient(90deg,#a99582,#d5c2ab 12%,#e6d6c1 44%,#e2d1bc 75%,#ae9984 100%);border-inline:1px solid #a38a76}
+.linger-flip .flip-spine{background:#eeece3 url(/livros/assets/linger-spine.webp) center / 100% 100% no-repeat;border:0;box-shadow:inset 1px 0 #b9b9ae66,inset -1px 0 #b9b9ae66}
 .linger-flip .flip-spine .flip-spine-title,.linger-flip .flip-spine .flip-spine-author{color:#6b181d;font-style:normal}
 .linger-flip .flip-spine .flip-spine-title{font-size:14px;top:9%}
 .linger-flip .flip-spine .flip-spine-author{font-size:10px;bottom:8%}
@@ -371,9 +371,9 @@
       <div class="linger-stage">
         <button type="button" class="flip-control linger-flip" aria-label="Virar capa de Linger" aria-pressed="false">
           <span class="flip-frame"><span class="flip-inner">
-            <span class="flip-face flip-front"><img src="/livros/assets/linger-cover.webp" width="810" height="1260" alt="Capa de Linger, com retrato desenhado em carmim sobre papel envelhecido" loading="lazy" decoding="async"></span>
-            <span class="flip-face flip-back"><img src="/livros/assets/linger-back.webp" width="810" height="1260" alt="Contracapa de Linger: Há pessoas que vão embora sem deixar de permanecer." loading="lazy" decoding="async"></span>
-            <span class="flip-edge flip-spine" aria-hidden="true"><span class="flip-spine-title">Linger</span><span class="flip-spine-author">Camille Martins de Almeida</span></span>
+            <span class="flip-face flip-front"><img src="/livros/assets/linger-cover.webp" width="810" height="1260" alt="Capa de Linger, com pássaros sobre o mar azul e fundo creme" loading="lazy" decoding="async"></span>
+            <span class="flip-face flip-back"><img src="/livros/assets/linger-back.webp" width="810" height="1260" alt="Contracapa de Linger, continuação da fotografia do mar e sinopse do romance." loading="lazy" decoding="async"></span>
+            <span class="flip-edge flip-spine" aria-hidden="true"></span>
             <span class="flip-edge flip-pages" aria-hidden="true"></span><span class="flip-edge flip-top" aria-hidden="true"></span><span class="flip-edge flip-bottom" aria-hidden="true"></span>
           </span></span>
           <span class="flip-label">Ver contracapa <span aria-hidden="true">↻</span></span>
