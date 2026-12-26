@@ -21,7 +21,8 @@ async function sync(id,{pull=true}={}){if(!enabled(id))return;if(inFlight){await
 function schedule(){if(timer)return;timer=setTimeout(()=>{timer=null;sync(pageUser,{pull:false}).catch(()=>{})},2500)}
 function importGuest(id){let n=0;for(const k of KEYS){const v=raw.getItem(k);if(v!==null&&raw.getItem(dataKey(id,k))===null&&raw.getItem(dirtyKey(id,k))===null){write(id,k,v);n++}}return n}
 function setEnabled(id,on){if(on)raw.setItem(optKey(id),'1');else raw.removeItem(optKey(id))}
-window.ReaderData={getItem:k=>read(pageUser,k),setItem:(k,v)=>write(pageUser,k,v),removeItem:k=>remove(pageUser,k),client,sync,enabled,setEnabled,importGuest,cachedUser};
+async function providerEnabled(name){try{const r=await fetch(URL+'/auth/v1/settings',{headers:{apikey:KEY},cache:'no-store'});if(!r.ok)return false;const d=await r.json();return d?.external?.[name]===true}catch(_){return false}}
+window.ReaderData={providerEnabled,getItem:k=>read(pageUser,k),setItem:(k,v)=>write(pageUser,k,v),removeItem:k=>remove(pageUser,k),client,sync,enabled,setEnabled,importGuest,cachedUser};
 if(pageUser&&enabled(pageUser)){
 schedule();
 window.addEventListener('online',schedule);
