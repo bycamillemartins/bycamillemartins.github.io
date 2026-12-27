@@ -32,7 +32,7 @@ try{bookmark=JSON.parse(get('criatura-bookmark')||'null');if(bookmark&&(!byId.ha
 function notice(text){toast.textContent=text;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,3000)}
 function headerHeight(){return header.getBoundingClientRect().height}
 function headerSize(){body.style.setProperty('--scroll-header-height',headerHeight()+'px')}
-headerSize();new ResizeObserver(headerSize).observe(header);
+headerSize();if(typeof ResizeObserver==='function')new ResizeObserver(headerSize).observe(header);else window.addEventListener('resize',headerSize);
 function line(){return headerHeight()+16}
 function maxScroll(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
 function readPosition(){
@@ -52,7 +52,7 @@ function report(){
  const pos=readPosition();current=pos.chapter;fraction=pos.fraction;select.value=String(current);
  // Preserve the established chapter and analytics identifiers for both readers.
  const pct=Math.round((current>=16?14:current+fraction)/16*100);
- const reachedEnd=current===15&&scrollY>=maxScroll()-6;
+ const reachedEnd=current===15&&(fraction>=.95||scrollY>=maxScroll()-6);
  bar.style.width=(reachedEnd?100:pct)+'%';progress.setAttribute('aria-valuenow',reachedEnd?100:pct);
  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
  history.replaceState(null,'',url.pathname+url.search+url.hash);
@@ -294,7 +294,7 @@ function updateThemeButton(){
  themeButton.setAttribute('aria-label',label);themeButton.title=label;
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#1b1a18':'#f4f0e8');
 }
-themeButton.onclick=()=>{document.body.classList.toggle('dark');safeSet('criatura-theme',document.body.classList.contains('dark')?'dark':'light');updateThemeButton();};
+themeButton.onclick=()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');safeSet('criatura-theme',dark?'dark':'light');safeSet('criatura-mobile-theme',dark?'dark':'light');updateThemeButton();};
 updateThemeButton();
 document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1);}});
 let touch=null;

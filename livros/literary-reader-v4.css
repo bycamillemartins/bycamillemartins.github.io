@@ -171,3 +171,11 @@ body.book-reading-voronova .lit-reader .lit-ribbon, :root[data-theme=dark] body.
 body.book-reading-voronova .lit-reader .lit-ribbon[aria-pressed=true], :root[data-theme=dark] body.book-reading-voronova .lit-reader .lit-ribbon[aria-pressed=true]{color:var(--chapter-ink)!important}
 .book-reading-voronova .lit-page.lit-title-page p.lit-front:first-of-type{font-style:italic}
 .book-reading-voronova .lit-page.lit-title-page p.lit-front:last-of-type{font-style:normal;font-size:.92em}
+
+/* Linger's paper is a quiet neutral ivory/white with cool blue accents. */
+:root[data-theme=sepia] body.book-reading[data-gate-book=linger]{--paper:#f7f3e8;--panel:var(--paper);--ink:#2d3940;--muted:#566d79;--line:#aebdc3;--button:#36566b;--on:#fff;--accent:#62869a}
+:root[data-theme=light] body.book-reading[data-gate-book=linger]{--paper:#fff;--panel:var(--paper);--ink:#283a44;--muted:#506a79;--line:#b8cad3;--button:#36566b;--on:#fff;--accent:#62869a}
+:root[data-theme=dark] body.book-reading[data-gate-book=linger]{--paper:#19262e;--panel:var(--paper);--ink:#e5edf0;--muted:#b0c5ce;--line:#516873;--button:#accbdc;--on:#19262e;--accent:#accbdc}
+body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
+:root[data-theme=dark] body.book-reading .lit-reader[data-book=linger]{--accent:#accbdc}
+@media(max-width:420px){.lit-reader .lit-tools>*{min-width:0;white-space:normal}.lit-reader .lit-page p{overflow-wrap:break-word}.lit-reader dialog{max-width:calc(100vw - 20px)}}

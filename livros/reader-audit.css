@@ -1,0 +1,9 @@
+/* The access screen uses the identity of its own edition. Never change artwork. */
+body[data-gate-book]:not(.book-reading) .gate-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+body[data-gate-book]:not(.book-reading) #gateTheme{font:inherit;padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+body[data-gate-book]:not(.book-reading) #gateTheme:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:root[data-theme=sepia] body[data-gate-book=linger]:not(.book-reading){--paper:#e8f0f3;--panel:#f5fafb;--ink:#253e50;--muted:#466173;--line:#a8bdc7;--button:#294c63;--on:#fff;--accent:#476f88}
+:root[data-theme=light] body[data-gate-book=linger]:not(.book-reading){--paper:#fff;--panel:#f5f9fa;--ink:#263b49;--muted:#466173;--line:#bdced6;--button:#294c63;--on:#fff;--accent:#476f88}
+:root[data-theme=dark] body[data-gate-book=linger]:not(.book-reading){--paper:#172630;--panel:#203440;--ink:#e8f0f3;--muted:#b2c9d5;--line:#536e7d;--button:#b4d4e7;--on:#172630;--accent:#9fc6dd}
+:root[data-theme=light] body[data-gate-book=voronova]:not(.book-reading){--paper:#fff;--panel:#fff6f8;--ink:#49363e;--muted:#785661;--line:#d8b8c4;--button:#82415b;--on:#fff;--accent:#a65d78}
+@media(max-width:420px){body[data-gate-book]:not(.book-reading) header{padding:9px 14px}body[data-gate-book]:not(.book-reading) .gate-actions{gap:8px}body[data-gate-book]:not(.book-reading) #gateTheme{padding:7px 9px}}
