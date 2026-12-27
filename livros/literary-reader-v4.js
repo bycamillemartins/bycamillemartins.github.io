@@ -31,12 +31,12 @@ function mount(root, opts){
    if(lines[0]?.trim().toUpperCase()===title.toUpperCase())lines.shift();if(slug==='voronova')while(lines.length&&!lines[0].trim())lines.shift();
    while(lines.length&&!lines[lines.length-1].trim())lines.pop();if(slug==='voronova'&&lines[lines.length-1]?.trim()===String(n-frontCount))lines.pop();
    let para=[];const flush=()=>{if(para.length){addSegment(pg,'p',para.join(' '));para=[]}};
-   for(let i=0;i<lines.length;i++){const line=lines[i],t=line.trim().replace(/\s{2,}/g,' ');if(!t){flush();continue}
+   for(let i=0;i<lines.length;i++){const line=lines[i],t=line.trim().replace(/\s{2,}/g,' ');if(!t){if(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page'))&&para.length&&!/[.!?…]$/.test(para[para.length-1])))flush();continue}
     if(heading.test(t)&&i<=3){flush();let ht=t;
       if(slug==='voronova'&&/^[IVX]+\s*[—–-]/u.test(t)&&lines[i+1]&&/^\s{9,}\S/.test(lines[i+1])&&lines[i+1].trim().length<35){ht+=' '+lines[++i].trim()}
       pg.classList.add('lit-chapter-page');if(slug==='voronova'&&/^Agradecimentos$/iu.test(ht))pg.classList.add('lit-floral','lit-thanks-page');if(slug==='voronova'&&/^Sobre a autora$/iu.test(ht))pg.classList.add('lit-author-page');addSegment(pg,'h2',ht);if(!chapters.some(x=>x.name===ht))chapters.push({name:ht,page:n});continue
     }
-    if(/^\s{2,}\S/.test(line)&&para.length)flush();para.push(t);
+    if(/^\s{2,}\S/.test(line)&&para.length&&(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page')))||/[.!?…]$/.test(para[para.length-1])))flush();para.push(t);
    }flush();
   }
   const num=document.createElement('span');num.className='lit-num';num.textContent=n;pg.append(num);if(slug==='voronova'&&!pg.classList.contains('lit-author-page')&&(pg.classList.contains('lit-floral')||pg.classList.contains('lit-chapter-page')||(n>frontCount&&n%3===0&&pg.querySelector('p[data-segment]')))){pg.classList.add('vor-decorated');embroidery(pg,n);if(!pg.classList.contains('lit-floral')){const flower=pg.querySelector('.lit-embroidery');flower.classList.add('vor-inline-flower');pg.insertBefore(flower,num)}}return pg
