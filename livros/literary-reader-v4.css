@@ -198,7 +198,7 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-page.lit-chapter-page h2+p{text-indent:0}
 .book-reading-linger .lit-intentional-blank{min-height:48px}
 .book-reading-linger .lit-page.lit-author-page{padding:42px 0 24px;text-align:center}
-.book-reading-linger .lit-author-portrait{display:block;width:112px;height:112px;object-fit:cover;object-position:center 38%;border-radius:50%;border:1px solid var(--line);margin:0 auto 18px}
+.book-reading-linger .lit-author-portrait{display:block;width:112px;height:112px;object-fit:cover;object-position:90% 40%;border-radius:50%;border:1px solid var(--line);margin:0 auto 18px}
 .book-reading-linger .lit-page.lit-author-page p{margin:0 auto 12px;text-align:center;text-indent:0;max-width:34em}
 .book-reading-linger .lit-page.lit-author-page h2{margin-bottom:18px}
 .book-reading-linger .lit-page.lit-author-page p:first-of-type{font-size:1.12em;font-weight:600}
