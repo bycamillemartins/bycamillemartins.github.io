@@ -1,13 +1,22 @@
 {
-  "version": "20261227-04",
+  "version": "20261227-05",
   "changes": [
-    "Mensagens de favoritos, diário, estante e livros indisponíveis com o humor da autora.",
-    "Cartões de compartilhamento com as cores de cada obra e opção de download mais compatível.",
-    "Cartão de leitura concluída para a estante pessoal.",
-    "Avisos locais de lançamento sem revelar títulos, com menos risco de repetição.",
-    "Remoção de um segundo aviso de atualização que poderia sobrepor o existente."
+    "Acesso por teclado mais visível nas páginas públicas e no modo Kindle.",
+    "Atalho acessível para ir direto ao conteúdo; navegação de Criatura e Voronova com retorno à biblioteca.",
+    "Metadados individuais dos próximos livros, sem anunciar datas ou compras inexistentes.",
+    "Melhor indicação do tema de Voronova e retorno de foco ao fechar a leitura protegida."
   ],
   "history": [
+    {
+      "version": "20261227-04",
+      "changes": [
+        "Mensagens de favoritos, diário, estante e livros indisponíveis com o humor da autora.",
+        "Cartões de compartilhamento com as cores de cada obra e opção de download mais compatível.",
+        "Cartão de leitura concluída para a estante pessoal.",
+        "Avisos locais de lançamento sem revelar títulos, com menos risco de repetição.",
+        "Remoção de um segundo aviso de atualização que poderia sobrepor o existente."
+      ]
+    },
     {
       "version": "20261227-03",
       "changes": [
