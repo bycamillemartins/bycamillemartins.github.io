@@ -1,5 +1,5 @@
 :root{color-scheme:dark;--bg:#110908;--paper:#1e100e;--hero:#210d0b;--ink:#f4e8de;--muted:#d0b5a6;--accent:#f0a17e;--line:#64382f;--button:#a83425;--on:#fff7f2}
-:root[data-theme=light]{color-scheme:light;--bg:#dedbd4;--paper:#eeeae1;--hero:#b7b5af;--ink:#201d1b;--muted:#514b45;--accent:#8d261c;--line:#8a837a;--button:#81241c;--on:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#dedbd4;--paper:#eeeae1;--hero:#b7b5af;--ink:#201d1b;--muted:#443f39;--accent:#7c2018;--line:#8a837a;--button:#81241c;--on:#fff}
 :root[data-theme=light] .top{background:#262323;color:#f1ece4;border-bottom-color:#51433e}
 :root[data-theme=light] .top #theme{border-color:#9a8881;color:#f1ece4}
 :root[data-theme=light] .top a:focus-visible,:root[data-theme=light] .top button:focus-visible{outline-color:#e9b4a4}
