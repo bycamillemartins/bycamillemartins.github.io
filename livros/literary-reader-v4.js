@@ -59,6 +59,29 @@ function lingerSummaryEntries(pageMap,chapters){
  }
  return entries.filter(e=>e.parts.length).map(e=>({...e,text:e.parts.join(' ')}));
 }
+function renderLingerSegment(seg,layers=[]){
+ const length=seg.text.length,breaks=seg.lingerBreaks||[],hidden=seg.lingerHidden||[],replacements=seg.lingerReplace||[];
+ const stops=[...new Set([0,length,...breaks,...hidden.flatMap(r=>[r.start,r.end]),...replacements.flatMap(r=>[r.start,r.end]),...layers.flatMap(r=>[r.start,r.end])])].filter(n=>n>=0&&n<=length).sort((a,b)=>a-b);
+ const fragment=document.createDocumentFragment();let target=fragment;
+ for(let i=0;i<stops.length-1;i++){
+  const a=stops[i],b=stops[i+1];
+  if(breaks.length&&(a===0||breaks.includes(a))){target=document.createElement('span');target.className='linger-prose-line';fragment.append(target)}
+  const h=hidden.find(r=>r.start<=a&&r.end>=b),replace=replacements.find(r=>r.start===a&&r.end===b),layer=layers.filter(r=>r.start<=a&&r.end>=b).pop();
+  const text=seg.text.slice(a,b);
+  if(h){const el=document.createElement('span');el.hidden=true;el.setAttribute('aria-hidden','true');el.textContent=text;target.append(el);continue}
+  let node=document.createTextNode(text);
+  if(replace){const el=document.createElement('span');el.className='linger-corrected-letter';el.dataset.visible=replace.value;el.textContent=text;node=el}
+  if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.append(node);target.append(mark)}else target.append(node)
+ }
+ seg.el.classList.toggle('linger-reflow',breaks.length>0);seg.el.replaceChildren(fragment);
+}
+function sharedFarewell(title,slug){
+ const p=document.createElement('section');p.className='reader-farewell';
+ p.innerHTML='<span aria-hidden="true">❦</span><h2>Além da última página</h2><p><em>Há histórias que terminam quando fechamos um livro. Outras permanecem em nós, silenciosamente.</em></p><p>Obrigada por permanecer até aqui.</p><p>Com carinho, Camille.</p><a href="/livros/">Conheça minhas outras obras</a><button type="button"></button><small role="status"></small>';
+ p.querySelector('button').textContent='Compartilhar '+title;
+ p.querySelector('button').dataset.farewellShare=slug;
+ return p;
+}
 function mount(root, opts){
  const {slug,title,rows,frontCount=4,label,store}=opts;
  if(!Array.isArray(rows)||!rows.length)throw Error('Livro indisponível');
@@ -94,14 +117,14 @@ function mount(root, opts){
     if(n===189&&!lines.length)pg.classList.add('lit-intentional-blank');
     if(n===198)pg.classList.add('lit-back-page');
    }
-   let para=[];const flush=()=>{if(para.length){addSegment(pg,'p',para.join(' '));para=[]}};
+   let para=[],paraBreaks=[],paraIndented=false;const lingerStory=slug==='linger'&&n>=7&&n<=188;const flush=()=>{if(para.length){const first=!pg.querySelector('p[data-segment]');const el=addSegment(pg,'p',para.join(' '));if(lingerStory){const seg=byKey.get(el.dataset.segment);seg.lingerBreaks=paraBreaks.slice();if(first&&!paraIndented&&!pg.classList.contains('lit-chapter-page'))el.classList.add('linger-page-continuation')}para=[];paraBreaks=[]}};
    for(let i=0;i<lines.length;i++){const line=lines[i],t=line.trim().replace(/\s{2,}/g,' ');if(!t){if(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page'))&&para.length&&!/[.!?…]$/.test(para[para.length-1])))flush();continue}
     if(slug==='linger'&&n>=191&&n<=196&&heading.test(t)){flush();addSegment(pg,'h3',t,'lit-summary-heading');continue}
     if(heading.test(t)&&i<=3&&(slug!=='linger'||!pg.classList.contains('lit-chapter-page'))){flush();let ht=t;
       if(slug==='voronova'&&/^[IVX]+\s*[—–-]/u.test(t)&&lines[i+1]&&/^\s{9,}\S/.test(lines[i+1])&&lines[i+1].trim().length<35){ht+=' '+lines[++i].trim()}
       pg.classList.add('lit-chapter-page');if(slug==='voronova'&&/^Agradecimentos$/iu.test(ht))pg.classList.add('lit-floral','lit-thanks-page');if(/^Sobre a autora$/iu.test(ht))pg.classList.add('lit-author-page');addSegment(pg,'h2',ht);if(!chapters.some(x=>x.name===ht))chapters.push({name:ht,page:n});continue
     }
-    if(/^\s{2,}\S/.test(line)&&para.length&&(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page')))||/[.!?…]$/.test(para[para.length-1])))flush();para.push(t);
+    if(/^\s{2,}\S/.test(line)&&para.length&&(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page')))||/[.!?…]$/.test(para[para.length-1])))flush();if(lingerStory){if(!para.length)paraIndented=/^\s+\S/.test(line);else if(/^\s+\S/.test(line))paraBreaks.push(para.join(' ').length+1)}para.push(t);
    }flush();
   }
   const num=document.createElement('span');num.className='lit-num';num.textContent=n;pg.append(num);if(slug==='voronova'&&!pg.classList.contains('lit-author-page')&&(pg.classList.contains('lit-floral')||pg.classList.contains('lit-chapter-page')||(n>frontCount&&n%3===0&&pg.querySelector('p[data-segment]')))){pg.classList.add('vor-decorated');embroidery(pg,n);if(!pg.classList.contains('lit-floral')){const flower=pg.querySelector('.lit-embroidery');flower.classList.add('vor-inline-flower');pg.insertBefore(flower,num)}}return pg
@@ -111,7 +134,21 @@ function mount(root, opts){
  if(slug==='voronova'){const author=frag.querySelector('.lit-author-page');if(author){const p=author.querySelector('p');if(p)p.textContent=p.textContent.replace(/^Camille Martins de Almeida\s+Nascida/,'Camille Martins de Almeida. Nascida');const h=document.createElement('h3');h.className='vor-author-book';h.textContent='Voronova';const desc=document.createElement('p');desc.textContent='Em Voronova, a autora explora a memória, a culpa e as delicadas contradições do amor, em uma narrativa sobre os afetos que permanecem e a necessidade de também cuidar de si.';author.insertBefore(h,author.querySelector('.lit-num'));author.insertBefore(desc,author.querySelector('.lit-num'))}}{const author=frag.querySelector('.lit-author-page')||Array.from(frag.querySelectorAll('h2')).find(h=>/^Sobre a autora$/i.test(h.textContent.trim()))?.parentElement;if(author){if(slug==='linger'){author.classList.add('lit-author-page');const portrait=document.createElement('img');portrait.className='lit-author-portrait';portrait.src='/criatura/assets/autora-35957.webp';portrait.alt='Retrato de Camille Martins';portrait.width=112;portrait.height=112;portrait.loading='lazy';portrait.decoding='async';author.querySelector('h2')?.after(portrait)}const sign=document.createElement('div');sign.setAttribute('aria-label','Marca da autora Camille');sign.style.cssText='width:110px;margin:24px auto;color:'+(slug==='voronova'?'#bd7893':slug==='criatura'?'#6e7d91':'var(--accent,currentColor)');sign.innerHTML="<svg style=\"width:100%;height:auto;display:block\" viewBox=\"90 35 280 190\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\"><path pathLength=\"1\" d=\"M219 101 C234 55 158 69 121 115 C82 162 92 212 143 218 C185 225 213 184 249 167 C278 153 303 171 326 148\"/><g transform=\"translate(-45 0)\"><path pathLength=\"1\" d=\"M371 148 C353 121 322 76 329 49 C334 28 363 46 382 76 C398 102 393 134 371 148 C352 143 326 142 325 159 C322 179 351 181 371 148\"/><path pathLength=\"1\" d=\"M371 148 Q390 130 396 111 M390 128 Q397 111 405 113\"/></g></svg>";author.insertBefore(sign,author.querySelector('.lit-num'))}}pageBox.append(frag);
  let lingerSummaries=[],lingerSummaryDialog=null;
  if(slug==='linger'){
-  lingerEndParagraphs(pageMap.get(190));lingerEndParagraphs(pageMap.get(197),true);
+  lingerEndParagraphs(pageMap.get(190));const authorPage=pageMap.get(197);lingerEndParagraphs(authorPage,true);
+  if(authorPage){
+   // Match the approved Voronova composition: title centered, portrait at the
+   // left of the first biography paragraph, full name only once, book heading.
+   const name=authorPage.querySelector('.linger-author-name');if(name)name.hidden=true;
+   const bio=authorPage.querySelectorAll('.linger-end-paragraph:not(.linger-author-name)');
+   const first=bio[0]?.querySelector('[data-segment]'),seg=first&&byKey.get(first.dataset.segment);
+   if(seg&&/^Camille Martins de Almeida, nascida/iu.test(seg.text)){seg.text=seg.text.replace(/^Camille Martins de Almeida, nascida/iu,'Camille Martins de Almeida. Nascida');plainSegment(seg.el,seg.text)}
+   const last=bio[bio.length-1];if(last){const label=document.createElement('h3');label.className='reader-author-book';label.textContent=title;last.before(label)}
+  }
+  // suppress the duplicated title/byline on the edition leaf without altering the source.
+  const ed=pageMap.get(3)?.querySelector('p[data-segment]'),edSeg=ed&&byKey.get(ed.dataset.segment);
+  if(edSeg){const match=edSeg.text.match(/\n+Linger\s*\nCamille Martins de Almeida\s*\n+/iu);if(match)edSeg.lingerHidden=[{start:match.index+1,end:match.index+match[0].length-1}];}
+  for(const seg of segs)if(seg.lingerBreaks?.length||seg.lingerReplace?.length||seg.lingerHidden?.length)renderLingerSegment(seg);
+  const end=q('.lit-end');if(end){end.before(sharedFarewell(title,slug));const a=end.querySelector('a');if(a){a.href='/linger/';a.textContent='Voltar ao site'}}
   lingerSummaries=lingerSummaryEntries(pageMap,chapters);
   // The back cover and the spoiler appendix are not part of the continuous
   // story. Retain their original segment elements for saved quotations.
@@ -150,7 +187,7 @@ function mount(root, opts){
  function refreshBookmark(){const row=q('.lit-bookmark-state');row.hidden=!book.bookmark;act('go-bookmark').hidden=!book.bookmark;if(book.bookmark)row.querySelector('span').textContent='Marcador na página '+book.bookmark.page;setRibbon(book.bookmark?.page===lastPos?.page)}
  function paint(){const marks=new Map();const add=(piece,col)=>{const seg=byKey.get(piece.key);if(!seg)return;const start=clamp(Number(piece.start)||0,0,seg.text.length),end=clamp(Number(piece.end)||0,start,seg.text.length);if(end===start)return;if(!marks.has(piece.key))marks.set(piece.key,[]);marks.get(piece.key).push({start,end,col})};
   for(const item of book.marks)for(const piece of item.pieces)add(piece,item.kind==='favorite'?'favorite':(['yellow','rose','blue'].includes(item.color)?item.color:'yellow'));for(const p of preview)add(p,'preview');
-  const keys=new Set([...painted,...marks.keys()]);for(const key of keys){const s=byKey.get(key);if(!s)continue;const layers=marks.get(key)||[];if(!layers.length){plainSegment(s.el,s.text);continue}const stops=[...new Set([0,s.text.length,...layers.flatMap(m=>[m.start,m.end])])].sort((a,b)=>a-b);const f=document.createDocumentFragment();for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];const layer=layers.filter(m=>m.start<=a&&m.end>=b).pop();const text=s.text.slice(a,b);if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.textContent=text;f.append(mark)}else f.append(document.createTextNode(text))}s.el.replaceChildren(f)}painted=new Set(marks.keys());
+  const keys=new Set([...painted,...marks.keys()]);for(const key of keys){const s=byKey.get(key);if(!s)continue;const layers=marks.get(key)||[];if(slug==='linger'&&(s.lingerBreaks?.length||s.lingerReplace?.length||s.lingerHidden?.length)){renderLingerSegment(s,layers);continue}if(!layers.length){plainSegment(s.el,s.text);continue}const stops=[...new Set([0,s.text.length,...layers.flatMap(m=>[m.start,m.end])])].sort((a,b)=>a-b);const f=document.createDocumentFragment();for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];const layer=layers.filter(m=>m.start<=a&&m.end>=b).pop();const text=s.text.slice(a,b);if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.textContent=text;f.append(mark)}else f.append(document.createTextNode(text))}s.el.replaceChildren(f)}painted=new Set(marks.keys());
  }
  function segmentAt(node,offset){const el=(node.nodeType===1?node:node.parentElement)?.closest('[data-segment]');if(!el||!root.contains(el))return null;const seg=byKey.get(el.dataset.segment);if(!seg)return null;try{const r=document.createRange();r.selectNodeContents(el);r.setEnd(node,offset);return {seg,offset:clamp(r.toString().length,0,seg.text.length)}}catch(_){return null}}
  function pieces(a,b){if(!a||!b)return[];if(a.seg.index>b.seg.index||a.seg.index===b.seg.index&&a.offset>b.offset)[a,b]=[b,a];if(b.seg.index-a.seg.index>12)return[];let result=[];let len=0;for(let i=a.seg.index;i<=b.seg.index;i++){const seg=segs[i],start=i===a.seg.index?a.offset:0,end=i===b.seg.index?b.offset:seg.text.length;if(end>start){result.push({key:seg.key,start,end});len+=end-start}}return len>0&&len<=2500?result:[]}

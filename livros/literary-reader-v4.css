@@ -235,3 +235,32 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-reader .lit-ribbon{color:var(--accent)}
 .book-reading-linger .lit-reader .lit-more[open] .lit-more-controls{width:min(245px,calc(100vw - 20px));background:var(--paper);color:var(--ink);border-color:var(--line)}
 .book-reading-linger .lit-reader .lit-more-controls button{white-space:normal}
+
+/* Approved Voronova/Criatura editorial pattern, in Linger's own blue. */
+.book-reading-linger .lit-reader .lit-page:not(.lit-front-page):not(.lit-title-page):not(.lit-contents) p[data-segment]{text-align:left;word-spacing:normal;letter-spacing:normal;hyphens:none;-webkit-hyphens:none;white-space:normal;overflow-wrap:break-word}
+.book-reading-linger .lit-reader .lit-page p.linger-page-continuation{text-indent:0}
+.book-reading-linger .lit-reader .lit-page p.linger-reflow{text-indent:0}
+.book-reading-linger .lit-reader .linger-prose-line{display:block;text-indent:1.3em;text-align:left;white-space:normal}
+.book-reading-linger .lit-reader .lit-chapter-page h2+p.linger-reflow>.linger-prose-line:first-child,.book-reading-linger .lit-reader p.linger-page-continuation>.linger-prose-line:first-child{text-indent:0}
+.book-reading-linger .lit-reader .lit-chapter-separator{display:none}
+.book-reading-linger .lit-reader .lit-chapter-roman,.book-reading-linger .lit-reader .lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page) h2{color:var(--accent)}
+.book-reading-linger .lit-reader .lit-chapter-roman{margin:0 0 12px}
+.book-reading-linger .lit-reader .lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page) h2{margin:0 0 28px;line-height:1.25}
+.book-reading-linger .lit-reader .lit-page.lit-thanks-page{padding:42px 0 35px}
+.book-reading-linger .lit-reader .lit-thanks-page .linger-end-paragraph{text-align:center;font-style:italic;max-width:26em;margin:0 auto .95em;line-height:1.7}
+.book-reading-linger .lit-reader .lit-author-page h2{margin:0 0 1.2em;text-align:center}
+.book-reading-linger .lit-reader .lit-author-page .lit-author-portrait{display:block;float:left;width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:90% 40%;margin:4px 16px 10px 0;border:0}
+.book-reading-linger .lit-reader .lit-author-page .linger-end-paragraph{margin:0 0 1em;line-height:1.7;text-align:left}
+.book-reading-linger .lit-reader .linger-author-name[hidden]{display:none!important}
+.book-reading-linger .lit-reader .reader-author-book{clear:both;font:400 1.25em/1.35 Georgia,serif;color:var(--accent);margin:1.45em 0 .6em}
+.book-reading-linger .lit-reader .linger-corrected-letter{font-size:0;line-height:0}
+.book-reading-linger .lit-reader .linger-corrected-letter::after{content:attr(data-visible);font-size:var(--reader-size);line-height:inherit}
+.book-reading-linger .lit-reader .lit-edition-page .lit-front{white-space:pre-line}
+.book-reading-linger .lit-reader .lit-dedication-page .lit-front{white-space:normal}
+.book-reading-linger .lit-reader .reader-farewell{box-sizing:border-box;max-width:540px;margin:36px auto 0;padding:32px 25px 90px;text-align:center;color:var(--ink);line-height:1.7}
+.book-reading-linger .lit-reader .reader-farewell h2{color:var(--accent);font:400 clamp(1.8rem,6vw,2.5rem)/1.18 LibraryBodoni,Georgia,serif;margin:.3em 0 .75em}
+.book-reading-linger .lit-reader .reader-farewell p{font:400 1.04rem/1.7 Georgia,serif;margin:0 0 1em;text-align:center}
+.book-reading-linger .lit-reader .reader-farewell a,.book-reading-linger .lit-reader .reader-farewell button{display:block;margin:18px auto;max-width:100%;color:inherit}
+.book-reading-linger .lit-reader .reader-farewell a{text-decoration:underline;text-underline-offset:3px}
+.book-reading-linger .lit-reader .reader-farewell small{overflow-wrap:anywhere}
+.book-reading-linger .lit-reader .lit-end{padding:18px 20px 30px}
