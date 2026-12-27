@@ -140,8 +140,15 @@ function mount(root, opts){
    // left of the first biography paragraph, full name only once, book heading.
    const name=authorPage.querySelector('.linger-author-name');if(name)name.hidden=true;
    const bio=authorPage.querySelectorAll('.linger-end-paragraph:not(.linger-author-name)');
-   const first=bio[0]?.querySelector('[data-segment]'),seg=first&&byKey.get(first.dataset.segment);
-   if(seg&&/^Camille Martins de Almeida, nascida/iu.test(seg.text)){seg.text=seg.text.replace(/^Camille Martins de Almeida, nascida/iu,'Camille Martins de Almeida. Nascida');plainSegment(seg.el,seg.text)}
+   // Use the same concise biography approved for Voronova. Keep the
+   // original segment keys; only these two author paragraphs are revised.
+   const authorTexts=['Camille Martins de Almeida. Nascida em Minas Gerais, é apaixonada pela pintura, pela fotografia e pela literatura. Na escrita, encontra uma maneira de dar forma ao que nem sempre consegue dizer.','Autora de Criatura e Voronova, dedica-se à literatura psicológica e sentimental, explorando a solidão, o amor, a memória e as contradições humanas.'];
+   authorTexts.forEach((text,i)=>{
+    const group=bio[i];if(!group)return;
+    const parts=[...group.querySelectorAll('[data-segment]')];if(parts.length!==1)return;
+    const seg=byKey.get(parts[0].dataset.segment);if(!seg)return;
+    seg.text=text;seg.words=text.trim().split(/\s+/).length;plainSegment(seg.el,text);
+   });
    const last=bio[bio.length-1];if(last){const label=document.createElement('h3');label.className='reader-author-book';label.textContent=title;last.before(label)}
   }
   // suppress the duplicated title/byline on the edition leaf without altering the source.
