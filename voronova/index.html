@@ -40,7 +40,7 @@ html[data-vtheme="rose"] body{background:#faedf2;color:#533443}html[data-vtheme=
     status.textContent='Avaliação copiada! Abra o Instagram, toque em Mensagem, cole o texto e envie.';
   } catch {
     copy.value=text;copy.hidden=false;copy.focus();copy.select();
-    status.textContent='Não foi possível copiar automaticamente. Copie o texto abaixo, abra o Instagram e cole em uma mensagem direta.';
+    status.textContent='O botão de copiar não colaborou. Copie o texto abaixo, abra o Instagram e cole em uma mensagem direta.';
   }
   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Abrir Instagram (@mille_.mart).';status.append(link);
  });
