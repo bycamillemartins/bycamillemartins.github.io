@@ -20,3 +20,28 @@
 :root[data-theme=dark] body.book-reading-arde{--paper:#241615;--panel:#291b19;--ink:#f0c9bd;--muted:#dba99b;--line:#805249;--button:#f18a72;--on:#25100e;--accent:#ff927b;color:var(--ink);background:#1c1110;background-image:linear-gradient(#160b0bd2,#1b0d0dd0),url("./assets/cinzas.webp");background-size:auto,600px 800px}
 :root[data-theme=dark] body.book-reading-arde .lit-page{background:#291b19;background-image:linear-gradient(#271715ed,#271715ed),url("./assets/cinzas.webp");background-size:auto,600px 800px}
 .book-reading-arde .lit-author-portrait{width:112px;height:112px;object-position:100% 50%;border:1px solid var(--line)}
+
+/* Vermelho: exclusivo de Por que ainda arde?, com contraste confortável e cinzas discretas. */
+.book-reading-arde .lit-theme-grid button[data-theme=red]{background:#79242b;color:#ffede5;border-color:#a75956;font-weight:600}
+.book-reading-arde .lit-theme-grid button[data-theme=red][aria-pressed=true]{background:#79242b;color:#fff0e9;border-color:#e7aa98;box-shadow:inset 0 0 0 1px #e7aa98}
+:root[data-theme=red] body.book-reading-arde{
+ color-scheme:dark;--paper:#481216;--panel:#70242b;--ink:#ffebe2;--muted:#f2c3b6;--line:#ab645f;--button:#ffc2ac;--on:#461015;--accent:#ffc4a6;
+ background:#411014!important;background-image:linear-gradient(#421117ef,#421117ef),url("./assets/cinzas.webp")!important;background-size:auto,600px 800px!important;color:var(--ink)!important
+}
+:root[data-theme=red] body.book-reading-arde .lit-page{
+ background:#70242b;background-image:linear-gradient(#691d25e8,#691d25ed),url("./assets/cinzas.webp");background-size:auto,600px 800px;
+ border-color:#ab645f;color:var(--ink);box-shadow:0 5px 20px #26070b52
+}
+:root[data-theme=red] .book-reading-arde .lit-page h2,:root[data-theme=red] .book-reading-arde .lit-wordmark{color:var(--accent)}
+:root[data-theme=red] .book-reading-arde .lit-more[open] .lit-more-controls{background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root[data-theme=red] .book-reading-arde .lit-reader button[aria-pressed=true]:not(.lit-color){background:#9b4047;color:#fff0e8;border-color:#ffc2ac}
+:root[data-theme=red] .book-reading-arde .lit-theme-grid button[data-theme=red][aria-pressed=true]{background:#79242b;color:#fff0e9;border-color:#ffc2ac}
+:root[data-theme=red] .book-reading-arde .lit-note-tabs button[aria-pressed=true]{background:var(--button);color:var(--on);border-color:var(--button)}
+:root[data-theme=red] .book-reading-arde .lit-reader .lit-ribbon{color:#ffc4a6}
+:root[data-theme=red] .book-reading-arde .lit-reader .lit-ribbon[aria-pressed=true]{color:#fff0e9}
+:root[data-theme=red] .book-reading-arde .lit-page mark{background:#f1cd68;color:#351014}
+:root[data-theme=red] .book-reading-arde .lit-page mark[data-color=rose]{background:#edb5c3;color:#351014}
+:root[data-theme=red] .book-reading-arde .lit-page mark[data-color=blue]{background:#bad7e9;color:#351014}
+:root[data-theme=red] .book-reading-arde .lit-page mark[data-color=preview]{background:#b8cde3;color:#351014}
+:root[data-theme=red] .book-reading-arde .lit-page mark[data-color=favorite]{background:transparent;color:inherit;text-decoration-color:var(--accent)}
+@media(max-width:370px){.book-reading-arde .lit-theme-grid:has([data-theme=red]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
