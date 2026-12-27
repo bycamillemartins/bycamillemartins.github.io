@@ -1,12 +1,22 @@
 {
-  "version": "20261227-03",
+  "version": "20261227-04",
   "changes": [
-    "Progresso de Criatura unificado entre os modos de leitura, com recuperação aproximada de registros antigos.",
-    "Compartilhamento com alternativa de copiar o link quando o aplicativo não aceitar o envio.",
-    "Ajuste interno para liberar recursos das capas 3D removidas da tela.",
-    "Mensagem da página não encontrada revisada."
+    "Mensagens de favoritos, diário, estante e livros indisponíveis com o humor da autora.",
+    "Cartões de compartilhamento com as cores de cada obra e opção de download mais compatível.",
+    "Cartão de leitura concluída para a estante pessoal.",
+    "Avisos locais de lançamento sem revelar títulos, com menos risco de repetição.",
+    "Remoção de um segundo aviso de atualização que poderia sobrepor o existente."
   ],
   "history": [
+    {
+      "version": "20261227-03",
+      "changes": [
+        "Progresso de Criatura unificado entre os modos de leitura, com recuperação aproximada de registros antigos.",
+        "Compartilhamento com alternativa de copiar o link quando o aplicativo não aceitar o envio.",
+        "Ajuste interno para liberar recursos das capas 3D removidas da tela.",
+        "Mensagem da página não encontrada revisada."
+      ]
+    },
     {
       "version": "20261227-02",
       "changes": [
