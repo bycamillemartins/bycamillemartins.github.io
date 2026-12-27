@@ -265,38 +265,36 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-reader .reader-farewell small{overflow-wrap:anywhere}
 .book-reading-linger .lit-reader .lit-end{padding:18px 20px 30px}
 
-/* Linger · the original cover photograph, as a quiet chapter ornament.
-   Pseudo-elements keep paragraph positions, text selections and bookmarks intact. */
+/* Linger · three small, ink-blue bird silhouettes inspired by the cover.
+   The ornament is separate from the story; no photograph, frame or paper-colored box. */
 .book-reading-linger .lit-reader{
  --linger-chapter-ink:#4e7389;
- --linger-photo-opacity:.87;
- --linger-photo-filter:saturate(.72) brightness(1.12);
+ --linger-bird-ink:#7f9fb2;
 }
 :root[data-theme=dark] .book-reading-linger .lit-reader{
  --linger-chapter-ink:#b8d7e7;
- --linger-photo-opacity:.86;
- --linger-photo-filter:saturate(.72) brightness(1.12);
+ --linger-bird-ink:#8cb0c2;
 }
 .book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page){
- padding-top:clamp(24px,5vw,43px);
+ padding-top:clamp(24px,5vw,40px);
 }
 .book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page)>h2{
- color:var(--linger-chapter-ink);margin:0 0 1.35em;line-height:1.23;
+ color:var(--linger-chapter-ink);margin:0 0 1.1em;line-height:1.23;
 }
-.book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page)>h2::before,
-.book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
- content:"";display:block;width:min(57%,202px);aspect-ratio:8/3;height:auto;
- margin:0 auto 10px;
- background:url("/livros/assets/linger-chapter-photo.webp") center/cover no-repeat;
- opacity:var(--linger-photo-opacity);filter:var(--linger-photo-filter);
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 86%,transparent);
- -webkit-mask-composite:source-in;
- mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 86%,transparent);
- mask-composite:intersect;
- pointer-events:none;user-select:none;
+@supports (clip-path:path("M0 0 L1 1 Z")){
+ .book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page)>h2::before,
+ .book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
+  content:"";display:block;width:105px;height:36px;margin:0 auto 7px;
+  background:var(--linger-bird-ink);
+  clip-path:path("M3 19 C8 17 14 17 20 21 C23 18 28 18 31 20 L35 20 L32 22 C29 24 26 24 24 24 C28 28 29 31 28 34 C24 32 20 28 19 25 C13 22 7 22 3 19 Z M36 17 C42 17 46 16 49 15 C47 11 45 6 46 2 C51 5 54 10 55 15 C61 14 65 14 69 12 C68 16 63 19 57 20 L52 22 L49 20 C44 20 39 19 36 17 Z M72 26 C77 24 83 24 87 24 C92 20 94 15 99 11 C99 17 96 23 92 26 C95 27 98 28 102 27 C98 30 93 31 88 29 L82 31 L81 28 C77 28 74 27 72 26 Z");
+  pointer-events:none;user-select:none;
+ }
+ .book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
+  font-size:0;color:transparent;line-height:0;margin-bottom:9px;
+ }
 }
 .book-reading-linger .lit-reader .lit-chapter-roman{
- color:var(--linger-chapter-ink);margin:0 0 .33em;
+ color:var(--linger-chapter-ink);margin:0 0 .38em;
 }
 .book-reading-linger .lit-reader .reader-author-book{
  color:var(--linger-chapter-ink);margin:1.15em 0 .45em;
@@ -306,9 +304,6 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 }
 .book-reading-linger .lit-reader .reader-farewell{
  margin:8px auto 0;padding-top:24px;
-}
-.book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
- font-size:0;color:transparent;line-height:0;width:min(66%,202px);margin-bottom:13px;
 }
 .book-reading-linger .lit-reader .reader-farewell h2{
  color:var(--linger-chapter-ink);
