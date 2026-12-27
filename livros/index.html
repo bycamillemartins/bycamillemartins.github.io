@@ -741,5 +741,10 @@ document.addEventListener('click',event=>{
 .cover-author-mark{stroke-width:4.5}
 #bookCount{text-align:right;line-height:1.4}
 @media(min-width:701px){#bookShelf.spines[data-edition-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style><script id="shelf-author-brand-js">(()=>{const shelf=document.getElementById('bookShelf'),original=document.querySelector('.cover-author-mark');if(!shelf||!original)return;const apply=()=>{const entries=shelf.querySelectorAll('.display-edition');shelf.dataset.editionCount=String(entries.length);for(const li of entries){const link=li.querySelector('a');if(!link||link.querySelector('.shelf-author-mark'))continue;const mark=original.cloneNode(true);mark.setAttribute('class','shelf-author-mark');mark.setAttribute('stroke-width','9');link.append(mark)}};apply();new MutationObserver(apply).observe(shelf,{childList:true})})();</script><link rel="stylesheet" href="/livros/book-volume.css?v=4"><script defer src="/livros/book-volume.js?v=5"></script></body>
+</style><script id="shelf-author-brand-js">(()=>{const shelf=document.getElementById('bookShelf'),original=document.querySelector('.cover-author-mark');if(!shelf||!original)return;const apply=()=>{const entries=shelf.querySelectorAll('.display-edition');shelf.dataset.editionCount=String(entries.length);for(const li of entries){const link=li.querySelector('a');if(!link||link.querySelector('.shelf-author-mark'))continue;const mark=original.cloneNode(true);mark.setAttribute('class','shelf-author-mark');mark.setAttribute('stroke-width','9');link.append(mark)}};apply();new MutationObserver(apply).observe(shelf,{childList:true})})();</script><link rel="stylesheet" href="/livros/book-volume.css?v=4"><script defer src="/livros/book-volume.js?v=6"></script><style id="linger-card-spacing-v2">
+#linger .linger-stage{padding:clamp(22px,3.2vw,38px) 22px 18px}
+#linger .linger-copy{padding:clamp(22px,4vw,42px)}
+#linger .linger-copy .linger-actions{gap:8px;flex-wrap:wrap}
+@media(max-width:650px){#linger .linger-stage{padding:22px 18px 14px}#linger .linger-copy{padding:20px 18px 24px}#linger .linger-copy h4{margin:5px 0 10px}#linger .linger-copy .linger-quote{margin-bottom:12px}}
+</style></body>
 </html>

@@ -179,3 +179,36 @@ body.book-reading-voronova .lit-reader .lit-ribbon[aria-pressed=true], :root[dat
 body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 :root[data-theme=dark] body.book-reading .lit-reader[data-book=linger]{--accent:#accbdc}
 @media(max-width:420px){.lit-reader .lit-tools>*{min-width:0;white-space:normal}.lit-reader .lit-page p{overflow-wrap:break-word}.lit-reader dialog{max-width:calc(100vw - 20px)}}
+
+/* Linger: continuous reading without PDF's print-only page gaps. */
+.book-reading-linger .lit-page.lit-title-page{min-height:clamp(310px,56vh,440px);padding:28px 0 24px}
+.book-reading-linger .lit-page.lit-front-page{min-height:0;padding:38px 0 32px;gap:8px}
+.book-reading-linger .lit-page.lit-half-title{padding:32px 0 26px}
+.book-reading-linger .lit-page.lit-half-title .lit-front{font:400 2em/1.2 LibraryBodoni,Georgia,serif}
+.book-reading-linger .lit-page.lit-edition-page .lit-front{font-size:.92em;max-width:33em;margin:auto;white-space:pre-line}
+.book-reading-linger .lit-page.lit-dedication-page .lit-front{font-style:italic;max-width:24em;margin:auto;line-height:1.65}
+.book-reading-linger .lit-page.lit-contents{padding:22px 0}
+.book-reading-linger .lit-page.lit-contents h2{margin:0 0 20px}
+.book-reading-linger .linger-contents-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:8px 0;border-bottom:1px dotted var(--line);color:var(--ink);text-decoration:none;line-height:1.45}
+.book-reading-linger .linger-contents-link span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.book-reading-linger .linger-contents-link:hover,.book-reading-linger .linger-contents-link:focus-visible{color:var(--accent);text-decoration:underline}
+.book-reading-linger .linger-contents-unlinked{display:block}
+.book-reading-linger .lit-page.lit-chapter-page{padding:40px 0 0}
+.book-reading-linger .lit-page.lit-chapter-page h2{margin:0 0 27px;line-height:1.22}
+.book-reading-linger .lit-page.lit-chapter-page h2+p{text-indent:0}
+.book-reading-linger .lit-intentional-blank{min-height:48px}
+.book-reading-linger .lit-page.lit-author-page{padding:42px 0 24px;text-align:center}
+.book-reading-linger .lit-author-portrait{display:block;width:112px;height:112px;object-fit:cover;object-position:center 38%;border-radius:50%;border:1px solid var(--line);margin:0 auto 18px}
+.book-reading-linger .lit-page.lit-author-page p{margin:0 auto 12px;text-align:center;text-indent:0;max-width:34em}
+.book-reading-linger .lit-page.lit-author-page h2{margin-bottom:18px}
+.book-reading-linger .lit-page.lit-author-page p:first-of-type{font-size:1.12em;font-weight:600}
+.book-reading-linger .lit-page.lit-thanks-page{padding:40px 0 24px}
+.book-reading-linger .lit-page.lit-thanks-page p,.book-reading-linger .lit-page.lit-back-page p{text-align:center;text-indent:0;margin:0 auto 12px;max-width:31em}
+.book-reading-linger .lit-page.lit-back-page{border-top:1px solid var(--line);margin-top:28px;padding:35px 0}
+.book-reading-linger .lit-summary-heading{font:400 1.1em/1.35 Georgia,serif;margin:24px 0 8px}
+@media(max-width:750px){
+ .book-reading-linger .lit-page.lit-title-page{min-height:300px}
+ .book-reading-linger .lit-page.lit-front-page{padding:28px 0 24px}
+ .book-reading-linger .lit-page.lit-chapter-page{padding-top:34px}
+ .book-reading-linger .lit-page.lit-author-page{padding:34px 0 22px}
+}
