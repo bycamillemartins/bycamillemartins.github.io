@@ -198,7 +198,7 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-page.lit-chapter-page h2+p{text-indent:0}
 .book-reading-linger .lit-intentional-blank{min-height:48px}
 .book-reading-linger .lit-page.lit-author-page{padding:42px 0 24px;text-align:center}
-.book-reading-linger .lit-author-portrait{display:block;width:112px;height:112px;object-fit:cover;object-position:90% 40%;border-radius:50%;border:1px solid var(--line);margin:0 auto 18px}
+.book-reading-linger .lit-author-portrait{display:block;width:112px;height:112px;object-fit:cover;object-position:100% 50%;border-radius:50%;border:1px solid var(--line);margin:0 auto 18px}
 .book-reading-linger .lit-page.lit-author-page p{margin:0 auto 12px;text-align:center;text-indent:0;max-width:34em}
 .book-reading-linger .lit-page.lit-author-page h2{margin-bottom:18px}
 .book-reading-linger .lit-page.lit-author-page p:first-of-type{font-size:1.12em;font-weight:600}
@@ -221,7 +221,7 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-reader .linger-end-paragraph{display:block;text-align:left;text-indent:0;line-height:1.7;white-space:normal;word-spacing:normal;margin:0 0 .9em;overflow-wrap:break-word;hyphens:none;-webkit-hyphens:none}
 .book-reading-linger .lit-reader .linger-end-paragraph p[data-segment]{display:inline!important;text-align:left!important;text-indent:0!important;white-space:normal!important;hyphens:none!important;-webkit-hyphens:none!important;line-height:inherit!important;font:inherit!important;margin:0!important;max-width:none!important}
 .book-reading-linger .lit-reader .linger-author-name{font-weight:600;margin:0 0 .45em}
-.book-reading-linger .lit-reader .lit-author-portrait{float:left;width:88px;height:88px;margin:4px 16px 10px 0;object-fit:cover;object-position:90% 40%;border-radius:50%}
+.book-reading-linger .lit-reader .lit-author-portrait{float:left;width:88px;height:88px;margin:4px 16px 10px 0;object-fit:cover;object-position:100% 50%;border-radius:50%}
 .book-reading-linger .lit-reader .lit-author-page::after{content:"";display:block;clear:both}
 .book-reading-linger .lit-reader .lit-author-page [aria-label="Marca da autora Camille"]{clear:both}
 .book-reading-linger .lit-reader .lit-page[hidden]{display:none!important}
@@ -249,7 +249,7 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-reader .lit-page.lit-thanks-page{padding:42px 0 35px}
 .book-reading-linger .lit-reader .lit-thanks-page .linger-end-paragraph{text-align:center;font-style:italic;max-width:26em;margin:0 auto .95em;line-height:1.7}
 .book-reading-linger .lit-reader .lit-author-page h2{margin:0 0 1.2em;text-align:center}
-.book-reading-linger .lit-reader .lit-author-page .lit-author-portrait{display:block;float:left;width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:90% 40%;margin:4px 16px 10px 0;border:0}
+.book-reading-linger .lit-reader .lit-author-page .lit-author-portrait{display:block;float:left;width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:100% 50%;margin:4px 16px 10px 0;border:0}
 .book-reading-linger .lit-reader .lit-author-page .linger-end-paragraph{margin:0 0 1em;line-height:1.7;text-align:left}
 .book-reading-linger .lit-reader .linger-author-name[hidden]{display:none!important}
 .book-reading-linger .lit-reader .reader-author-book{clear:both;font:400 1.25em/1.35 Georgia,serif;color:var(--accent);margin:1.45em 0 .6em}
@@ -349,3 +349,5 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
   }
  }
 }
+
+.lit-author-portrait{object-fit:cover;object-position:100% 50%}

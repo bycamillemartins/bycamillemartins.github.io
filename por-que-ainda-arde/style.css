@@ -20,3 +20,15 @@
 @media(max-width:720px){.wrap{width:calc(100% - 36px)}.nav{min-height:64px}.wordmark{font-size:18px}nav{gap:12px}nav a:nth-of-type(2){display:none}.intro{grid-template-columns:1fr;gap:30px;padding-block:38px;min-height:0}.stage{grid-row:1}.book{width:min(68%,270px);margin:8px auto 4px}.stage .edition{font-size:11px}.copy h1{font-size:clamp(52px,12vw,80px)}.story{grid-template-columns:1fr;gap:18px;padding-block:40px}.synopsis{font-size:17px}.author{gap:16px;padding-block:30px}.author img{width:74px;height:74px}.author h2{font-size:23px}}
 @media(max-width:355px){.wrap{width:calc(100% - 28px)}.wordmark{font-size:16px}nav{gap:9px}.copy h1{font-size:49px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Noite: a mesma textura de cinzas, com fuligem e brasas, sem perder contraste. */
+:root[data-theme=dark]{--bg:#1b1211;--paper:#261817;--hero:#2d1714;--ink:#f3bcae;--muted:#e6a99b;--accent:#ff8b73;--line:#805249;--button:#a83425;--on:#fff7f2}
+:root[data-theme=dark] body{background:#1b1211;background-image:linear-gradient(125deg,#130909c6,#120b0bd4 55%,#270d0dcc),url("./assets/cinzas.webp");background-size:auto,600px 800px;background-repeat:repeat}
+:root[data-theme=dark] .top{background:#1a1010;color:#f7a58f;border-color:#71362d}
+:root[data-theme=dark] #theme{color:#f7a58f;border-color:#945748}
+:root[data-theme=dark] .hero{background-color:#1b1211;background-image:radial-gradient(ellipse 42% 55% at 77% 37%,#801b0c50,transparent 98%),linear-gradient(125deg,#160b0ac6,#130b0bd2 55%,#270d0dc7),url("./assets/cinzas.webp");background-size:auto,auto,600px 800px;background-repeat:repeat}
+:root[data-theme=dark] h1,:root[data-theme=dark] h2{color:#f17862}
+:root[data-theme=dark] .stage .btn,:root[data-theme=dark] .actions .btn:not(.primary){background:#261614cf;color:#f4b4a4;border-color:#9d5244}
+:root[data-theme=dark] .stage .edition{color:#e9b0a0}
+.author img{object-position:100% 50%;flex:0 0 auto}
+@media(max-width:720px){:root[data-theme=dark] .hero{background-image:radial-gradient(ellipse 60% 235px at 50% 190px,#801b0c53,transparent 100%),linear-gradient(115deg,#160b0ac7,#130b0bd1 55%,#270d0dc7),url("./assets/cinzas.webp");background-size:auto,auto,600px 800px}}
