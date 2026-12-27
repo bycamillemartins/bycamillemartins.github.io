@@ -1,4 +1,5 @@
-if (new URLSearchParams(location.search).get('modo')==='celular'||matchMedia('(max-width:750px)').matches) {
+// Continuous reading is the default on every screen.
+if (new URLSearchParams(location.search).get('modo')!=='livro'||matchMedia('(max-width:750px)').matches) {
 (() => {
 'use strict';
 const body=document.body,header=document.querySelector('.reader-bar'),main=document.querySelector('.reading-page'),select=document.getElementById('chapter'),progress=document.querySelector('.progress'),bar=progress.firstElementChild;
