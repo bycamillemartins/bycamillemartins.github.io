@@ -1,11 +1,19 @@
 {
-  "version": "20261227-10",
+  "version": "20261227-11",
   "changes": [
-    "Avisos push de lançamentos e lembretes de leitura com frequência configurável por aparelho.",
-    "Central de avisos com escolha de consentimento e opção de desativar.",
-    "O servidor agenda o envio e evita avisos retroativos e duplicados; disponibilidade depende do navegador."
+    "Verificação em duas etapas opcional, com autenticador e código de seis dígitos.",
+    "Acesso administrativo e dados pessoais protegidos por regra de banco após ativação do segundo fator.",
+    "Consulta de sessões e encerramento dos outros dispositivos ou de todos."
   ],
   "history": [
+    {
+      "version": "20261227-10",
+      "changes": [
+        "Avisos push de lançamentos e lembretes de leitura com frequência configurável por aparelho.",
+        "Central de avisos com escolha de consentimento e opção de desativar.",
+        "O servidor agenda o envio e evita avisos retroativos e duplicados; disponibilidade depende do navegador."
+      ]
+    },
     {
       "version": "20261227-09",
       "changes": [
