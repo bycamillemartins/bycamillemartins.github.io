@@ -64,7 +64,7 @@ function report(){
  bar.style.width=(reachedEnd?100:pct)+'%';progress.setAttribute('aria-valuenow',reachedEnd?100:pct);
  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
  history.replaceState(null,'',url.pathname+url.search+url.hash);
- if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);}
+ if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);if(current<16)put('criatura-reading-percent-v1',reachedEnd?100:pct);}
  bookmarkState();
  if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact){if(!sharedMark)position?.set(savedExact);exactHold=null}position?.decorate(main,sharedMark||bookmark?.anchor);
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:reachedEnd?100:pct,lastPage:reachedEnd}}));
@@ -210,7 +210,7 @@ function paint(push=true){
  const pct=current===15&&lastVisible()===count-1?100:Math.min(99,Math.floor(((current>=16?14:current)+(current>=16?0:(lastVisible()+1)/count))/16*100));
  bar.style.width=pct+'%';progress.setAttribute('aria-valuenow',pct);
  if(push)history.replaceState(null,'','#cap-'+current);
- safeSet('criatura-chapter',String(current));safeSet('criatura-page',String(page));safeSet('criatura-page-count',String(count));bookmarkState();const anchor=heldAnchor?.chapter===current?heldAnchor:captureExact();if(anchor)exact?.set(anchor);heldAnchor=null;exact?.decorate(track,bookmark?.anchor);
+ safeSet('criatura-chapter',String(current));safeSet('criatura-page',String(page));safeSet('criatura-page-count',String(count));if(current<16)safeSet('criatura-reading-percent-v1',String(pct));bookmarkState();const anchor=heldAnchor?.chapter===current?heldAnchor:captureExact();if(anchor)exact?.set(anchor);heldAnchor=null;exact?.decorate(track,bookmark?.anchor);
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page,count,percent:pct,lastPage:current===15&&lastVisible()===count-1}}));
 }
 function loadChapter(i){

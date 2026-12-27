@@ -1,9 +1,18 @@
 {
-  "version": "20261227-02",
+  "version": "20261227-03",
   "changes": [
-    "Histórico de novidades disponível na central de ajuda."
+    "Progresso de Criatura unificado entre os modos de leitura, com recuperação aproximada de registros antigos.",
+    "Compartilhamento com alternativa de copiar o link quando o aplicativo não aceitar o envio.",
+    "Ajuste interno para liberar recursos das capas 3D removidas da tela.",
+    "Mensagem da página não encontrada revisada."
   ],
   "history": [
+    {
+      "version": "20261227-02",
+      "changes": [
+        "Histórico de novidades disponível na central de ajuda."
+      ]
+    },
     {
       "version": "20261227-01",
       "changes": [
