@@ -33,8 +33,16 @@ function notice(text){toast.textContent=text;toast.hidden=false;clearTimeout(toa
 function headerHeight(){return header.getBoundingClientRect().height}
 function headerSize(){body.style.setProperty('--scroll-header-height',headerHeight()+'px')}
 headerSize();if(typeof ResizeObserver==='function')new ResizeObserver(headerSize).observe(header);else window.addEventListener('resize',headerSize);
-function line(){return headerHeight()+16}
-function maxScroll(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
+function line(){return (quiet?0:headerHeight())+16}
+let quiet=false,prev=scrollY,travel=0,holdUntil=0;
+ const show=document.createElement('button');show.type='button';show.className='criatura-show-tools';show.textContent='Mostrar menu';show.hidden=true;body.append(show);
+ function reveal(hold=0){body.classList.remove('reader-auto-hide');header.inert=false;quiet=false;show.hidden=true;travel=0;holdUntil=performance.now()+hold}
+ const busy=()=>body.classList.contains('concentration-mode')||!!document.querySelector('dialog[open]')||document.getElementById('highlightToggle').getAttribute('aria-pressed')==='true'||!getSelection()?.isCollapsed||!!header.querySelector(':focus-visible');
+ addEventListener('scroll',()=>{const y=scrollY,delta=y-prev;prev=y;if(performance.now()<holdUntil){travel=0;return}if(delta< -4||y<120||busy()){reveal();return}if(delta>0)travel+=delta;if(travel>85&&!quiet){quiet=true;body.classList.add('reader-auto-hide');header.inert=true;show.hidden=false}},{passive:true});
+ show.onclick=()=>{reveal(900);document.getElementById('tocOpen').focus({preventScroll:true})};
+ document.addEventListener('selectionchange',()=>{if(!getSelection()?.isCollapsed)reveal(500)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&quiet){reveal(700);document.getElementById('tocOpen').focus({preventScroll:true})}});
+ function maxScroll(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
 function readPosition(){
  const visible=sections.filter(s=>!s.hidden);let sec=visible[0],edge=line();
  for(const s of visible){if(s.getBoundingClientRect().top<=edge+2)sec=s;else break}
@@ -44,15 +52,15 @@ function readPosition(){
 }
 let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null;
 function currentAnchor(){return position?.capture(byId.get(current),current,{left:0,right:innerWidth,top:line(),bottom:innerHeight})}
-function jumpAnchor(mark){if(!mark||!allow(mark.chapter))return false;const sec=byId.get(mark.chapter),r=position?.rect(sec,mark);if(!r)return false;exactHold=mark;window.scrollTo({top:Math.max(0,Math.min(maxScroll(),scrollY+r.top-line()+2)),behavior:'instant'});requestAnimationFrame(report);return true}
+function jumpAnchor(mark){if(!mark||!allow(mark.chapter))return false;reveal(1000);const sec=byId.get(mark.chapter),r=position?.rect(sec,mark);if(!r)return false;exactHold=mark;window.scrollTo({top:Math.max(0,Math.min(maxScroll(),scrollY+r.top-line()+2)),behavior:'instant'});requestAnimationFrame(report);return true}
 function marked(){return !!bookmark&&bookmark.chapter===current&&Math.abs(bookmark.fraction-fraction)<.055}
 function bookmarkState(){const yes=marked();bookmarkButton.setAttribute('aria-pressed',String(yes));const label=yes?'Remover marcador':'Marcar esta página';bookmarkButton.setAttribute('aria-label',label);bookmarkButton.title=label;resume.hidden=!bookmark}
 function report(){
  if(initializing)return;
  const pos=readPosition();current=pos.chapter;fraction=pos.fraction;select.value=String(current);
  // Preserve the established chapter and analytics identifiers for both readers.
- const pct=Math.round((current>=16?14:current+fraction)/16*100);
- const reachedEnd=current===15&&(fraction>=.95||scrollY>=maxScroll()-6);
+ const pct=Math.min(99,Math.floor((current>=16?14:current+fraction)/16*100));
+ const reachedEnd=current===15&&scrollY>0&&scrollY>=maxScroll()-3;
  bar.style.width=(reachedEnd?100:pct)+'%';progress.setAttribute('aria-valuenow',reachedEnd?100:pct);
  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
  history.replaceState(null,'',url.pathname+url.search+url.hash);
@@ -61,7 +69,7 @@ function report(){
  if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact){if(!sharedMark)position?.set(savedExact);exactHold=null}position?.decorate(main,sharedMark||bookmark?.anchor);
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:reachedEnd?100:pct,lastPage:reachedEnd}}));
 }
-function jump(i,toFraction=0){
+function jump(i,toFraction=0){reveal(1000);
  i=safe(i);const sec=byId.get(i);
  const r=sec.getBoundingClientRect(),amount=Math.max(0,Math.min(1,Number(toFraction)||0));
  const y=Math.max(0,Math.min(maxScroll(),scrollY+r.top+Math.min(amount,.98)*r.height-line()+1));
@@ -199,7 +207,7 @@ function paint(push=true){
  end.hidden=true;
  next.textContent=next.disabled?'Fim':current===gate&&lastVisible()===count-1?'Pular':'Próxima';
  counter.textContent=(lastVisible()>page?'Páginas '+(page+1)+'–'+(lastVisible()+1):'Página '+(page+1))+' de '+count;
- const pct=Math.round(((current>=16?14:current)+(current>=16?0:(lastVisible()+1)/count))/16*100);
+ const pct=current===15&&lastVisible()===count-1?100:Math.min(99,Math.floor(((current>=16?14:current)+(current>=16?0:(lastVisible()+1)/count))/16*100));
  bar.style.width=pct+'%';progress.setAttribute('aria-valuenow',pct);
  if(push)history.replaceState(null,'','#cap-'+current);
  safeSet('criatura-chapter',String(current));safeSet('criatura-page',String(page));safeSet('criatura-page-count',String(count));bookmarkState();const anchor=heldAnchor?.chapter===current?heldAnchor:captureExact();if(anchor)exact?.set(anchor);heldAnchor=null;exact?.decorate(track,bookmark?.anchor);
