@@ -14,7 +14,7 @@
 .solid-book .solid-shadow{position:absolute;z-index:0;pointer-events:none;inset:4% 0 -3% 0;background:#332d2650;filter:blur(clamp(5px,1.2vw,13px));border-radius:4px;transform-origin:50% 50%}
 .solid-book .solid-ribbon{position:absolute!important;top:0!important;left:0!important;bottom:auto!important;right:auto!important;z-index:2!important;filter:none!important;transform-origin:0 0!important;pointer-events:none!important}
 .solid-book[data-volume-id="criatura"]{--binding:#d7d3ca;--binding-light:#f6f4ed;--binding-edge:#969288;--binding-ink:#292929;--mark-color:#fff}
-.solid-book[data-volume-id="linger"]{--binding:#426b86;--binding-light:#7da0b6;--binding-edge:#254d65;--binding-ink:#fff;--mark-color:#315a78}
+.solid-book[data-volume-id="linger"]{--binding:#f5f1e7;--binding-light:#faf7ee;--binding-edge:#c9c3b8;--binding-ink:#394b55;--mark-color:#315a78}
 .solid-book[data-volume-id="voronova"]{--binding:#bd819b;--binding-light:#e9c3d0;--binding-edge:#965a73;--binding-ink:#412331;--mark-color:#963f63}
 .solid-book .cover-author-mark,.solid-book .author-mark{position:absolute!important;right:5%!important;bottom:3%!important;width:14%!important;height:auto!important;opacity:1!important;stroke-width:7!important;color:var(--mark-color,#315a78)!important;filter:drop-shadow(0 .5px .6px #fff8)!important;pointer-events:none!important;z-index:4!important}
 .solid-book[data-volume-id="criatura"] :is(.cover-author-mark,.author-mark){color:#fff!important;filter:drop-shadow(0 1px 1px #000c)!important}
@@ -23,9 +23,7 @@
 #bookShelf .display-edition[data-edition="voronova"]{--edition-logo:#963f63!important}
 #bookShelf .display-edition>a>.shelf-author-mark{opacity:1!important;stroke-width:10!important;filter:drop-shadow(0 .5px .6px #fff8)!important}
 #bookShelf .display-edition[data-edition="criatura"] .shelf-author-mark{color:white!important;filter:drop-shadow(0 1px .7px #000d)!important}
-#bookShelf.spines .display-edition a{box-shadow:3px 1px 0 #e4ded2,5px 2px 0 #b9b1a4,7px 3px 0 #9f978c,9px 7px 9px #0003!important}
-#bookShelf.spines .display-edition[data-edition="linger"] a{box-shadow:3px 1px 0 #e2dcd1,6px 2px 0 #a8b8c2,8px 3px 0 #557489,10px 7px 8px #0003!important}
-#bookShelf.spines .display-edition[data-edition="voronova"] a{box-shadow:3px 1px 0 #e8dfd6,5px 2px 0 #cf9eb1,7px 3px 0 #a86d86,9px 7px 8px #0003!important}
+#bookShelf.spines .display-edition a,#bookShelf.spines .display-edition[data-edition] a{box-shadow:2px 1px 0 #c9bba7,4px 2px 0 #b5ab9d,5px 4px 7px #0003!important}
 
 .flip-inner.solid-book{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 #bookJacket #coverTrigger.solid-book:before,#bookJacket #coverTrigger.solid-book:after{display:none!important;content:none!important}
@@ -33,3 +31,14 @@
 
 /* The legacy Voronova bookmark had a competing top:100% rule. */
 #bookJacket #coverTrigger.solid-book .solid-ribbon{top:0!important;left:0!important;right:auto!important;bottom:auto!important;z-index:2!important}
+
+/* Linger restores the original ivory spine and continuous sea strip. */
+.solid-book[data-volume-id="linger"] .solid-spine::before{content:""!important;position:absolute;left:0;right:0;top:33.73015873%;height:24.12698413%;bottom:auto;background:url('/livros/assets/linger-spine-sea.svg?v=20261226g') center/100% 100% no-repeat;opacity:1;z-index:0;pointer-events:none}
+.solid-book[data-volume-id="linger"] .solid-spine span{z-index:1!important;color:#394b55!important;text-shadow:none!important}
+/* The collection stays neutral: the covers carry their own colors. */
+#linger .linger-stage,#voronova .linger-stage{background:var(--panel)!important;color:var(--ink)!important}
+#linger .linger-stage .flip-label,#voronova .linger-stage .flip-label{color:var(--ink)!important;border-color:var(--line)!important}
+#linger .linger-edition,#voronova .linger-edition{color:var(--muted)!important}
+#shareCardCanvas[hidden],#shareBookActions[hidden],#bookCardUrl[hidden]{display:none!important}
+#shareBookSelect{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px;margin:8px 0 14px;font:14px system-ui}
+.share-book-picker-label{font:13px system-ui;color:var(--muted)}
