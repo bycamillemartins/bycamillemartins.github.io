@@ -95,7 +95,7 @@ const estimate=$('readingTime');
 function updateTime(position){
  current=position.chapter;
  const record=chapterMap.get(current);
- if(!record?.count||current===16||current===13){estimate.hidden=true;return;}
+ if(position.lastPage||position.percent===100||!record?.count||current===16||current===13){estimate.hidden=true;return;}
  const page=Math.max(0,Number(position.page)||0),count=Math.max(1,Number(position.count)||1);
  const fraction=Math.min(1,page/count);
  const remaining=minutes(record.count*(1-fraction));

@@ -83,7 +83,7 @@ function renderLingerSegment(seg,layers=[]){
 function sharedFarewell(title,slug){
  const p=document.createElement('section');p.className='reader-farewell';
  p.innerHTML='<span aria-hidden="true">❦</span><h2>Além da última página</h2><p><em>Há histórias que terminam quando fechamos um livro. Outras permanecem em nós, silenciosamente.</em></p><p>Obrigada por permanecer até aqui.</p><p>Com carinho, Camille.</p><a href="/livros/">Conheça minhas outras obras</a><button type="button"></button><small role="status"></small>';
- p.querySelector('button').textContent='Compartilhar '+title;
+ p.querySelector('button').textContent='Cartão de conclusão';
  p.querySelector('button').dataset.farewellShare=slug;
  return p;
 }

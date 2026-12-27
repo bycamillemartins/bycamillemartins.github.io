@@ -1,12 +1,20 @@
 {
-  "version": "20261227-05",
+  "version": "20261227-06",
   "changes": [
-    "Acesso por teclado mais visível nas páginas públicas e no modo Kindle.",
-    "Atalho acessível para ir direto ao conteúdo; navegação de Criatura e Voronova com retorno à biblioteca.",
-    "Metadados individuais dos próximos livros, sem anunciar datas ou compras inexistentes.",
-    "Melhor indicação do tema de Voronova e retorno de foco ao fechar a leitura protegida."
+    "Cartão individual de conclusão no final de cada leitor, com capa original e identidade visual da obra.",
+    "Opções de baixar o cartão, compartilhar quando compatível e copiar o link público, sem incluir anotações pessoais.",
+    "Estimativa de tempo de Criatura deixa de aparecer ao concluir a leitura."
   ],
   "history": [
+    {
+      "version": "20261227-05",
+      "changes": [
+        "Acesso por teclado mais visível nas páginas públicas e no modo Kindle.",
+        "Atalho acessível para ir direto ao conteúdo; navegação de Criatura e Voronova com retorno à biblioteca.",
+        "Metadados individuais dos próximos livros, sem anunciar datas ou compras inexistentes.",
+        "Melhor indicação do tema de Voronova e retorno de foco ao fechar a leitura protegida."
+      ]
+    },
     {
       "version": "20261227-04",
       "changes": [
