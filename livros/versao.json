@@ -1,11 +1,19 @@
 {
-  "version": "20261227-09",
+  "version": "20261227-10",
   "changes": [
-    "Acesso automático após declaração de pagamento vinculado ao e-mail verificado, quando a obra estiver lançada e as vendas abertas.",
-    "Pedidos declarados e pagamentos confirmados pela autora permanecem separados.",
-    "Sincronização optativa busca atualizações da nuvem ao retornar à biblioteca ou reconectar, protegendo alterações locais pendentes."
+    "Avisos push de lançamentos e lembretes de leitura com frequência configurável por aparelho.",
+    "Central de avisos com escolha de consentimento e opção de desativar.",
+    "O servidor agenda o envio e evita avisos retroativos e duplicados; disponibilidade depende do navegador."
   ],
   "history": [
+    {
+      "version": "20261227-09",
+      "changes": [
+        "Acesso automático após declaração de pagamento vinculado ao e-mail verificado, quando a obra estiver lançada e as vendas abertas.",
+        "Pedidos declarados e pagamentos confirmados pela autora permanecem separados.",
+        "Sincronização optativa busca atualizações da nuvem ao retornar à biblioteca ou reconectar, protegendo alterações locais pendentes."
+      ]
+    },
     {
       "version": "20261227-08",
       "changes": [
