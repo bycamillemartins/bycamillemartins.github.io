@@ -24,11 +24,13 @@ function setEnabled(id,on){if(on)raw.setItem(optKey(id),'1');else raw.removeItem
 async function providerEnabled(name){try{const r=await fetch(URL+'/auth/v1/settings',{headers:{apikey:KEY},cache:'no-store'});if(!r.ok)return false;const d=await r.json();return d?.external?.[name]===true}catch(_){return false}}
 function exportLocal(id){if(!id||cachedUser()!==id)throw Error('Conta não verificada.');const items=[];for(const key of KEYS){const value=raw.getItem(dataKey(id,key));if(value!==null)items.push({key,value,pendingSync:raw.getItem(dirtyKey(id,key))!==null})}return {syncEnabled:enabled(id),items}}
 window.ReaderData={exportLocal,providerEnabled,getItem:k=>read(pageUser,k),setItem:(k,v)=>write(pageUser,k,v),removeItem:k=>remove(pageUser,k),client,sync,enabled,setEnabled,importGuest,cachedUser};
-if(pageUser&&enabled(pageUser)){
-schedule();
-window.addEventListener('online',schedule);
-window.addEventListener('focus',schedule);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sync(pageUser,{pull:false}).catch(()=>{})});
-setInterval(schedule,15000);
+if(pageUser){
+let lastPull=0;
+function refreshCloud(force=false){if(!enabled(pageUser)||cachedUser()!==pageUser||navigator.onLine===false||(!force&&Date.now()-lastPull<55000))return;lastPull=Date.now();sync(pageUser).catch(()=>{lastPull=0})}
+refreshCloud(true);
+window.addEventListener('online',()=>refreshCloud(true));
+window.addEventListener('focus',()=>refreshCloud());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sync(pageUser,{pull:false}).catch(()=>{});else refreshCloud()});
+setInterval(()=>{if(document.visibilityState==='visible')refreshCloud()},60000);
 }
 })();

@@ -1,12 +1,20 @@
 {
-  "version": "20261227-08",
+  "version": "20261227-09",
   "changes": [
-    "Pedidos de correção e exclusão de conta registrados e acompanhados em Privacidade e meus dados.",
-    "Solicitação de mudança de e-mail pelo serviço de autenticação; entrega de confirmação ainda em teste.",
-    "Painel de análise de solicitações reservado à autora; exclusão não é automática.",
-    "Política de privacidade aponta para a própria conta em vez de redirecionar ao Instagram."
+    "Acesso automático após declaração de pagamento vinculado ao e-mail verificado, quando a obra estiver lançada e as vendas abertas.",
+    "Pedidos declarados e pagamentos confirmados pela autora permanecem separados.",
+    "Sincronização optativa busca atualizações da nuvem ao retornar à biblioteca ou reconectar, protegendo alterações locais pendentes."
   ],
   "history": [
+    {
+      "version": "20261227-08",
+      "changes": [
+        "Pedidos de correção e exclusão de conta registrados e acompanhados em Privacidade e meus dados.",
+        "Solicitação de mudança de e-mail pelo serviço de autenticação; entrega de confirmação ainda em teste.",
+        "Painel de análise de solicitações reservado à autora; exclusão não é automática.",
+        "Política de privacidade aponta para a própria conta em vez de redirecionar ao Instagram."
+      ]
+    },
     {
       "version": "20261227-07",
       "changes": [
