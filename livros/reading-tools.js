@@ -2,7 +2,7 @@
 const g=id=>document.getElementById(id),catalog=()=>[...document.querySelectorAll('.shelf-item')],name=i=>i.dataset.title||i.querySelector('h3').textContent,key=i=>i.querySelector('.shelf-link').pathname,origin=location.origin;
 let selected=null,angle=-22,frame=null,drag=null;
 const rotate=g('immersiveDialog'),stage=g('immersiveCover'),range=g('rotationRange');
-function draw(){if(!frame)return;frame.querySelector('.flip-inner').style.transform='rotateX(-6deg) rotateY('+angle+'deg)';range.value=String(angle);const abs=Math.abs(angle);g('rotationLabel').textContent=abs<55?'Capa':abs>125?'Contracapa':angle<0?'Páginas':'Lombada'}
+function draw(){if(!frame)return;if(window.BookVolume)window.BookVolume.setAngle(frame,angle);else frame.querySelector('.flip-inner').style.transform='rotateX(-6deg) rotateY('+angle+'deg)';range.value=String(angle);const abs=Math.abs(angle);g('rotationLabel').textContent=abs<55?'Capa':abs>125?'Contracapa':angle<0?'Páginas':'Lombada'}
 function turn(a){angle=((a+180)%360+360)%360-180;draw()}
 window.openBook360=item=>{const original=item.querySelector('.flip-frame');if(!original)return;frame=original.cloneNode(true);stage.replaceChildren(frame);g('immersiveTitle').textContent=name(item);angle=-22;draw();rotate.showModal()};
 range.oninput=()=>{angle=Number(range.value);draw()};stage.addEventListener('pointerdown',e=>{if(!frame||e.button!==0)return;drag={x:e.clientX,angle};stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(drag)turn(drag.angle+(e.clientX-drag.x)*.85)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,()=>{drag=null});g('closeImmersive').onclick=()=>rotate.close();
