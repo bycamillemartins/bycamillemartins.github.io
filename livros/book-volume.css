@@ -42,3 +42,10 @@
 #shareCardCanvas[hidden],#shareBookActions[hidden],#bookCardUrl[hidden]{display:none!important}
 #shareBookSelect{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px;margin:8px 0 14px;font:14px system-ui}
 .share-book-picker-label{font:13px system-ui;color:var(--muted)}
+
+/* The supplied Arde jacket is used without stretching or replacing its artwork. */
+.solid-book[data-volume-id="por-que-ainda-arde"]{--binding:#451e17;--binding-light:#8e3826;--binding-edge:#28110e;--binding-ink:#f3e3d5;--mark-color:#e95d42}
+.solid-book[data-volume-id="por-que-ainda-arde"] .solid-spine{background:url('/por-que-ainda-arde/assets/lombada.webp') center/100% 100% no-repeat!important;border:0!important}
+.solid-book[data-volume-id="por-que-ainda-arde"] .solid-spine img{width:100%!important;height:100%!important;object-fit:fill!important;display:block}
+.solid-book[data-volume-id="por-que-ainda-arde"] .solid-spine span{display:none}
+.solid-book[data-volume-id="por-que-ainda-arde"] .solid-cover img{object-fit:fill!important}
