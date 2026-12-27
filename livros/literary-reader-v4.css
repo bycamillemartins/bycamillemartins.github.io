@@ -264,3 +264,56 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
 .book-reading-linger .lit-reader .reader-farewell a{text-decoration:underline;text-underline-offset:3px}
 .book-reading-linger .lit-reader .reader-farewell small{overflow-wrap:anywhere}
 .book-reading-linger .lit-reader .lit-end{padding:18px 20px 30px}
+
+/* Linger · the original cover photograph, as a quiet chapter ornament.
+   Pseudo-elements keep paragraph positions, text selections and bookmarks intact. */
+.book-reading-linger .lit-reader{
+ --linger-chapter-ink:#4e7389;
+ --linger-photo-opacity:.87;
+ --linger-photo-filter:saturate(.72) brightness(1.12);
+}
+:root[data-theme=dark] .book-reading-linger .lit-reader{
+ --linger-chapter-ink:#b8d7e7;
+ --linger-photo-opacity:.86;
+ --linger-photo-filter:saturate(.72) brightness(1.12);
+}
+.book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page){
+ padding-top:clamp(24px,5vw,43px);
+}
+.book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page)>h2{
+ color:var(--linger-chapter-ink);margin:0 0 1.35em;line-height:1.23;
+}
+.book-reading-linger .lit-reader .lit-page.lit-chapter-page:not(.lit-thanks-page):not(.lit-author-page):not(.lit-summary-page)>h2::before,
+.book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
+ content:"";display:block;width:min(57%,202px);aspect-ratio:8/3;height:auto;
+ margin:0 auto 10px;
+ background:url("/livros/assets/linger-chapter-photo.webp") center/cover no-repeat;
+ opacity:var(--linger-photo-opacity);filter:var(--linger-photo-filter);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 86%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 18%,#000 86%,transparent);
+ mask-composite:intersect;
+ pointer-events:none;user-select:none;
+}
+.book-reading-linger .lit-reader .lit-chapter-roman{
+ color:var(--linger-chapter-ink);margin:0 0 .33em;
+}
+.book-reading-linger .lit-reader .reader-author-book{
+ color:var(--linger-chapter-ink);margin:1.15em 0 .45em;
+}
+.book-reading-linger .lit-reader .lit-author-page [aria-label="Marca da autora Camille"]{
+ width:76px!important;margin:18px auto 8px!important;
+}
+.book-reading-linger .lit-reader .reader-farewell{
+ margin:8px auto 0;padding-top:24px;
+}
+.book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{
+ font-size:0;color:transparent;line-height:0;width:min(66%,202px);margin-bottom:13px;
+}
+.book-reading-linger .lit-reader .reader-farewell h2{
+ color:var(--linger-chapter-ink);
+}
+@media (forced-colors:active){
+ .book-reading-linger .lit-reader .lit-chapter-page>h2::before,
+ .book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{display:none}
+}
