@@ -212,3 +212,26 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
  .book-reading-linger .lit-page.lit-chapter-page{padding-top:34px}
  .book-reading-linger .lit-page.lit-author-page{padding:34px 0 22px}
 }
+
+/* Linger: editorial final pages, matching Voronova's readable left alignment. */
+.book-reading-linger .lit-reader .lit-page.lit-thanks-page,
+.book-reading-linger .lit-reader .lit-page.lit-author-page{padding:clamp(34px,7vw,60px) 0 28px;text-align:left}
+.book-reading-linger .lit-reader .lit-page.lit-thanks-page h2,
+.book-reading-linger .lit-reader .lit-page.lit-author-page h2{margin:0 0 1.2em;text-align:center}
+.book-reading-linger .lit-reader .linger-end-paragraph{display:block;text-align:left;text-indent:0;line-height:1.7;white-space:normal;word-spacing:normal;margin:0 0 .9em;overflow-wrap:break-word;hyphens:none;-webkit-hyphens:none}
+.book-reading-linger .lit-reader .linger-end-paragraph p[data-segment]{display:inline!important;text-align:left!important;text-indent:0!important;white-space:normal!important;hyphens:none!important;-webkit-hyphens:none!important;line-height:inherit!important;font:inherit!important;margin:0!important;max-width:none!important}
+.book-reading-linger .lit-reader .linger-author-name{font-weight:600;margin:0 0 .45em}
+.book-reading-linger .lit-reader .lit-author-portrait{float:left;width:88px;height:88px;margin:4px 16px 10px 0;object-fit:cover;object-position:90% 40%;border-radius:50%}
+.book-reading-linger .lit-reader .lit-author-page::after{content:"";display:block;clear:both}
+.book-reading-linger .lit-reader .lit-author-page [aria-label="Marca da autora Camille"]{clear:both}
+.book-reading-linger .lit-reader .lit-page[hidden]{display:none!important}
+.book-reading-linger .lit-reader .linger-spoiler{display:block;padding:13px 0;margin:0;border-bottom:1px solid var(--line);font-size:.9rem}
+.book-reading-linger .lit-reader .linger-spoiler summary{cursor:pointer;color:var(--accent);line-height:1.5;overflow-wrap:anywhere}
+.book-reading-linger .lit-reader .linger-spoiler p{margin:10px 0 0;font:400 .96rem/1.65 Georgia,serif;text-align:left;text-indent:0;hyphens:none;white-space:normal;word-spacing:normal}
+.book-reading-linger .lit-reader .linger-toc-summary{padding:4px 12px 12px;margin:0 0 7px;font-size:.81rem}
+.book-reading-linger .lit-page:not(.lit-title-page):not(.lit-front-page):not(.lit-contents) p{white-space:normal;word-spacing:normal}
+.book-reading-linger .lit-track{background:color-mix(in srgb,var(--accent) 19%,transparent)}
+.book-reading-linger .lit-track>span{background:var(--accent)}
+.book-reading-linger .lit-reader .lit-ribbon{color:var(--accent)}
+.book-reading-linger .lit-reader .lit-more[open] .lit-more-controls{width:min(245px,calc(100vw - 20px));background:var(--paper);color:var(--ink);border-color:var(--line)}
+.book-reading-linger .lit-reader .lit-more-controls button{white-space:normal}
