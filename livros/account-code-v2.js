@@ -22,10 +22,36 @@ async function configureGoogle(){try{$('googleAuth').hidden=!(await D.providerEn
 $('googleLogin').onclick=()=>run(async()=>{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});if(error)throw error});
 function explain(e){const msg=String(e?.message||'').toLowerCase();if(/captcha|turnstile/.test(msg))return 'A verificação de segurança falhou. Tente novamente.';if(/rate limit|too many|over_email_send_rate/.test(msg))return 'Muitas tentativas. Aguarde e tente novamente mais tarde.';if(/email not confirmed/.test(msg))return 'Confirme seu e-mail antes de entrar.';if(/invalid login|invalid credentials/.test(msg))return 'Não foi possível entrar. Confira o e-mail e a senha.';if(/email.*(send|deliver|authoriz)|smtp/.test(msg))return 'O envio de e-mails está em fase de testes. A mensagem pode não chegar.';if(/weak password|password.*characters/.test(msg))return 'Escolha uma senha com pelo menos 12 caracteres.';return 'Não foi possível concluir. Confira sua conexão e tente novamente.'}
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn()}catch(e){status(explain(e),true)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+async function readOwnRows(c,table,columns,order,id){
+ const rows=[],size=50;for(let from=0;;from+=size){const {data,error}=await c.from(table).select(columns).eq('user_id',id).order(order,{ascending:true}).range(from,from+size-1);if(error||!Array.isArray(data)||data.some(row=>row.user_id!==id))throw Error('Não foi possível verificar os registros.');rows.push(...data);if(data.length<size)return rows;if(from>=9950)throw Error('Exportação muito extensa.');}
+}
+async function privacySnapshot(c,D,expectedId){
+ const check=async()=>{const {data,error}=await c.auth.getUser();if(error||!expectedId||data?.user?.id!==expectedId)throw Error('Sessão não verificada.');return data.user};
+ const member=await check();
+ const [reading,access,orders]=await Promise.all([
+ readOwnRows(c,'reader_data','user_id,item_key,item_value,updated_at','item_key',expectedId),
+ readOwnRows(c,'book_access','user_id,book_slug,approved_at','book_slug',expectedId),
+ readOwnRows(c,'book_orders','user_id,id,book_slug,buyer_email,payer_name,payment_reference,amount_cents,status,created_at,approved_at','id',expectedId)
+ ]);
+ const local=D.exportLocal(expectedId);await check();
+ return {exportedAt:new Date().toISOString(),scope:'Dados da conta na biblioteca e dados de leitura desta conta neste navegador. Não inclui dados de visitante, códigos avulsos, senhas, tokens, registros técnicos de terceiros ou estatísticas agregadas.',account:{id:member.id,email:member.email||null,createdAt:member.created_at||null,emailConfirmedAt:member.email_confirmed_at||null,lastSignInAt:member.last_sign_in_at||null},readingData:reading,deviceData:local,bookAccess:access,orders};
+}
+function clearPrivacy(){ $('privacySummary').hidden=true;$('privacySummary').textContent='';$('privacyDetails').hidden=true;$('privacyDetails').open=false;$('privacyPreview').textContent='';}
+async function privacyAction(download){
+ if(!user)return;
+ clearPrivacy();note('privacyStatus','Consultando seus dados…');
+ try{const snapshot=await privacySnapshot(client,D,user.id),json=JSON.stringify(snapshot,null,2);if(!$('privacidade-dados').open)return;
+ if(download){const blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meus-dados-biblioteca.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);note('privacyStatus','Arquivo preparado. Confira os downloads deste dispositivo.')}
+ else{$('privacySummary').textContent='Registros de leitura na conta: '+snapshot.readingData.length+' · Registros neste dispositivo: '+snapshot.deviceData.items.length+' · Acessos a livros: '+snapshot.bookAccess.length+' · Pedidos: '+snapshot.orders.length;$('privacySummary').hidden=false;$('privacyDetails').hidden=false;$('privacyPreview').textContent=json.length>120000?'A prévia é muito grande. Baixe o arquivo para consultar todos os seus dados.':json;note('privacyStatus','Consulta concluída. Abra os detalhes apenas em um dispositivo de sua confiança.')}
+ }catch{clearPrivacy();note('privacyStatus','Não foi possível reunir seus dados com segurança. Confira a conexão e entre novamente, se necessário.')}
+}
+$('privacyConsult').onclick=()=>run(()=>privacyAction(false));
+$('privacyDownload').onclick=()=>run(()=>privacyAction(true));
+$('privacidade-dados').addEventListener('toggle',()=>{if(!$('privacidade-dados').open){clearPrivacy();note('privacyStatus','')}});
 async function showSession(){const r=await client.auth.getSession();if(r.error)throw r.error;if(!r.data.session){user=null;$('guest').hidden=false;$('signed').hidden=true;status('');return}
 const verified=await client.auth.getUser();if(verified.error||!verified.data.user){user=null;$('guest').hidden=false;$('signed').hidden=true;status('Não foi possível validar a sessão. Entre novamente.',true);return}
 user=verified.data.user;$('guest').hidden=true;$('signed').hidden=false;$('accountEmail').textContent=user.email||'Conta do leitor';$('passwordBox').hidden=!needsPassword;status(needsPassword?'Defina sua senha para voltar quando quiser.':'Você está conectado.');
-if(needsPassword)$('newPassword').focus();
+if(needsPassword)$('newPassword').focus();else if(location.hash==='#privacidade-dados'){const panel=$('privacidade-dados');panel.open=true;requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}))}
 renderSync();if(D.enabled(user.id))await doSync();await loadAccess();}
 async function loadAccess(){if(!user)return;try{
 const [access,membership,sales,release]=await Promise.all([client.from('book_access').select('book_slug,approved_at').eq('user_id',user.id),client.from('library_admins').select('user_id').eq('user_id',user.id).maybeSingle(),client.from('library_sales').select('enabled,pix_key,amount_cents').eq('book_slug','voronova').maybeSingle(),client.from('library_releases').select('released').eq('book_slug','voronova').maybeSingle()]);

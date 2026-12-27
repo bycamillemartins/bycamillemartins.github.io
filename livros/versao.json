@@ -1,11 +1,19 @@
 {
-  "version": "20261227-06",
+  "version": "20261227-07",
   "changes": [
-    "Cartão individual de conclusão no final de cada leitor, com capa original e identidade visual da obra.",
-    "Opções de baixar o cartão, compartilhar quando compatível e copiar o link público, sem incluir anotações pessoais.",
-    "Estimativa de tempo de Criatura deixa de aparecer ao concluir a leitura."
+    "Nova seção Privacidade e meus dados dentro de Minha conta.",
+    "Consulta e download dos dados de leitura, conta, acessos e pedidos do próprio leitor (JSON).",
+    "Os dados de visitante e de outras contas não entram no arquivo; senhas e tokens não são exportados."
   ],
   "history": [
+    {
+      "version": "20261227-06",
+      "changes": [
+        "Cartão individual de conclusão no final de cada leitor, com capa original e identidade visual da obra.",
+        "Opções de baixar o cartão, compartilhar quando compatível e copiar o link público, sem incluir anotações pessoais.",
+        "Estimativa de tempo de Criatura deixa de aparecer ao concluir a leitura."
+      ]
+    },
     {
       "version": "20261227-05",
       "changes": [
