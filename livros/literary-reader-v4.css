@@ -312,3 +312,40 @@ body.book-reading .lit-reader[data-book=linger]{--accent:#62869a}
  .book-reading-linger .lit-reader .lit-chapter-page>h2::before,
  .book-reading-linger .lit-reader .reader-farewell>span[aria-hidden="true"]{display:none}
 }
+
+
+/* Author biography: use the available line width and retain complete names
+   and words. Keep the approved photo-and-text composition at ordinary sizes. */
+.book-reading-linger .lit-reader .lit-author-page .linger-end-paragraph,
+.book-reading-linger .lit-reader .lit-author-page .linger-end-paragraph p[data-segment]{
+ text-wrap:wrap;word-break:normal;overflow-wrap:normal;hyphens:none!important;
+ -webkit-hyphens:none!important;
+}
+.book-reading-linger .lit-reader .lit-author-page .linger-keep-together{
+ white-space:nowrap;
+}
+@supports (container-type:inline-size){
+ .book-reading-linger .lit-reader .lit-page.lit-author-page{
+  container-type:inline-size;container-name:linger-bio;
+  --linger-bio-photo:clamp(58px,19cqi,88px);
+  --linger-bio-gap:10px;
+ }
+ .book-reading-linger .lit-reader .lit-author-page .lit-author-portrait{
+  width:var(--linger-bio-photo);height:auto;aspect-ratio:1;
+  margin-right:var(--linger-bio-gap);margin-bottom:8px;
+ }
+ .book-reading-linger .lit-reader .lit-author-page .linger-author-fullname{
+  white-space:nowrap;
+  font-size:min(1em,calc((100cqi - var(--linger-bio-photo) - var(--linger-bio-gap) - 3px)/14.2));
+ }
+ /* At unusually large text sizes or very narrow widths, give the biography
+    a full line rather than forcing the name to shrink or overflow. */
+ @container linger-bio (max-width:15.5em){
+  .book-reading-linger .lit-reader .lit-author-page .lit-author-portrait{
+   float:none;width:76px;height:76px;margin:0 auto 12px;
+  }
+  .book-reading-linger .lit-reader .lit-author-page .linger-author-fullname{
+   white-space:normal;font-size:inherit;
+  }
+ }
+}

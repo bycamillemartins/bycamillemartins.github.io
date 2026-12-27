@@ -60,18 +60,23 @@ function lingerSummaryEntries(pageMap,chapters){
  return entries.filter(e=>e.parts.length).map(e=>({...e,text:e.parts.join(' ')}));
 }
 function renderLingerSegment(seg,layers=[]){
- const length=seg.text.length,breaks=seg.lingerBreaks||[],hidden=seg.lingerHidden||[],replacements=seg.lingerReplace||[];
- const stops=[...new Set([0,length,...breaks,...hidden.flatMap(r=>[r.start,r.end]),...replacements.flatMap(r=>[r.start,r.end]),...layers.flatMap(r=>[r.start,r.end])])].filter(n=>n>=0&&n<=length).sort((a,b)=>a-b);
- const fragment=document.createDocumentFragment();let target=fragment;
+ const length=seg.text.length,breaks=seg.lingerBreaks||[],hidden=seg.lingerHidden||[],replacements=seg.lingerReplace||[],keeps=seg.lingerKeep||[];
+ const stops=[...new Set([0,length,...breaks,...hidden.flatMap(r=>[r.start,r.end]),...replacements.flatMap(r=>[r.start,r.end]),...keeps.flatMap(r=>[r.start,r.end]),...layers.flatMap(r=>[r.start,r.end])])].filter(n=>n>=0&&n<=length).sort((a,b)=>a-b);
+ const fragment=document.createDocumentFragment();let target=fragment,activeKeep=null,keepNode=null;
  for(let i=0;i<stops.length-1;i++){
   const a=stops[i],b=stops[i+1];
   if(breaks.length&&(a===0||breaks.includes(a))){target=document.createElement('span');target.className='linger-prose-line';fragment.append(target)}
   const h=hidden.find(r=>r.start<=a&&r.end>=b),replace=replacements.find(r=>r.start===a&&r.end===b),layer=layers.filter(r=>r.start<=a&&r.end>=b).pop();
+  // Keep individual names and hyphenated words together, including when a
+  // highlight crosses part of that phrase. This doesn't change any characters.
+  const keep=keeps.find(r=>r.start<=a&&r.end>=b);let output=target;
+  if(keep){if(activeKeep!==keep){activeKeep=keep;keepNode=document.createElement('span');keepNode.className=keep.kind==='name'?'linger-author-fullname':'linger-keep-together';target.append(keepNode)}output=keepNode}
+  else{activeKeep=null;keepNode=null}
   const text=seg.text.slice(a,b);
-  if(h){const el=document.createElement('span');el.hidden=true;el.setAttribute('aria-hidden','true');el.textContent=text;target.append(el);continue}
+  if(h){const el=document.createElement('span');el.hidden=true;el.setAttribute('aria-hidden','true');el.textContent=text;output.append(el);continue}
   let node=document.createTextNode(text);
   if(replace){const el=document.createElement('span');el.className='linger-corrected-letter';el.dataset.visible=replace.value;el.textContent=text;node=el}
-  if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.append(node);target.append(mark)}else target.append(node)
+  if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.append(node);output.append(mark)}else output.append(node)
  }
  seg.el.classList.toggle('linger-reflow',breaks.length>0);seg.el.replaceChildren(fragment);
 }
@@ -147,7 +152,10 @@ function mount(root, opts){
     const group=bio[i];if(!group)return;
     const parts=[...group.querySelectorAll('[data-segment]')];if(parts.length!==1)return;
     const seg=byKey.get(parts[0].dataset.segment);if(!seg)return;
-    seg.text=text;seg.words=text.trim().split(/\s+/).length;plainSegment(seg.el,text);
+    seg.text=text;seg.words=text.trim().split(/\s+/).length;
+    const keepPhrases=i===0?[['Camille Martins de Almeida.','name'],['Minas Gerais','place']]:[['dedica-se','word']];
+    seg.lingerKeep=keepPhrases.map(([phrase,kind])=>({start:text.indexOf(phrase),end:text.indexOf(phrase)+phrase.length,kind})).filter(r=>r.start>=0);
+    renderLingerSegment(seg);
    });
    const last=bio[bio.length-1];if(last){const label=document.createElement('h3');label.className='reader-author-book';label.textContent=title;last.before(label)}
   }
@@ -194,7 +202,7 @@ function mount(root, opts){
  function refreshBookmark(){const row=q('.lit-bookmark-state');row.hidden=!book.bookmark;act('go-bookmark').hidden=!book.bookmark;if(book.bookmark)row.querySelector('span').textContent='Marcador na página '+book.bookmark.page;setRibbon(book.bookmark?.page===lastPos?.page)}
  function paint(){const marks=new Map();const add=(piece,col)=>{const seg=byKey.get(piece.key);if(!seg)return;const start=clamp(Number(piece.start)||0,0,seg.text.length),end=clamp(Number(piece.end)||0,start,seg.text.length);if(end===start)return;if(!marks.has(piece.key))marks.set(piece.key,[]);marks.get(piece.key).push({start,end,col})};
   for(const item of book.marks)for(const piece of item.pieces)add(piece,item.kind==='favorite'?'favorite':(['yellow','rose','blue'].includes(item.color)?item.color:'yellow'));for(const p of preview)add(p,'preview');
-  const keys=new Set([...painted,...marks.keys()]);for(const key of keys){const s=byKey.get(key);if(!s)continue;const layers=marks.get(key)||[];if(slug==='linger'&&(s.lingerBreaks?.length||s.lingerReplace?.length||s.lingerHidden?.length)){renderLingerSegment(s,layers);continue}if(!layers.length){plainSegment(s.el,s.text);continue}const stops=[...new Set([0,s.text.length,...layers.flatMap(m=>[m.start,m.end])])].sort((a,b)=>a-b);const f=document.createDocumentFragment();for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];const layer=layers.filter(m=>m.start<=a&&m.end>=b).pop();const text=s.text.slice(a,b);if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.textContent=text;f.append(mark)}else f.append(document.createTextNode(text))}s.el.replaceChildren(f)}painted=new Set(marks.keys());
+  const keys=new Set([...painted,...marks.keys()]);for(const key of keys){const s=byKey.get(key);if(!s)continue;const layers=marks.get(key)||[];if(slug==='linger'&&(s.lingerBreaks?.length||s.lingerReplace?.length||s.lingerHidden?.length||s.lingerKeep?.length)){renderLingerSegment(s,layers);continue}if(!layers.length){plainSegment(s.el,s.text);continue}const stops=[...new Set([0,s.text.length,...layers.flatMap(m=>[m.start,m.end])])].sort((a,b)=>a-b);const f=document.createDocumentFragment();for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];const layer=layers.filter(m=>m.start<=a&&m.end>=b).pop();const text=s.text.slice(a,b);if(layer){const mark=document.createElement('mark');mark.dataset.color=layer.col;mark.textContent=text;f.append(mark)}else f.append(document.createTextNode(text))}s.el.replaceChildren(f)}painted=new Set(marks.keys());
  }
  function segmentAt(node,offset){const el=(node.nodeType===1?node:node.parentElement)?.closest('[data-segment]');if(!el||!root.contains(el))return null;const seg=byKey.get(el.dataset.segment);if(!seg)return null;try{const r=document.createRange();r.selectNodeContents(el);r.setEnd(node,offset);return {seg,offset:clamp(r.toString().length,0,seg.text.length)}}catch(_){return null}}
  function pieces(a,b){if(!a||!b)return[];if(a.seg.index>b.seg.index||a.seg.index===b.seg.index&&a.offset>b.offset)[a,b]=[b,a];if(b.seg.index-a.seg.index>12)return[];let result=[];let len=0;for(let i=a.seg.index;i<=b.seg.index;i++){const seg=segs[i],start=i===a.seg.index?a.offset:0,end=i===b.seg.index?b.offset:seg.text.length;if(end>start){result.push({key:seg.key,start,end});len+=end-start}}return len>0&&len<=2500?result:[]}
