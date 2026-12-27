@@ -30,3 +30,6 @@
 .flip-inner.solid-book{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 #bookJacket #coverTrigger.solid-book:before,#bookJacket #coverTrigger.solid-book:after{display:none!important;content:none!important}
 .solid-book .solid-plane.solid-cover img{image-rendering:auto}
+
+/* The legacy Voronova bookmark had a competing top:100% rule. */
+#bookJacket #coverTrigger.solid-book .solid-ribbon{top:0!important;left:0!important;right:auto!important;bottom:auto!important;z-index:2!important}
