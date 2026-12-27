@@ -1,11 +1,20 @@
 {
-  "version": "20261227-07",
+  "version": "20261227-08",
   "changes": [
-    "Nova seção Privacidade e meus dados dentro de Minha conta.",
-    "Consulta e download dos dados de leitura, conta, acessos e pedidos do próprio leitor (JSON).",
-    "Os dados de visitante e de outras contas não entram no arquivo; senhas e tokens não são exportados."
+    "Pedidos de correção e exclusão de conta registrados e acompanhados em Privacidade e meus dados.",
+    "Solicitação de mudança de e-mail pelo serviço de autenticação; entrega de confirmação ainda em teste.",
+    "Painel de análise de solicitações reservado à autora; exclusão não é automática.",
+    "Política de privacidade aponta para a própria conta em vez de redirecionar ao Instagram."
   ],
   "history": [
+    {
+      "version": "20261227-07",
+      "changes": [
+        "Nova seção Privacidade e meus dados dentro de Minha conta.",
+        "Consulta e download dos dados de leitura, conta, acessos e pedidos do próprio leitor (JSON).",
+        "Os dados de visitante e de outras contas não entram no arquivo; senhas e tokens não são exportados."
+      ]
+    },
     {
       "version": "20261227-06",
       "changes": [

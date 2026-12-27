@@ -28,13 +28,14 @@ async function readOwnRows(c,table,columns,order,id){
 async function privacySnapshot(c,D,expectedId){
  const check=async()=>{const {data,error}=await c.auth.getUser();if(error||!expectedId||data?.user?.id!==expectedId)throw Error('Sessão não verificada.');return data.user};
  const member=await check();
- const [reading,access,orders]=await Promise.all([
+ const [reading,access,orders,requests]=await Promise.all([
  readOwnRows(c,'reader_data','user_id,item_key,item_value,updated_at','item_key',expectedId),
  readOwnRows(c,'book_access','user_id,book_slug,approved_at','book_slug',expectedId),
- readOwnRows(c,'book_orders','user_id,id,book_slug,buyer_email,payer_name,payment_reference,amount_cents,status,created_at,approved_at','id',expectedId)
+ readOwnRows(c,'book_orders','user_id,id,book_slug,buyer_email,payer_name,payment_reference,amount_cents,status,created_at,approved_at','id',expectedId),
+ readOwnRows(c,'privacy_requests','id,user_id,requester_email,kind,details,status,created_at,updated_at','id',expectedId)
  ]);
  const local=D.exportLocal(expectedId);await check();
- return {exportedAt:new Date().toISOString(),scope:'Dados da conta na biblioteca e dados de leitura desta conta neste navegador. Não inclui dados de visitante, códigos avulsos, senhas, tokens, registros técnicos de terceiros ou estatísticas agregadas.',account:{id:member.id,email:member.email||null,createdAt:member.created_at||null,emailConfirmedAt:member.email_confirmed_at||null,lastSignInAt:member.last_sign_in_at||null},readingData:reading,deviceData:local,bookAccess:access,orders};
+ return {exportedAt:new Date().toISOString(),scope:'Dados da conta na biblioteca e dados de leitura desta conta neste navegador. Não inclui dados de visitante, códigos avulsos, senhas, tokens, registros técnicos de terceiros ou estatísticas agregadas.',account:{id:member.id,email:member.email||null,createdAt:member.created_at||null,emailConfirmedAt:member.email_confirmed_at||null,lastSignInAt:member.last_sign_in_at||null},readingData:reading,deviceData:local,bookAccess:access,orders,privacyRequests:requests};
 }
 function clearPrivacy(){ $('privacySummary').hidden=true;$('privacySummary').textContent='';$('privacyDetails').hidden=true;$('privacyDetails').open=false;$('privacyPreview').textContent='';}
 async function privacyAction(download){
@@ -42,12 +43,60 @@ async function privacyAction(download){
  clearPrivacy();note('privacyStatus','Consultando seus dados…');
  try{const snapshot=await privacySnapshot(client,D,user.id),json=JSON.stringify(snapshot,null,2);if(!$('privacidade-dados').open)return;
  if(download){const blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meus-dados-biblioteca.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);note('privacyStatus','Arquivo preparado. Confira os downloads deste dispositivo.')}
- else{$('privacySummary').textContent='Registros de leitura na conta: '+snapshot.readingData.length+' · Registros neste dispositivo: '+snapshot.deviceData.items.length+' · Acessos a livros: '+snapshot.bookAccess.length+' · Pedidos: '+snapshot.orders.length;$('privacySummary').hidden=false;$('privacyDetails').hidden=false;$('privacyPreview').textContent=json.length>120000?'A prévia é muito grande. Baixe o arquivo para consultar todos os seus dados.':json;note('privacyStatus','Consulta concluída. Abra os detalhes apenas em um dispositivo de sua confiança.')}
+ else{$('privacySummary').textContent='Registros de leitura na conta: '+snapshot.readingData.length+' · Registros neste dispositivo: '+snapshot.deviceData.items.length+' · Acessos a livros: '+snapshot.bookAccess.length+' · Pedidos: '+snapshot.orders.length+' · Solicitações de privacidade: '+snapshot.privacyRequests.length;$('privacySummary').hidden=false;$('privacyDetails').hidden=false;$('privacyPreview').textContent=json.length>120000?'A prévia é muito grande. Baixe o arquivo para consultar todos os seus dados.':json;note('privacyStatus','Consulta concluída. Abra os detalhes apenas em um dispositivo de sua confiança.')}
  }catch{clearPrivacy();note('privacyStatus','Não foi possível reunir seus dados com segurança. Confira a conexão e entre novamente, se necessário.')}
 }
 $('privacyConsult').onclick=()=>run(()=>privacyAction(false));
 $('privacyDownload').onclick=()=>run(()=>privacyAction(true));
 $('privacidade-dados').addEventListener('toggle',()=>{if(!$('privacidade-dados').open){clearPrivacy();note('privacyStatus','')}});
+const privacyColumns='id,user_id,requester_email,kind,details,status,created_at,updated_at',privacyLabels={pending:'Recebida',reviewing:'Em análise',completed:'Concluída',declined:'Não atendida',cancelled:'Cancelada'},privacyKinds={correction:'Correção de dados',deletion:'Exclusão da conta'};
+async function verifiedReader(c,id){const {data,error}=await c.auth.getUser();if(error||!id||data?.user?.id!==id)throw Error('Sessão não verificada.');return data.user}
+async function submitOwnPrivacy(c,id,kind,details){
+ const member=await verifiedReader(c,id);if(!member.email||!['correction','deletion'].includes(kind))throw Error('Conta não verificada.');
+ const text=kind==='correction'?String(details||'').trim():null;if(kind==='correction'&&(!text||text.length>500))throw Error('Descrição inválida.');
+ const {data,error}=await c.from('privacy_requests').insert({user_id:id,requester_email:member.email,kind,details:text}).select('id,status').single();
+ if(error)throw error;if(!data?.id||data.status!=='pending')throw Error('Pedido não confirmado.');return data;
+}
+async function updatePrivacyStatus(c,id,current,next,ownerId=null){
+ let q=c.from('privacy_requests').update({status:next}).eq('id',id).eq('status',current);if(ownerId)q=q.eq('user_id',ownerId);
+ const {data,error}=await q.select('id,status').single();if(error||data?.id!==id||data.status!==next)throw Error('Solicitação não atualizada.');return data;
+}
+function requestLine(row,admin=false){
+ const item=document.createElement('div'),title=document.createElement('strong'),info=document.createElement('p');item.className='order-row';title.textContent=privacyKinds[row.kind]||'Solicitação';info.className='small';info.textContent=(privacyLabels[row.status]||'Estado desconhecido')+' · '+new Date(row.created_at).toLocaleString('pt-BR');item.append(title,info);
+ if(admin){const member=document.createElement('p');member.className='email';member.textContent=row.requester_email;item.append(member)}
+ if(row.details){const description=document.createElement('p');description.className='small';description.textContent=row.details;item.append(description)}
+ return item;
+}
+async function loadPrivacyRequests(){
+ if(!user)return;const id=user.id,list=$('privacyRequestsList');list.replaceChildren();note('privacyRequestsStatus','Consultando…');
+ try{await verifiedReader(client,id);const rows=await readOwnRows(client,'privacy_requests',privacyColumns,'id',id);await verifiedReader(client,id);rows.sort((a,b)=>String(b.created_at).localeCompare(a.created_at));note('privacyRequestsStatus',rows.length?'Acompanhe o andamento dos seus pedidos.':'Você ainda não tem solicitações de privacidade.');
+ for(const row of rows){const item=requestLine(row);if(row.status==='pending'){const b=document.createElement('button');b.type='button';b.textContent='Cancelar pedido';b.onclick=()=>run(async()=>{if(!confirm('Cancelar esta solicitação?'))return;try{await verifiedReader(client,id);await updatePrivacyStatus(client,row.id,'pending','cancelled',id);await loadPrivacyRequests();note('privacyRequestsStatus','Solicitação cancelada.')}catch{note('privacyRequestsStatus','Não foi possível cancelar. Confira o estado atual.')}});item.append(b)}list.append(item)}
+ }catch{list.replaceChildren();note('privacyRequestsStatus','Não foi possível consultar seus pedidos. Tente novamente.')}
+}
+async function requestPrivacy(kind,details){
+ if(!user)return;const id=user.id;
+ if(kind==='deletion'&&!confirm('Solicitar exclusão da conta? Este pedido será registrado para análise, sem apagar dados imediatamente.'))return;
+ note('privacyRequestStatus','Registrando solicitação…');
+ try{const data=await submitOwnPrivacy(client,id,kind,details);note('privacyRequestStatus','Solicitação registrada. Acompanhe o andamento abaixo.');if(kind==='correction')$('privacyCorrectionText').value='';await loadPrivacyRequests()}catch(e){note('privacyRequestStatus',e?.code==='23505'?'Você já tem uma solicitação desse tipo em andamento.':'Não foi possível confirmar o registro. Tente novamente.');await loadPrivacyRequests()}
+}
+async function loadAdminPrivacy(){
+ if(!isAdmin||!user)return;const id=user.id,list=$('adminPrivacyList');list.replaceChildren();note('adminPrivacyStatus','Consultando…');
+ try{await verifiedReader(client,id);const {data,error}=await client.from('privacy_requests').select(privacyColumns).in('status',['pending','reviewing']).order('created_at',{ascending:true}).limit(100);if(error||!Array.isArray(data))throw Error();await verifiedReader(client,id);note('adminPrivacyStatus',data.length?data.length+' solicitação(ões) em andamento.':'Nenhuma solicitação em andamento.');
+ for(const row of data){const item=requestLine(row,true),actions=document.createElement('div');actions.className='actions';for(const [next,label] of (row.status==='pending'?[['reviewing','Em análise'],['completed','Concluído'],['declined','Não atendido']]:[['completed','Concluído'],['declined','Não atendido']])){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>run(async()=>{if(next==='completed'&&!confirm('Você efetivamente atendeu esta solicitação? Marcar como concluída não altera nem exclui os dados por si só.'))return;if(next==='declined'&&!confirm('Marcar solicitação como não atendida?'))return;try{await verifiedReader(client,id);await updatePrivacyStatus(client,row.id,row.status,next);await loadAdminPrivacy()}catch{note('adminPrivacyStatus','Não foi possível atualizar. Recarregue a lista.')}});actions.append(b)}item.append(actions);list.append(item)}
+ }catch{list.replaceChildren();note('adminPrivacyStatus','Não foi possível consultar os pedidos.')}
+}
+$('privacyCorrectionForm').onsubmit=e=>{e.preventDefault();run(()=>requestPrivacy('correction',$('privacyCorrectionText').value))};
+$('privacyDeleteRequest').onclick=()=>run(()=>requestPrivacy('deletion',null));
+$('refreshPrivacyRequests').onclick=()=>run(loadPrivacyRequests);
+$('refreshAdminPrivacy').onclick=()=>run(loadAdminPrivacy);
+$('adminPrivacy').addEventListener('toggle',()=>{if($('adminPrivacy').open)loadAdminPrivacy()});
+$('privacidade-dados').addEventListener('toggle',()=>{if($('privacidade-dados').open&&user)loadPrivacyRequests()});
+async function requestEmailChange(c,id,next,redirectTo){
+ const member=await verifiedReader(c,id);if(!member.email||!member.email_confirmed_at)throw Error('O e-mail atual não está confirmado.');
+ next=String(next||'').trim();if(!next||next.length>254||next.toLowerCase()===member.email.toLowerCase())throw Error('Informe um novo e-mail.');
+ const {error}=await c.auth.updateUser({email:next},{emailRedirectTo:redirectTo});if(error)throw error;return true;
+}
+$('changeEmailForm').onsubmit=e=>{e.preventDefault();run(async()=>{if(!user)return;const id=user.id,next=$('newAccountEmail').value.trim();if(!next||next.toLowerCase()===String(user.email||'').toLowerCase()){note('changeEmailStatus','Informe um e-mail diferente do atual.');return}if(!confirm('Solicitar alteração para '+next+'? Confira a digitação e siga as confirmações enviadas pelo serviço.'))return;try{await requestEmailChange(client,id,next,redirect);$('newAccountEmail').value='';note('changeEmailStatus','Solicitação aceita pelo serviço. Confira as mensagens de confirmação nos endereços envolvidos. A entrega de e-mails ainda está em testes. Se não receber, registre um pedido de correção.')}catch{note('changeEmailStatus','Não foi possível iniciar a alteração. Confira se o endereço atual está confirmado ou registre um pedido de correção abaixo.')}})};
 async function showSession(){const r=await client.auth.getSession();if(r.error)throw r.error;if(!r.data.session){user=null;$('guest').hidden=false;$('signed').hidden=true;status('');return}
 const verified=await client.auth.getUser();if(verified.error||!verified.data.user){user=null;$('guest').hidden=false;$('signed').hidden=true;status('Não foi possível validar a sessão. Entre novamente.',true);return}
 user=verified.data.user;$('guest').hidden=true;$('signed').hidden=false;$('accountEmail').textContent=user.email||'Conta do leitor';$('passwordBox').hidden=!needsPassword;status(needsPassword?'Defina sua senha para voltar quando quiser.':'Você está conectado.');
