@@ -13,7 +13,7 @@
  function tick(){if(open)return;const s=Math.max(0,Math.ceil((ArdeRelease.RELEASE-Date.now())/1000));$("hours").textContent=String(Math.floor(s/3600)).padStart(2,"0");$("minutes").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");$("seconds").textContent=String(s%60).padStart(2,"0")}
  tick(); const clock=setInterval(tick,1000);
  ArdeRelease.watch((released,error)=>{
- if(released){open=true;clearInterval(clock);$("countdown").hidden=true;$("release-date").textContent="Lançado em 28 de dezembro de 2026";$("release-status").textContent="A leitura integral está disponível.";let saved;try{saved=JSON.parse((window.ReaderData||localStorage).getItem("por-que-ainda-arde-position-v1")||"null")}catch(_){}$("read").hidden=false;$("read").href="./ler.html?start=1";$("resume").hidden=!(saved&&(saved.page>1||saved.fraction>.05));return}
+ if(released){open=true;clearInterval(clock);$("countdown").hidden=true;$("release-date").textContent="Lançado em 27 de dezembro de 2026";$("release-status").textContent="A leitura integral está disponível.";let saved;try{saved=JSON.parse((window.ReaderData||localStorage).getItem("por-que-ainda-arde-position-v1")||"null")}catch(_){}$("read").hidden=false;$("read").href="./ler.html?start=1";$("resume").hidden=!(saved&&(saved.page>1||saved.fraction>.05));return}
  $("release-status").textContent=error?"Não foi possível consultar o lançamento. Tentaremos novamente.":Date.now()>=ArdeRelease.RELEASE?"Aguardando a confirmação do lançamento pelo servidor.":"A leitura integral será liberada nesta data.";
  });
 })();

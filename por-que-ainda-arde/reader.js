@@ -21,6 +21,6 @@ stop=ArdeRelease.watch((released,error)=>{
  if(mounted)return;
  if(released){mount();return}
  if(error){status.textContent="Não foi possível consultar o lançamento. Tente novamente.";retry.hidden=false;}
- else status.textContent="A leitura integral está protegida até a meia-noite de 28 de dezembro, horário de Brasília.";
+ else status.textContent="Aguardando a confirmação da leitura pelo servidor.";
 });
 })();

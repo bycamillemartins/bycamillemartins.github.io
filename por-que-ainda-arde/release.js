@@ -1,7 +1,7 @@
 /* The database enforces the release. The device clock is used only for display. */
 (() => {
   "use strict";
-  const RELEASE = Date.parse("2026-12-28T00:00:00-03:00");
+  const RELEASE = Date.parse("2026-12-27T21:57:49-03:00");
   const API = "https://qunugdtpztdeipipcqvo.supabase.co/rest/v1/arde_release_pages";
   const KEY = "sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J";
   async function query(params) {
