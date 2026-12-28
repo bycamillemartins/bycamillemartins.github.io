@@ -1,11 +1,20 @@
 {
-  "version": "20261227-11",
+  "version": "20261228-19",
   "changes": [
-    "Verificação em duas etapas opcional, com autenticador e código de seis dígitos.",
-    "Acesso administrativo e dados pessoais protegidos por regra de banco após ativação do segundo fator.",
-    "Consulta de sessões e encerramento dos outros dispositivos ou de todos."
+    "Memórias locais da biblioteca, recados por ambiente e sala secreta de exploração.",
+    "Jardim com álbum de crescimento, fotografias ilustradas, gotas e visitas de borboletas.",
+    "Busca de trechos disponíveis, exportação do caderno e cartão personalizado de conclusão nos leitores.",
+    "Melhor preservação de marcações, notas e progresso ao usar duas abas; ajustes de cache."
   ],
   "history": [
+    {
+      "version": "20261227-11",
+      "changes": [
+        "Verificação em duas etapas opcional, com autenticador e código de seis dígitos.",
+        "Acesso administrativo e dados pessoais protegidos por regra de banco após ativação do segundo fator.",
+        "Consulta de sessões e encerramento dos outros dispositivos ou de todos."
+      ]
+    },
     {
       "version": "20261227-10",
       "changes": [

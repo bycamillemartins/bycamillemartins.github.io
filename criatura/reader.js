@@ -51,7 +51,7 @@ function readPosition(){
  const chapter=Number(sec.id.slice(4)),r=sec.getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(edge-r.top)/Math.max(1,r.height)));
  return {chapter,fraction};
 }
-let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null,layingOut=false,layoutSeq=0,autoY=null,autoPct=null;
+let positionPending=false,positionAtGesture=null;let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null,layingOut=false,layoutSeq=0,autoY=null,autoPct=null;
 const compactTools=header.querySelector('details.compact-reader-tools');
 function currentAnchor(chapter=current){return position?.capture(byId.get(chapter),chapter,{left:0,right:innerWidth,top:line(),bottom:innerHeight})}
 function storedPct(){const raw=get('criatura-reading-percent-v1'),n=Number(raw);return raw!==null&&Number.isFinite(n)?Math.max(0,Math.min(100,n)):null}
@@ -71,14 +71,14 @@ function report(){
  const shown=automatic&&autoPct!==null?autoPct:reachedEnd?100:pct;
  bar.style.width=shown+'%';progress.setAttribute('aria-valuenow',shown);
  // Restoring the page or changing its layout must not replace the exact saved passage.
- if(!automatic){
-  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
+ if(!automatic&&(document.visibilityState!=='hidden'||positionPending)&&(!positionPending||positionAtGesture===get('criatura-exact-position-v1'))){
+  positionPending=false;const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
   history.replaceState(null,'',url.pathname+url.search+url.hash);
   if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);if(current<16)put('criatura-reading-percent-v1',reachedEnd?100:pct);}
   if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}
   const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact&&!sharedMark)position?.set(savedExact);
  }
- exactHold=null;bookmarkState();position?.decorate(main,sharedMark||bookmark?.anchor);
+ positionPending=false;exactHold=null;bookmarkState();position?.decorate(main,sharedMark||bookmark?.anchor);
  window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:shown,lastPage:reachedEnd&&shown===100}}));
 }
 function jump(i,toFraction=0){reveal(1000);if(!layingOut)clearAuto();
@@ -104,6 +104,7 @@ function preserveLayout(change){
  const token=++layoutSeq;layingOut=true;clearTimeout(scrollTimer);change();
  requestAnimationFrame(()=>{if(token!==layoutSeq)return;if(atEnd){reveal(1000);window.scrollTo({top:maxScroll(),behavior:'instant'})}else if(!jumpAnchor(anchor))jump(pos.chapter,pos.fraction);settleLayout(token,percent)});
 }
+window.CriaturaComfort={layout:preserveLayout};
 // Opening the fixed menu can move the viewport without the reader having moved.
 header.addEventListener('pointerdown',guardCurrent,true);
 header.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')guardCurrent()},true);
@@ -132,9 +133,9 @@ main.addEventListener('click',e=>{
  updateSections();jump(spoilers?17:14);
 });
 select.onchange=()=>jump(Number(select.value));
-addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(report,130)},{passive:true});
+addEventListener('scroll',()=>{if(document.visibilityState!=='hidden'&&!positionPending){positionPending=true;positionAtGesture=get('criatura-exact-position-v1')}clearTimeout(scrollTimer);scrollTimer=setTimeout(report,130)},{passive:true});
 addEventListener('hashchange',()=>{const m=location.hash.match(/^#cap-(\d+)$/);if(m)jump(Number(m[1]))});
-addEventListener('pagehide',()=>{if(!initializing)report()});
+addEventListener('pagehide',()=>{if(!initializing&&positionPending)report()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&positionPending)report()});
 for(const section of sections.slice(0,13)){
  const ids=[...section.querySelectorAll('[data-footnote]')].map(n=>n.dataset.footnote);if(!ids.length||!window.CriaturaFootnotes)continue;
  const aside=document.createElement('aside');aside.className='chapter-footnotes';aside.setAttribute('aria-label','Notas de rodapé do capítulo');window.CriaturaFootnotes.fill(aside,ids);section.append(aside);

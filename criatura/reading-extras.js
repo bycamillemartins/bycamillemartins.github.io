@@ -17,8 +17,8 @@ const quoteDialog=$('quoteDialog'),canvas=$('quoteCanvas'),ctx=canvas.getContext
 let current=0,notes={},activePanel='notes',activeQuote=null,activeFile=null,quoteReturn=null,notebookOpener=null,activeDrawing=0;
 const noteKey='criatura-private-notes-v1';
 try{const v=JSON.parse((window.ReaderData||localStorage).getItem(noteKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id,value] of Object.entries(v))if(chapterMap.has(Number(id))&&typeof value==='string')notes[id]=value.slice(0,4000)}catch{}
-function persist(){
- try{(window.ReaderData||localStorage).setItem(noteKey,JSON.stringify(notes));noteStatus.textContent='Anotação salva neste navegador.';return true;}
+function persist(id){
+ try{const api=window.ReaderData||localStorage;const latest=JSON.parse(api.getItem(noteKey)||'{}');const next=latest&&typeof latest==='object'&&!Array.isArray(latest)?latest:{};if(Object.hasOwn(notes,id))next[id]=notes[id];else delete next[id];api.setItem(noteKey,JSON.stringify(next));notes=next;noteStatus.textContent='Anotação salva neste navegador.';return true;}
  catch{noteStatus.textContent='Não foi possível salvar. A anotação ficará apenas nesta sessão.';return false;}
 }
 for(const {id,title} of chapterMap.values()){
@@ -66,11 +66,11 @@ chapterSelect.onchange=()=>setNoteChapter(Number(chapterSelect.value));
 noteText.addEventListener('input',()=>{
  const id=chapterSelect.value,text=noteText.value;
  if(text.trim())notes[id]=text;else delete notes[id];
- $('deleteNote').hidden=!text.trim();persist();renderNotes();
+ $('deleteNote').hidden=!text.trim();persist(id);renderNotes();
 });
 $('deleteNote').onclick=()=>{
  if(!confirm('Apagar esta anotação?'))return;
- delete notes[chapterSelect.value];noteText.value='';$('deleteNote').hidden=true;persist();renderNotes();noteText.focus();
+ delete notes[chapterSelect.value];noteText.value='';$('deleteNote').hidden=true;persist(chapterSelect.value);renderNotes();noteText.focus();
 };
 function renderFavorites(){
  favoriteList.replaceChildren();
