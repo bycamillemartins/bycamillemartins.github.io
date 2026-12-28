@@ -12,7 +12,7 @@
 .book-reading-arde .arde-frontmatter .lit-front{white-space:pre-line;font-size:1em}
 .book-reading-arde .arde-toc-link{color:inherit;text-decoration:none;display:inline-block;line-height:1.5}
 .book-reading-arde .arde-toc-link:hover{text-decoration:underline}
-.book-reading-arde .arde-you{font-style:italic;color:var(--accent);font-weight:500}
+.book-reading-arde .arde-you{font-style:inherit;color:inherit;font-weight:inherit}
 .book-reading-arde mark .arde-you{color:inherit}
 .book-reading-arde .lit-author-portrait{display:block;margin:18px auto;border-radius:50%;object-fit:cover}
 @media(max-width:600px){.gate{margin:30px auto;padding:22px}.book-reading-arde .lit-wordmark{font-size:clamp(1.05rem,5vw,1.35rem)}}
@@ -158,3 +158,7 @@
  .book-reading-arde .lit-reader .arde-jacket-page img{max-height:calc(100svh - var(--lit-header-height,64px) - 22px)}
 }
 @media(prefers-reduced-motion:reduce){.book-reading-arde .lit-reader .lit-header.arde-compact{transition:none}}
+
+/* O leitor começa na folha de título; capa e contracapa ficam na apresentação. */
+.book-reading-arde .lit-reader .arde-excluded-page[hidden]{display:none!important}
+.book-reading-arde .lit-reader .lit-end a{color:var(--accent)}
