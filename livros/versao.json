@@ -1,12 +1,19 @@
 {
-  "version": "20261228-19",
+  "version": "20261228-20",
   "changes": [
-    "Memórias locais da biblioteca, recados por ambiente e sala secreta de exploração.",
-    "Jardim com álbum de crescimento, fotografias ilustradas, gotas e visitas de borboletas.",
-    "Busca de trechos disponíveis, exportação do caderno e cartão personalizado de conclusão nos leitores.",
-    "Melhor preservação de marcações, notas e progresso ao usar duas abas; ajustes de cache."
+    "Saudações seguem exclusivamente o relógio local, independentemente do tema escolhido.",
+    "Ambiente de madrugada com uma paleta noturna própria para cada obra; prévia manual durante o dia e retorno ao tema anterior."
   ],
   "history": [
+    {
+      "version": "20261228-19",
+      "changes": [
+        "Memórias locais da biblioteca, recados por ambiente e sala secreta de exploração.",
+        "Jardim com álbum de crescimento, fotografias ilustradas, gotas e visitas de borboletas.",
+        "Busca de trechos disponíveis, exportação do caderno e cartão personalizado de conclusão nos leitores.",
+        "Melhor preservação de marcações, notas e progresso ao usar duas abas; ajustes de cache."
+      ]
+    },
     {
       "version": "20261227-11",
       "changes": [
