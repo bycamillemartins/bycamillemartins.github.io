@@ -51,7 +51,7 @@
     {
       "name": "Recados literários",
       "short_name": "Recados",
-      "url": "/livros/#recados",
+      "url": "/livros/?avisos=manual",
       "icons": [
         {
           "src": "app-icon-refined-192.png",
