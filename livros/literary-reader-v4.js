@@ -112,6 +112,28 @@ function mount(root, opts){
  function plainSegment(el,text){if(slug==='por-que-ainda-arde'&&el.tagName==='P'&&!el.classList.contains('lit-front')){el.replaceChildren();ardeWords(el,text);return}const m=el.tagName==='H2'?text.match(/^([IVXLCDM]+)(\s*[.—–-]\s*)(.+)$/iu):null;if(!m){el.textContent=text;return}const num=document.createElement('span'),sep=document.createElement('span'),name=document.createElement('span');num.className='lit-chapter-roman';sep.className='lit-chapter-separator';name.className='lit-chapter-name';num.textContent=m[1];sep.textContent=m[2];name.textContent=m[3];el.replaceChildren(num,sep,name)}
  function addSegment(page,tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;const key=page.dataset.page+':'+page.children.length;el.dataset.segment=key;plainSegment(el,text);page.append(el);const seg={key,el,text,words:text.trim().split(/\s+/).filter(Boolean).length,page:Number(page.dataset.page),index:segs.length};segs.push(seg);byKey.set(key,seg);return el}
  function embroidery(page,n){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),id='voronova-thread-'+n;svg.setAttribute('class','lit-embroidery');svg.setAttribute('viewBox','550 150 310 580');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.innerHTML='<defs><filter id="'+id+'" filterUnits="userSpaceOnUse" x="550" y="150" width="310" height="580" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5 -5 0 0 -.32" result="thread"/><feFlood flood-color="#c26687" result="rose"/><feComposite in="rose" in2="thread" operator="in"/></filter></defs><image href="/livros/assets/voronova-wrap-rose.webp" width="1468" height="1020" filter="url(#'+id+')"/>';page.append(svg)}
+ /* Keep existing segment identities, including stored highlights and reading positions.
+    Layout-only treatment of the author-approved edition of Arde. */
+ const ardeEditorialQuotes={"6":"Há quem permaneça no incêndio esperando que o fogo lhe peça desculpas.","12":"Nem todo incêndio precisa ser compreendido antes de ser abandonado.","15":"A sua vida não precisa permanecer à espera de uma assinatura no fim de uma história que você já conhece.","18":"A familiaridade do calor não transforma uma chama em abrigo.","21":"Uma porta aberta não exige que você conheça toda a paisagem do lado de fora.","24":"Você pode guardar uma memória sem entregar a ela as chaves da sua casa.","27":"Sobreviver não é uma dívida que precisa ser paga com tristeza.","33":"Habitar a própria vida é permitir que ela seja mais do que uma reação ao passado.","36":"O fogo teve uma história. Você tem outra. E ela não termina aqui."};
+ const ardeBrokenQuestions={"12":["O que mudaria se você parasse de esperar","uma resposta?"],"15":["Quanto da sua vida ainda depende de um","pedido de desculpas?"],"18":["Você sente saudade ou sente falta de se","sentir em casa?"],"21":["Que limite você gostaria de poder","estabelecer?"]};
+ function finishArdePage(page,n){
+  const paras=[...page.querySelectorAll(':scope > p[data-segment]')];
+  const original=ardeEditorialQuotes[n];
+  if(original){const selected=paras.find(p=>p.textContent===original);if(selected)selected.classList.add('arde-editorial-quote')}
+  const pair=ardeBrokenQuestions[n];if(!pair)return;
+  const i=paras.findIndex((p,k)=>p.textContent===pair[0]&&paras[k+1]?.textContent===pair[1]);
+  if(i<0)return;
+  const a=paras[i],b=paras[i+1];if(a.nextElementSibling!==b)return;
+  const joined=document.createElement('p');joined.className='arde-joined-paragraph';
+  a.before(joined);
+  for(const [index,part] of [a,b].entries()){
+   const span=document.createElement('span');span.dataset.segment=part.dataset.segment;
+   span.append(...part.childNodes);
+   const record=byKey.get(span.dataset.segment);if(record)record.el=span;
+   if(index)joined.append(document.createTextNode(' '));
+   joined.append(span);part.remove();
+  }
+ }
  function addPage(row){let pg=document.createElement('section');const n=Number(row.page_number);pg.className='lit-page';pg.dataset.page=n;pg.id='lit-page-'+n;pg.setAttribute('aria-label','Página '+n);pageMap.set(n,pg);
   let lines=String(row.body||'').replace(/\r/g,'').split('\n');while(lines.length&&!lines[0].trim())lines.shift();while(lines.length&&!lines[lines.length-1].trim())lines.pop();
   if(slug==='linger'){
@@ -145,6 +167,7 @@ function mount(root, opts){
     if(/^\s{2,}\S/.test(line)&&para.length&&(!(slug==='voronova'&&(pg.classList.contains('lit-thanks-page')||pg.classList.contains('lit-author-page')))||/[.!?…]$/.test(para[para.length-1])))flush();if(lingerStory){if(!para.length)paraIndented=/^\s+\S/.test(line);else if(/^\s+\S/.test(line))paraBreaks.push(para.join(' ').length+1)}para.push(t);
    }flush();
   }
+  if(slug==='por-que-ainda-arde')finishArdePage(pg,n);
   const num=document.createElement('span');num.className='lit-num';num.textContent=n;pg.append(num);if(slug==='voronova'&&!pg.classList.contains('lit-author-page')&&(pg.classList.contains('lit-floral')||pg.classList.contains('lit-chapter-page')||(n>frontCount&&n%3===0&&pg.querySelector('p[data-segment]')))){pg.classList.add('vor-decorated');embroidery(pg,n);if(!pg.classList.contains('lit-floral')){const flower=pg.querySelector('.lit-embroidery');flower.classList.add('vor-inline-flower');pg.insertBefore(flower,num)}}return pg
  }
  const frag=document.createDocumentFragment();for(const row of rows){if(slug==='voronova'&&/Uma mulher percorre as ruas de uma cidade/i.test(String(row.body||'').replace(/\s+/g,' ')))continue;frag.append(addPage(row))}

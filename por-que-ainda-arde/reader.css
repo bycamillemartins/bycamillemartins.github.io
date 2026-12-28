@@ -162,3 +162,20 @@
 /* O leitor começa na folha de título; capa e contracapa ficam na apresentação. */
 .book-reading-arde .lit-reader .arde-excluded-page[hidden]{display:none!important}
 .book-reading-arde .lit-reader .lit-end a{color:var(--accent)}
+
+/* Editorial rhythm: text stays continuous, with a handful of original excerpts.
+   All reading-size and line-height preferences continue to apply. */
+.book-reading-arde .lit-reader .lit-page:not(.lit-title-page):not(.lit-front-page):not(.lit-contents):not(.lit-author-page) p[data-segment],
+.book-reading-arde .lit-reader .lit-page .arde-joined-paragraph{
+ font:inherit;white-space:normal;line-height:var(--reader-leading);text-align:left;hyphens:none;-webkit-hyphens:none;
+ word-spacing:normal;overflow-wrap:break-word;margin:0 0 .48em;text-indent:1.15em
+}
+.book-reading-arde .lit-reader .arde-joined-paragraph [data-segment]{display:inline;font:inherit;color:inherit;white-space:normal}
+.book-reading-arde .lit-reader .lit-chapter-page:not(.lit-author-page):not(#lit-page-38){padding-top:clamp(23px,5vw,38px)}
+.book-reading-arde .lit-reader .lit-chapter-page:not(.lit-author-page):not(#lit-page-38) h2{margin-bottom:1.05em}
+.book-reading-arde .lit-reader .lit-page:not(.lit-title-page):not(.lit-contents) p.arde-editorial-quote[data-segment]{
+ color:var(--accent);font-family:Georgia,'Times New Roman',serif;font-style:italic;
+ font-size:calc(var(--reader-size) * 1.09);line-height:1.48;text-indent:0;text-align:center;text-wrap:balance;
+ max-width:29em;margin:.85em auto .82em;padding:.15em .18em
+}
+.book-reading-arde .lit-reader .arde-editorial-quote mark[data-color=favorite]{color:inherit}
