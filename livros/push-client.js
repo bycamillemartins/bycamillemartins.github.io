@@ -1,22 +1,29 @@
 (() => {
 'use strict';
-const $=id=>document.getElementById(id),bell=$('openRelease'),dialog=$('releaseDialog'),more=$('pushMore'),options=$('pushOptions'),advanced=$('pushAdvanced'),support=$('pushSupport'),feedback=$('pushFeedback'),save=$('pushSave'),saveAdvanced=$('pushSaveAdvanced'),disable=$('pushDisable'),account=$('pushAccount'),news=$('pushNews'),days=$('pushDays'),fallback=$('pushFallback'),reminders=$('pushReminders'),daily=$('pushDaily'),intro=$('pushIntro'),test=$('pushTest'),receipt=$('pushReceipt');
-if(!bell||!dialog||!more||!saveAdvanced)return;
+const $=id=>document.getElementById(id),bell=$('openRelease'),title=$('bellTitle'),hint=$('bellHint'),dialog=$('releaseDialog'),support=$('pushSupport'),feedback=$('pushFeedback'),disable=$('pushDisable');
+if(!bell||!dialog||!title||!hint)return;
 const endpoint='https://qunugdtpztdeipipcqvo.supabase.co/functions/v1/library-web-push',apikey='sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J',TOKEN='camille-push-guest-device-v1';
-const BELL_STATE='camille-bell-on-v1';
-let registration,sub,user,authSession,loading=false,registered=false,guestMode=true,ownerProblem=false,storedDaily=false,storedFrequency=4;
+const STATE='camille-bell-on-v1';
+let registration,sub,user,authSession,guestMode=true,ownerProblem=false,active=false,busy=false,checking=null;
 const available=()=>window.isSecureContext&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
-const note=s=>feedback.textContent=s;
-function busy(v){loading=v;for(const b of [save,saveAdvanced,disable,test])b.disabled=v}
-function markBell(on,remember=true){bell.toggleAttribute('data-active',!!on);if(remember){try{if(on)localStorage.setItem(BELL_STATE,'1');else localStorage.removeItem(BELL_STATE)}catch{}}}
-function cachedBell(){try{return available()&&Notification.permission==='granted'&&localStorage.getItem(BELL_STATE)==='1'}catch{return false}}
-markBell(cachedBell(),false);
+function cached(){try{return available()&&Notification.permission==='granted'&&localStorage.getItem(STATE)==='1'}catch{return false}}
+function paint(on,remember=true){
+ active=!!on;bell.toggleAttribute('data-active',active);title.textContent=active?'Recados ativados':'Receber recados';hint.textContent=active?'Toque para silenciar':'Até 10 por dia, mesmo fora do site.';bell.setAttribute('aria-label',active?'Recados ativados. Toque para silenciar.':'Receber recados diários, até 10 por dia, mesmo fora do site.');
+ if(remember)try{if(active)localStorage.setItem(STATE,'1');else localStorage.removeItem(STATE)}catch{}
+}
+paint(cached(),false);
+function setBusy(on){busy=on;bell.disabled=on;disable.disabled=on;if(on)bell.setAttribute('aria-busy','true');else bell.removeAttribute('aria-busy')}
+function closePanel(){if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}bell.setAttribute('aria-expanded','false')}
+function showPanel(text,canDisable=false,detail=''){
+ support.textContent=text;feedback.textContent=detail;disable.hidden=!canDisable;
+ if(!dialog.open){try{if(typeof dialog.show==='function')dialog.show();else dialog.setAttribute('open','')}catch{dialog.setAttribute('open','')}}
+ bell.setAttribute('aria-expanded','true');
+}
 function guestToken(create=false){try{let x=localStorage.getItem(TOKEN);if(/^[a-f0-9]{64}$/.test(x||''))return x;if(!create)return null;x=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');localStorage.setItem(TOKEN,x);return x}catch{return null}}
 async function session(){try{if(authSession?.access_token&&Number(authSession.expires_at||0)>Date.now()/1000+30)return authSession;const c=await window.ReaderData.client();const {data,error}=await c.auth.getSession();authSession=error?null:data.session;return authSession}catch{return null}}
 async function resolveOwner(){
- user=null;
- const knownUser=window.ReaderData?.cachedUser?.();
- if(knownUser&&!(sub&&guestToken())){const s=await session();user=s?.user?.email_confirmed_at?s.user:null}
+ ownerProblem=false;user=null;const known=window.ReaderData?.cachedUser?.();
+ if(known&&!(sub&&guestToken())){const s=await session();user=s?.user?.email_confirmed_at?s.user:null}
  if(!sub&&user){try{localStorage.removeItem(TOKEN)}catch{}}
  guestMode=!user||!!(sub&&guestToken());
  if(sub&&guestMode&&!guestToken())ownerProblem=true;
@@ -29,82 +36,63 @@ async function api(action,payload={}){
  if(!r.ok){const err=Error(d.error==='login'?'Entre novamente na sua conta.':d.error==='device_owner'?'Este sininho pertence a outra sessão.':d.error==='limit'?'Muitas inscrições. Tente mais tarde.':'Não foi possível salvar os recados. Tente novamente.');err.code=d.error;throw err}return d
 }
 async function ready(){registration=await navigator.serviceWorker.getRegistration('/livros/');if(!registration)registration=await navigator.serviceWorker.register('/livros/sw.js',{scope:'/livros/'});if(!registration.active){registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Os avisos ainda estão sendo preparados. Tente novamente.')),12000))])}return registration}
-function update(remember=true){
- const supported=available(),permitted=supported&&Notification.permission!=='denied',active=registered&&storedDaily;
- intro.hidden=active;options.hidden=!permitted||ownerProblem||active;advanced.hidden=!permitted||ownerProblem;
- disable.hidden=!sub;account.hidden=!!user;reminders.hidden=guestMode;days.disabled=guestMode;
- fallback.hidden=registered;test.hidden=!registered||!supported||Notification.permission!=='granted';receipt.hidden=!registered;
- markBell(active,remember);
-}
-async function readReceipt(){
- receipt.textContent='';if(!registered)return;
- try{const cache=await caches.open('camille-push-diagnostics-v1'),hit=await cache.match('/livros/.push-receipt-v1');if(!hit){receipt.textContent='Ainda sem registro local de entrega.';return}const r=await hit.json(),date=new Date(r.at);if(!Number.isFinite(date.getTime()))return;const when=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(date);receipt.textContent=(r.state==='display-requested'?'Último recado recebido pelo navegador: ':r.state==='display-failed'?'Falha ao exibir: ':'Recado inválido: ')+when+'.'}catch{}
-}
-more.addEventListener('toggle',()=>{if(more.open&&registered)readReceipt()});
-test.addEventListener('click',async()=>{
- if(loading||!registered)return;busy(true);note('');
- try{if(Notification.permission!=='granted')throw Error('A permissão está bloqueada.');await ready();await registration.showNotification('Biblioteca Camille Martins',{body:'Teste do aparelho. Até a literatura precisa confirmar presença.',icon:'/livros/icon-192.png',tag:'camille-local-test',data:{url:'/livros/'}});note('Teste solicitado. Confira a barra de notificações.')}
- catch(err){note(err.message||'Não foi possível exibir o teste.')}finally{busy(false);if(more.open)readReceipt()}
-});
-function reset(){registered=false;user=null;authSession=null;sub=null;ownerProblem=false;storedDaily=false;storedFrequency=4;daily.checked=false;news.checked=false;days.value='0';note('');receipt.textContent='';support.textContent=''}
-async function refresh(){
- if(loading)return;reset();
- if(!available()){support.textContent='Este navegador não oferece avisos. Abra no Chrome ou, no iPhone, na biblioteca instalada.';update();return}
- if(Notification.permission==='default'){update();return}
- if(Notification.permission==='denied'){support.textContent='Avisos bloqueados nas configurações do navegador.';update();return}
- const cached=cachedBell();intro.hidden=cached;options.hidden=true;advanced.hidden=true;disable.hidden=true;test.hidden=true;receipt.hidden=true;support.textContent=cached?'Recados ativados.':'Verificando sininho…';busy(true);
- try{
-  registration=await navigator.serviceWorker.getRegistration('/livros/');sub=registration?await registration.pushManager.getSubscription():null;
-  if(!sub){support.textContent='';update();return}
-  await resolveOwner();
-  if(ownerProblem){support.textContent='Este sininho pertence a outra sessão. Você pode silenciá-lo neste aparelho.';update(false);return}
-  const d=await api('status',{endpoint:sub.endpoint});registered=d.enabled;storedDaily=d.daily===true;storedFrequency=d.frequency===10?10:4;daily.checked=storedDaily;news.checked=!!d.news;days.value=String(d.days||0);
-  support.textContent=registered?(storedDaily?'Recados ativados.':'Avisos ativados.'):'';
-  update();if(more.open&&registered)readReceipt();
- }catch(err){if(err.code==='device_owner')ownerProblem=true;support.textContent=err.message||'Não foi possível verificar o sininho.';disable.hidden=!sub;advanced.hidden=true;options.hidden=true;intro.hidden=cached;markBell(cached,false)}
- finally{busy(false)}
-}
 function keyBytes(key){const a=atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.length%4)%4));return Uint8Array.from(a,c=>c.charCodeAt(0))}
-async function unsubscribe(){
- if(!sub){registration=await navigator.serviceWorker.getRegistration('/livros/');sub=registration?await registration.pushManager.getSubscription():null}
- if(!sub){reset();update();return}
- let serverError=false;try{if(!ownerProblem)await api('disable',{endpoint:sub.endpoint});else serverError=true}catch{serverError=true}
- const ok=await sub.unsubscribe();if(!ok&&serverError)throw Error('Não foi possível silenciar. Bloqueie a permissão no navegador.');
- reset();try{localStorage.removeItem(TOKEN)}catch{}guestMode=!user;update();support.textContent='Sininho silenciado.';if(serverError)note('Avisos desativados neste aparelho.');
+async function status(){
+ registration=await navigator.serviceWorker.getRegistration('/livros/');sub=registration?await registration.pushManager.getSubscription():null;
+ if(!sub){ownerProblem=false;return null}
+ await resolveOwner();
+ if(ownerProblem)throw Error('Este sininho pertence a outra sessão.');
+ try{return await api('status',{endpoint:sub.endpoint})}catch(err){if(err.code==='device_owner')ownerProblem=true;throw err}
 }
-async function savePrefs(manage=false){
- if(loading||ownerProblem||!available())return;busy(true);note('');let created=false;
+function verifyInBackground(){
+ if(busy||checking||!available()||Notification.permission!=='granted')return;
+ checking=(async()=>{try{const d=await status();paint(d?.enabled===true&&d?.daily===true)}catch{/* Keep the last confirmed state during a transient network error. */}})().finally(()=>{checking=null});
+}
+function stopLocalFallback(){try{localStorage.setItem('camille-release-notice-v1',JSON.stringify({enabled:false,seen:[]}))}catch{}}
+async function activate(){
+ if(busy)return;closePanel();setBusy(true);title.textContent='Ativando…';let created=false;
  try{
-  // Request browser permission immediately in response to the reader's click.
-  const nextDaily=manage?daily.checked:true,nextNews=news.checked,nextDays=Number(days.value)||0;
-  if(!nextDaily&&!nextNews&&!nextDays){await unsubscribe();return}
-  if(Notification.permission==='default'){const permission=await Notification.requestPermission();if(permission!=='granted'){note('Tudo bem. O sininho fica em silêncio.');return}}
-  if(Notification.permission!=='granted')throw Error('Permissão bloqueada no navegador.');
-  await ready();sub=await registration.pushManager.getSubscription();await resolveOwner();if(ownerProblem)throw Error('Este sininho pertence a outra sessão. Silencie e tente novamente.');
+  if(!available()){showPanel('Avisos indisponíveis neste navegador.',false,'Abra no Chrome ou na biblioteca instalada no iPhone.');return}
+  // Permission is requested directly by the reader's explicit click, not by visits or page loads.
+  if(Notification.permission==='default'){const permission=await Notification.requestPermission();if(permission!=='granted'){showPanel('Sininho desativado.',false,'Você pode permitir os recados quando quiser.');return}}
+  if(Notification.permission!=='granted'){showPanel('Notificações bloqueadas.',false,'Permita os avisos nas configurações do navegador.');return}
+  if(checking)await checking;
+  // Preserve previous authorizations. An existing daily subscription is never duplicated or silently increased.
+  const d=await status();
+  if(d?.enabled&&d?.daily){paint(true);return}
+  await ready();sub=await registration.pushManager.getSubscription();await resolveOwner();if(ownerProblem)throw Error('Este sininho pertence a outra sessão.');
   if(guestMode&&!guestToken(true))throw Error('Não foi possível guardar as preferências neste aparelho.');
   if(!sub){const k=await api('key');sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(k.publicKey)});created=true}
-  const frequency=manage&&storedDaily?storedFrequency:10,j=sub.toJSON();
-  await api('subscribe',{endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,news:nextNews,days:guestMode?0:nextDays,daily:nextDaily,...(nextDaily?{frequency}:{})});
-  registered=true;storedDaily=nextDaily;storedFrequency=frequency;daily.checked=nextDaily;try{localStorage.setItem('camille-release-notice-v1',JSON.stringify({enabled:false,seen:[]}))}catch{}
-  support.textContent=storedDaily?'Recados ativados.':'Avisos ativados.';update();if(!manage)more.open=false;
- }catch(err){if(created&&sub){try{await sub.unsubscribe()}catch{}sub=null;registered=false}note(err.message||'Não foi possível ativar o sininho.');update(false)}
- finally{busy(false)}
+  const j=sub.toJSON();await api('subscribe',{endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,news:d?.news===true,days:0,daily:true,frequency:10});
+  stopLocalFallback();paint(true);
+ }catch(err){if(created&&sub){try{await sub.unsubscribe()}catch{}sub=null}if(err.code==='device_owner')ownerProblem=true;showPanel(err.message||'Não foi possível ativar os recados.',ownerProblem&&!!sub)}
+ finally{setBusy(false);paint(active,false)}
 }
-save.addEventListener('click',()=>savePrefs(false));saveAdvanced.addEventListener('click',()=>savePrefs(true));
-disable.addEventListener('click',async()=>{if(loading)return;busy(true);note('');try{await unsubscribe()}catch(err){note(err.message)}finally{busy(false)}});
-function closePanel(){if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}bell.setAttribute('aria-expanded','false');more.open=false}
-function openPanel(){if(dialog.open)return;try{if(typeof dialog.show==='function')dialog.show();else dialog.setAttribute('open','')}catch{dialog.setAttribute('open','')}bell.setAttribute('aria-expanded','true');dialog.dispatchEvent(new Event('push-open'));refresh()}
-bell.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(dialog.open)closePanel();else openPanel()},true);
+async function silence(){
+ if(busy)return;setBusy(true);feedback.textContent='';
+ try{
+  if(checking)await checking;
+  if(!sub){try{await status()}catch{/* Local unsubscribe remains available for a subscription from another session. */}}
+  let serverError=false;if(sub){
+   try{if(!ownerProblem)await api('disable',{endpoint:sub.endpoint});else serverError=true}catch{serverError=true}
+   const ok=await sub.unsubscribe();if(!ok&&serverError)throw Error('Não foi possível silenciar. Verifique a permissão no navegador.');
+  }
+  sub=null;ownerProblem=false;try{localStorage.removeItem(TOKEN)}catch{}stopLocalFallback();paint(false);closePanel();
+ }catch(err){feedback.textContent=err.message||'Tente novamente.'}finally{setBusy(false)}
+}
+bell.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(busy)return;if(dialog.open){closePanel();return}if(active){showPanel('Recados ativados.',true);return}activate()},true);
+disable.addEventListener('click',silence);
 $('closeRelease').addEventListener('click',()=>{closePanel();bell.focus({preventScroll:true})});
-dialog.addEventListener('close',()=>{bell.setAttribute('aria-expanded','false');more.open=false});
+dialog.addEventListener('close',()=>bell.setAttribute('aria-expanded','false'));
 document.addEventListener('pointerdown',e=>{if(dialog.open&&!dialog.contains(e.target)&&!bell.contains(e.target))closePanel()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open){closePanel();bell.focus({preventScroll:true})}});
 window.addEventListener('pagehide',closePanel);
 window.addEventListener('pageshow',e=>{if(e.persisted)closePanel()});
-// Only an intentionally followed link may open the bell. A refresh never prompts again.
+// Verify the existing subscription after initial rendering, without requesting permission or subscribing.
+const later=()=>{if(available()&&Notification.permission==='granted'){if('requestIdleCallback'in window)window.requestIdleCallback(verifyInBackground,{timeout:1800});else setTimeout(verifyInBackground,500)}};
+if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
 const u=new URL(location.href),navType=performance.getEntriesByType?.('navigation')?.[0]?.type||'navigate',intent=window.__camillePushLinkIntent||u.searchParams.get('avisos')||'';
 delete window.__camillePushLinkIntent;
 if(u.searchParams.has('avisos')){u.searchParams.delete('avisos');try{history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch{}}
-if(navType==='navigate'&&intent==='manual'){const show=()=>{bell.scrollIntoView({block:'center',behavior:'instant'});openPanel()};if(document.readyState==='complete')requestAnimationFrame(show);else window.addEventListener('load',show,{once:true})}
-// No server request, permission prompt or dialog runs on ordinary startup.
+if(navType==='navigate'&&intent==='manual'){const show=()=>bell.scrollIntoView({block:'center',behavior:'instant'});if(document.readyState==='complete')requestAnimationFrame(show);else window.addEventListener('load',show,{once:true})}
 })();
