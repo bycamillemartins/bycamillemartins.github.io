@@ -60,12 +60,20 @@ $('openRelease').addEventListener('click',()=>{if(dialog.open&&dialog.hasAttribu
 $('openRelease').addEventListener('click',()=>{rememberInvite();refresh()});
 $('topPushInvite')?.addEventListener('click',()=>$('openRelease').click());
 dialog.addEventListener('close',()=>{rememberInvite();dialog.removeAttribute('data-auto-invite')});
-const inviteUrl=new URL(location.href),viaLink=inviteUrl.searchParams.get('avisos')==='1';
-if(viaLink){
- inviteUrl.searchParams.delete('avisos');try{history.replaceState(history.state,'',inviteUrl.pathname+inviteUrl.search+inviteUrl.hash)}catch{}
- rememberInvite();const navType=performance.getEntriesByType('navigation')[0]?.type;if(navType!=='reload')requestAnimationFrame(()=>$('openRelease').click());
+const inviteUrl=new URL(location.href),navType=performance.getEntriesByType?.('navigation')?.[0]?.type||'navigate';
+const linkIntent=window.__camillePushLinkIntent||inviteUrl.searchParams.get('avisos')||'';
+delete window.__camillePushLinkIntent;
+if(inviteUrl.searchParams.has('avisos')){
+ inviteUrl.searchParams.delete('avisos');
+ try{history.replaceState(history.state,'',inviteUrl.pathname+inviteUrl.search+inviteUrl.hash)}catch{}
 }
-else if(daily)setTimeout(()=>{
+// A restored or refreshed page is never a new invitation.
+function hideOnExit(){if(dialog.open){rememberInvite();dialog.close()}}
+window.addEventListener('pagehide',hideOnExit);
+window.addEventListener('pageshow',e=>{if(e.persisted)hideOnExit()});
+if(navType==='reload'||navType==='back_forward'){rememberInvite()}
+else if(linkIntent==='manual'){rememberInvite();requestAnimationFrame(()=>$('openRelease').click())}
+else if(daily&&!alreadyInvited())setTimeout(()=>{
  if(!available()||Notification.permission!=='default'||!navigator.onLine||document.visibilityState!=='visible'||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return;
  if(alreadyInvited())return;rememberInvite();
  if(typeof dialog.show==='function'){const previous=document.activeElement;dialog.setAttribute('data-auto-invite','');dialog.show();if(previous instanceof HTMLElement&&previous!==document.body)previous.focus({preventScroll:true});refresh()}
