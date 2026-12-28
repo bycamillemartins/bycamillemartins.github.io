@@ -1,0 +1,49 @@
+/* Installed app only. Existing literary themes and web layout remain unchanged. */
+html:not([data-camille-app]) #camilleAppSplash{display:none!important}
+html[data-camille-app]{--app-safe-bottom:env(safe-area-inset-bottom,0px);--app-dock-height:calc(70px + var(--app-safe-bottom));--app-paper:var(--paper,var(--bg,#f4efe5));--app-ink:var(--ink,var(--fg,#44382e));--app-line:var(--line,#c8b9a7)}
+html[data-camille-app][data-theme=dark]{--app-paper:var(--paper,var(--bg,#241f1b));--app-ink:var(--ink,var(--fg,#f0e3d3));--app-line:var(--line,#57483b)}
+#camilleAppSplash{display:none}
+html[data-camille-app][data-app-splash] #camilleAppSplash{display:grid;position:fixed;inset:0;z-index:1800;place-content:center;justify-items:center;gap:14px;background:var(--app-paper);color:var(--app-ink);pointer-events:none;text-align:center;padding:24px;animation:camilleSplashOut .38s ease .38s both}
+#camilleAppSplash img{width:96px;height:96px;object-fit:contain;border-radius:22px}
+#camilleAppSplash p{font:italic 15px/1.5 Georgia,serif;margin:0}
+@keyframes camilleSplashOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+html[data-camille-app][data-app-dock] body{padding-bottom:calc(var(--app-dock-height) + 20px)!important}
+#camilleAppDock{position:fixed;bottom:0;left:0;right:0;z-index:1003;box-sizing:border-box;padding:5px 10px calc(5px + var(--app-safe-bottom));min-height:var(--app-dock-height);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--app-paper);color:var(--app-ink);border-top:1px solid var(--app-line);box-shadow:0 -3px 12px #0001;font:500 12px/1.2 system-ui,sans-serif;isolation:isolate}
+#camilleAppDock a,#camilleAppDock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;min-height:46px;min-width:0;text-align:center;color:inherit;font:inherit;text-decoration:none;border:0;border-radius:8px;background:transparent;cursor:pointer;transition:transform .12s ease,background .12s ease}
+#camilleAppDock svg{width:22px;height:22px;flex:none}
+#camilleAppDock [aria-current=page]{font-weight:700;background:color-mix(in srgb,var(--app-ink) 9%,transparent)}
+#camilleAppDock a:active,#camilleAppDock button:active,.camille-app-action:active{transform:scale(.97)}
+#camilleAppDock :focus-visible,.camille-app-action:focus-visible,#camilleAppPrefs :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-camille-app][data-app-dock] body #camilleQuickTools{bottom:calc(var(--app-dock-height) + 10px)!important}
+html[data-camille-app][data-app-dock] body #ambientRainControl{bottom:calc(var(--app-dock-height) + 60px)!important}
+html[data-camille-app][data-app-dock] #camilleQuickTools button[aria-label="Meu jardim"]{display:none!important}
+html[data-camille-app][data-app-dock] #libraryUpdate{bottom:calc(var(--app-dock-height) + 62px)!important}
+.camille-app-tools{display:flex;justify-content:flex-end;align-items:center;gap:10px;max-width:900px;margin:10px auto;padding:0 16px;box-sizing:border-box;color:var(--app-ink);font:500 13px/1.4 system-ui,sans-serif}
+.camille-app-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;box-sizing:border-box;border:1px solid var(--app-line);border-radius:8px;background:var(--app-paper);color:var(--app-ink);text-decoration:none;font:500 13px/1.3 system-ui,sans-serif;cursor:pointer;transition:transform .12s ease}
+.camille-app-action svg{width:17px;height:17px;flex:none}
+#camilleAppPrefs{box-sizing:border-box;max-width:min(420px,calc(100vw - 28px));width:100%;max-height:calc(100dvh - 35px);overflow:auto;border:1px solid var(--app-line);border-radius:12px;background:var(--app-paper);color:var(--app-ink);padding:20px;font:14px/1.5 system-ui,sans-serif}
+#camilleAppPrefs::backdrop{background:#0007}
+#camilleAppPrefs h2{font:600 20px/1.3 Georgia,serif;margin:0 0 12px}
+#camilleAppPrefs .app-pref-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--app-line);padding:12px 0;flex-wrap:wrap}
+#camilleAppPrefs .app-pref-row p{margin:0;flex:1;min-width:100px}
+#camilleAppPrefs small{display:block;font-size:12px;opacity:.85}
+#camilleAppPrefs .app-pref-close{width:100%;margin-top:6px}
+#camilleAppOffline{max-width:900px;margin:12px auto;padding:0 16px;box-sizing:border-box;font:14px/1.5 system-ui,sans-serif;color:var(--app-ink)}
+#camilleAppOffline details{border:1px solid var(--app-line);border-radius:10px;padding:12px 14px;background:var(--app-paper)}
+#camilleAppOffline summary{cursor:pointer;font-weight:650;min-height:30px}
+#camilleAppOffline p{margin:8px 0}
+#camilleAppOffline .app-offline-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid var(--app-line)}
+#camilleAppOffline .app-offline-row span{flex:1;min-width:100px}
+#camilleAppOffline .app-offline-row small{display:block;opacity:.8}
+#camilleAppOffline .camille-app-action{white-space:normal}
+#camilleAppConnection{margin:0 auto 8px;max-width:900px;padding:8px 16px;font:13px/1.5 system-ui,sans-serif;color:var(--app-ink);background:var(--app-paper);box-sizing:border-box}
+#camilleAppConnection[hidden]{display:none}
+.camille-app-return{display:inline-flex;align-items:center;gap:4px;font:500 12px/1.3 system-ui,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:3px 5px}
+@media(prefers-reduced-motion:reduce){#camilleAppSplash{display:none!important}#camilleAppDock a,#camilleAppDock button,.camille-app-action{transition:none!important;transform:none!important}}
+
+html[data-camille-app][data-app-secondary]:not(.camille-rain) #camilleQuickTools{display:none!important}
+html[data-camille-app] #releaseDialog.camille-local-push{box-sizing:border-box;width:min(390px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--app-line);border-radius:12px;padding:20px;background:var(--app-paper);color:var(--app-ink);font:14px/1.5 system-ui,sans-serif}
+#releaseDialog.camille-local-push::backdrop{background:#0007}
+#releaseDialog.camille-local-push button:not([hidden]){display:block;min-height:44px;padding:8px 12px;margin:8px 0;border:1px solid var(--app-line);border-radius:8px;background:var(--app-paper);color:var(--app-ink);cursor:pointer;font:inherit;width:100%}
+#releaseDialog.camille-local-push #closeRelease{width:44px;margin:0 0 10px auto}
+#releaseDialog.camille-local-push [hidden],#releaseDialog.camille-local-push p:empty{display:none!important}

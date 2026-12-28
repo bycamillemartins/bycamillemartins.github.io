@@ -1,11 +1,18 @@
 {
-  "version": "20261228-21",
+  "version": "20261228-22",
   "changes": [
-    "Aplicativo instalado com navegação inferior, abertura com a assinatura original e preferências reunidas.",
-    "Acesso às leituras gratuitas já salvas no dispositivo e aviso de conexão offline.",
-    "Correção do aviso de atualização repetitivo e carregamento local dos novos recursos do aplicativo."
+    "Preferências abrem na página atual do aplicativo, inclusive na página da autora e no perfil.",
+    "Livros abrem dentro da área do aplicativo, sem trocar os endereços públicos."
   ],
   "history": [
+    {
+      "version": "20261228-21",
+      "changes": [
+        "Aplicativo instalado com navegação inferior, abertura com a assinatura original e preferências reunidas.",
+        "Acesso às leituras gratuitas já salvas no dispositivo e aviso de conexão offline.",
+        "Correção do aviso de atualização repetitivo e carregamento local dos novos recursos do aplicativo."
+      ]
+    },
     {
       "version": "20261228-20",
       "changes": [

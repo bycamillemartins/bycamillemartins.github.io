@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Leitura · Biblioteca Camille Martins</title><link rel="manifest" href="/livros/manifest.webmanifest"><style>
+:root{color-scheme:light;--paper:#f4efe5;--ink:#43362b;--line:#c8b9a7}html[data-theme=dark]{color-scheme:dark;--paper:#241f1b;--ink:#f0e3d3;--line:#5d4f41}html,body{margin:0;padding:0;height:100%;overflow:hidden}body{display:flex;flex-direction:column;height:100dvh;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif}header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:12px;padding:max(4px,env(safe-area-inset-top)) 12px 4px;border-bottom:1px solid var(--line);box-sizing:border-box}header a{color:inherit;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;font-weight:600}header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}main{flex:1 1 auto;min-height:0;position:relative}iframe{display:block;border:0;width:100%;height:100%;background:var(--paper)}#state{position:absolute;z-index:1;left:0;right:0;top:0;margin:12px;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;pointer-events:none}#state[hidden],iframe[hidden]{display:none}body{padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('camille-library-theme-v2')==='dark'?'dark':'light'}catch{}</script></head><body><header><a href="/livros/">‹ Biblioteca</a><span id="bookTitle"></span></header><main><p id="state" role="status">Abrindo o livro…</p><iframe id="book" title="Página do livro" hidden></iframe><noscript>Ative JavaScript para abrir a leitura. <a href="/livros/">Biblioteca</a></noscript></main><script>
+(()=>{'use strict';
+const root=location.origin,allowed=new Map([['/criatura/','Criatura'],['/criatura/index.html','Criatura'],['/criatura/ler.html','Criatura'],['/linger/','Linger'],['/linger/index.html','Linger'],['/voronova/','Voronova'],['/voronova/index.html','Voronova'],['/por-que-ainda-arde/','Por que ainda arde?'],['/por-que-ainda-arde/index.html','Por que ainda arde?'],['/por-que-ainda-arde/ler.html','Por que ainda arde?']]);
+const installed=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches||navigator.standalone===true;
+const state=document.getElementById('state'),frame=document.getElementById('book'),title=document.getElementById('bookTitle');let u;
+function valid(value){try{const x=new URL(value,root);return x.origin===root&&allowed.has(x.pathname)?x:null}catch{return null}}
+u=valid(new URLSearchParams(location.search).get('obra')||'');if(!u){state.textContent='Livro não encontrado. Volte à biblioteca.';return}
+if(!installed){location.replace(u.href);return}
+function setTitle(x){title.textContent=allowed.get(x.pathname);frame.title='Página de '+title.textContent;document.title=title.textContent+' · Biblioteca Camille Martins'}
+function localPage(x){return x.origin===root&&x.pathname.startsWith('/livros/')}
+setTitle(u);
+if(!navigator.onLine){state.textContent='A internet foi embora. Volte à estante para abrir uma leitura salva.';return}
+frame.addEventListener('load',()=>{let current,doc;try{current=new URL(frame.contentWindow.location.href);doc=frame.contentDocument}catch{state.textContent='Esta página abriu fora da biblioteca. Volte e tente novamente.';state.hidden=false;frame.hidden=true;return}
+ if(current.href==='about:blank')return;
+ if(!valid(current.href)){if(localPage(current)){location.replace(current.href);return}state.textContent='Esta página fica fora do aplicativo. Volte à biblioteca.';state.hidden=false;frame.hidden=true;return}
+ setTitle(current);state.hidden=true;frame.hidden=false;
+ doc?.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;let dest;try{dest=new URL(a.href,current.href)}catch{return}if(localPage(dest)){e.preventDefault();location.assign(dest.href)}else if(dest.origin!==root&&/^https?:$/.test(dest.protocol)){e.preventDefault();window.open(dest.href,'_blank','noopener,noreferrer')}},false);
+});
+frame.hidden=false;frame.src=u.href;
+})();
+</script></body></html>
