@@ -288,7 +288,7 @@ function mount(root, opts){
  function showTime(){q('.lit-active-time').textContent=Math.floor(book.activeMs/60000)+' min de leitura';q('.lit-saved-count').textContent=book.marks.length+' '+(book.marks.length===1?'trecho salvo':'trechos salvos')}
  setInterval(()=>{const now=Date.now();if(document.visibilityState==='visible'&&now-lastActivity<90000){book.activeMs+=Math.min(15000,Math.max(0,now-lastTick));showTime();saveJSON(store,'notebook',book)}lastTick=now},15000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushChapterNote();saveJSON(store,'notebook',book)}});
- refreshBookmark();paint();updatePosition(false);showTime();if(oldPos&&Number.isInteger(oldPos.page)&&(oldPos.page>1||oldPos.fraction>.05)){act('resume').hidden=false;if(new URLSearchParams(location.search).get('start')!=='1'){const saved={...oldPos};requestAnimationFrame(()=>{jump(saved);if(slug==='voronova'&&document.fonts)document.fonts.ready.then(()=>jump(saved))})}}
+ refreshBookmark();paint();updatePosition(false);showTime();if(oldPos&&Number.isInteger(oldPos.page)&&(oldPos.page>1||oldPos.fraction>.05)){act('resume').hidden=false;if(!opts.startAtCover&&new URLSearchParams(location.search).get('start')!=='1'){const saved={...oldPos};requestAnimationFrame(()=>{jump(saved);if(slug==='voronova'&&document.fonts)document.fonts.ready.then(()=>jump(saved))})}}
  return {jump,updatePosition};
 }
 window.LiteraryReader={mount};
