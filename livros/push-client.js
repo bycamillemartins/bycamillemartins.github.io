@@ -59,12 +59,12 @@ async function activate(){
   if(checking)await checking;
   // Preserve previous authorizations. An existing daily subscription is never duplicated or silently increased.
   const d=await status();
-  if(d?.enabled&&d?.daily){paint(true);return}
+  if(d?.enabled&&d?.daily){paint(true);document.dispatchEvent(new CustomEvent('library-recados-action',{detail:{kind:'already'}}));return}
   await ready();sub=await registration.pushManager.getSubscription();await resolveOwner();if(ownerProblem)throw Error('Este sininho pertence a outra sessão.');
   if(guestMode&&!guestToken(true))throw Error('Não foi possível guardar as preferências neste aparelho.');
   if(!sub){const k=await api('key');sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(k.publicKey)});created=true}
   const j=sub.toJSON();await api('subscribe',{endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,news:d?.news===true,days:0,daily:true,frequency:10});
-  stopLocalFallback();paint(true);
+  stopLocalFallback();paint(true);document.dispatchEvent(new CustomEvent('library-recados-action',{detail:{kind:'on'}}));
  }catch(err){if(created&&sub){try{await sub.unsubscribe()}catch{}sub=null}if(err.code==='device_owner')ownerProblem=true;showPanel(err.message||'Não foi possível ativar os recados.',ownerProblem&&!!sub)}
  finally{setBusy(false);paint(active,false)}
 }
@@ -77,7 +77,7 @@ async function silence(){
    try{if(!ownerProblem)await api('disable',{endpoint:sub.endpoint});else serverError=true}catch{serverError=true}
    const ok=await sub.unsubscribe();if(!ok&&serverError)throw Error('Não foi possível silenciar. Verifique a permissão no navegador.');
   }
-  sub=null;ownerProblem=false;try{localStorage.removeItem(TOKEN)}catch{}stopLocalFallback();paint(false);closePanel();
+  sub=null;ownerProblem=false;try{localStorage.removeItem(TOKEN)}catch{}stopLocalFallback();paint(false);closePanel();document.dispatchEvent(new CustomEvent('library-recados-action',{detail:{kind:'off'}}));
  }catch(err){feedback.textContent=err.message||'Tente novamente.'}finally{setBusy(false)}
 }
 bell.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(busy)return;if(dialog.open){closePanel();return}if(active){showPanel('Recados ativados.',true);return}activate()},true);
