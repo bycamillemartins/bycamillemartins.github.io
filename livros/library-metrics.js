@@ -1,6 +1,7 @@
 /* First-party, opt-in aggregate metrics. No account IDs, notes, or passage text. */
 (() => {
 'use strict';
+if(location.pathname==='/criatura/ler.html'&&new URLSearchParams(location.search).get('preview')==='1')return;
 const KEY='camille-library-metrics-consent-v1',ENDPOINT='https://qunugdtpztdeipipcqvo.supabase.co/functions/v1/library-insights',APIKEY='sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J';
 const path=location.pathname,slugs=['criatura','linger','voronova','por-que-ainda-arde'];
 const book=slugs.find(b=>path.startsWith('/'+b+'/'))||'biblioteca';

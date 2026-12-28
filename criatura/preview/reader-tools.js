@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),body=document.body,store={
- get(k,fallback){try{const v=localStorage.getItem('criatura-'+k);return v===null?fallback:JSON.parse(v)}catch{return fallback}},
- set(k,v){try{localStorage.setItem('criatura-'+k,JSON.stringify(v))}catch{}}
+ get(k,fallback){try{const v=window.ReaderData.getItem('preview-criatura-'+k);return v===null?fallback:JSON.parse(v)}catch{return fallback}},
+ set(k,v){try{window.ReaderData.setItem('preview-criatura-'+k,JSON.stringify(v))}catch{}}
 };
 const controls=$('.reader-bar .controls');if(!controls)return;
 const actions=document.createElement('div');actions.className='reader-tools-actions';actions.setAttribute('aria-label','Ferramentas de leitura');

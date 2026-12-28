@@ -1,6 +1,7 @@
 /* Reader data stays local for guests. Signed-in profiles are isolated by user ID. */
 (() => {
 'use strict';
+if(location.pathname==='/criatura/ler.html'&&new URLSearchParams(location.search).get('preview')==='1'){const memory=new Map();window.ReaderData={getItem:k=>memory.has(k)?memory.get(k):null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};return;}
 const AUTH='camille-auth-session-v1', URL='https://qunugdtpztdeipipcqvo.supabase.co', KEY='sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J';
 const KEYS=new Set(['livros-camille-favoritos','livros-liked-v1','livros-history-v1','livros-reading-state-v1','livros-journal-v1','livros-personal-goal-v1','livros-fragments-v1','criatura-highlights-v1','criatura-private-notes-v1','criatura-bookmark','criatura-mobile-chapter','criatura-mobile-fraction','criatura-chapter','criatura-page','criatura-page-count','criatura-exact-position-v1','criatura-active-reading-ms-v1','criatura-reading-stop','criatura-reading-percent-v1','voronova-position-v1','voronova-notebook-v1','linger-position-v1','linger-notebook-v1','por-que-ainda-arde-position-v1','por-que-ainda-arde-notebook-v1','por-que-ainda-arde-settings-v1']);
 const raw=localStorage;
@@ -13,7 +14,7 @@ function client(){return clientPromise||(clientPromise=import('https://cdn.jsdel
 function checkKey(k){return KEYS.has(String(k))}
 function mark(id,k){raw.setItem(dirtyKey(id,k),Date.now()+':'+Math.random());if(id===pageUser&&enabled(id))schedule()}
 function read(id,k){return raw.getItem(id&&checkKey(k)?dataKey(id,k):k)}
-function write(id,k,v){k=String(k);v=String(v);if(!id||!checkKey(k)){raw.setItem(k,v);return}if(raw.getItem(dataKey(id,k))!==v){raw.setItem(dataKey(id,k),v);mark(id,k)}}
+function write(id,k,v){k=String(k);v=String(v);if(!id||!checkKey(k)){if(raw.getItem(k)!==v)raw.setItem(k,v);return}if(raw.getItem(dataKey(id,k))!==v){raw.setItem(dataKey(id,k),v);mark(id,k)}}
 function remove(id,k){k=String(k);if(!id||!checkKey(k)){raw.removeItem(k);return}raw.removeItem(dataKey(id,k));mark(id,k)}
 async function verify(id){const c=await client();const {data,error}=await c.auth.getSession();if(error||data.session?.user?.id!==id)throw Error('Entre novamente na sua conta.');return c}
 async function push(id){if(!enabled(id))return;const pending=[...KEYS].map(k=>({k,rev:raw.getItem(dirtyKey(id,k))})).filter(x=>x.rev!==null);if(!pending.length)return;const c=await verify(id);const rows=pending.map(({k})=>({user_id:id,item_key:k,item_value:raw.getItem(dataKey(id,k)),updated_at:new Date().toISOString()}));const {error}=await c.from('reader_data').upsert(rows,{onConflict:'user_id,item_key'});if(error)throw error;for(const {k,rev} of pending)if(raw.getItem(dirtyKey(id,k))===rev)raw.removeItem(dirtyKey(id,k))}

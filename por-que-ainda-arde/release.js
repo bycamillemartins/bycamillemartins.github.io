@@ -18,22 +18,24 @@
     return query("select=page_number,body,summary&order=page_number.asc&limit=40");
   }
   function watch(callback) {
-    let finished = false, running = false, timer;
+    let finished = false, running = false, timer, failures=0;
     async function check() {
       if (finished || running) return;
       clearTimeout(timer);
       running = true;
-      try { const released = await available(); callback(released, null); finished = released; }
-      catch (error) { callback(false, error); }
+      try { const released = await available(); failures=0; callback(released, null); finished = released; }
+      catch (error) { failures++; callback(false, error); }
       finally {
         running = false;
-        if (!finished) timer = setTimeout(check, Math.max(1000, Math.min(30000, RELEASE - Date.now())));
+        if (finished){window.removeEventListener('online',check);document.removeEventListener('visibilitychange',onVisibility)}
+        else if (!document.hidden && navigator.onLine!==false) timer=setTimeout(check, failures ? Math.min(300000,30000*2**Math.min(failures-1,4)) : RELEASE>Date.now()?Math.max(5000,Math.min(30000,RELEASE-Date.now())):30000);
       }
     }
     check();
     window.addEventListener("online", check);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
-    return () => { finished = true; clearTimeout(timer); };
+    const onVisibility=()=>{if(document.hidden)clearTimeout(timer);else check()};
+    document.addEventListener("visibilitychange",onVisibility);
+    return () => { finished = true; clearTimeout(timer); window.removeEventListener("online",check); document.removeEventListener("visibilitychange",onVisibility); };
   }
   window.ArdeRelease = { RELEASE, available, pages, watch };
 })();

@@ -6,9 +6,9 @@ const body=document.body,header=document.querySelector('.reader-bar'),main=docum
 const sections=[...main.querySelectorAll('.reading-chapter')],byId=new Map(sections.map(s=>[Number(s.id.slice(4)),s]));
 const get=k=>{try{return (window.ReaderData||localStorage).getItem(k)}catch{return null}},put=(k,v)=>{try{(window.ReaderData||localStorage).setItem(k,v);return true}catch{return false}};
 const gate=16,isAppendix=i=>i>=17&&byId.has(i);
-let spoilers=false;try{spoilers=sessionStorage.getItem('criatura-appendix-consent')==='yes'}catch{}
+const spoilerKey=new URLSearchParams(location.search).get('preview')==='1'?'criatura-preview-appendix-consent':'criatura-appendix-consent';let spoilers=false;try{spoilers=sessionStorage.getItem(spoilerKey)==='yes'}catch{}
 const query=new URLSearchParams(location.search),restart=query.has('start'),position=window.CriaturaPosition;const shared=query.get('trecho')?.match(/^(\d+-\d+):(\d+):(\d+)$/);const sharedMark=shared?position?.anchor(shared[1],Number(shared[2]),Number(shared[3])):null;
-if(restart){spoilers=false;try{sessionStorage.removeItem('criatura-appendix-consent')}catch{}}
+if(restart){spoilers=false;try{sessionStorage.removeItem(spoilerKey)}catch{}}
 function allow(i){return byId.has(i)&&(!isAppendix(i)||spoilers)}
 function safe(i){return allow(i)?i:isAppendix(i)?gate:0}
 function updateSections(){for(const [i,s] of byId)s.hidden=!allow(i)}
@@ -128,7 +128,7 @@ resume.onclick=()=>{if(!bookmark)return;if(toc.open)toc.close();const id=safe(bo
 window.addEventListener('criatura:mark-stop',e=>{const mark=e.detail;if(!mark||!allow(mark.chapter))return;const pos=readPosition();bookmark={chapter:mark.chapter,fraction:pos.chapter===mark.chapter?pos.fraction:0,anchor:mark};position?.set(mark);exactHold=mark;manualY=scrollY;manualAnchor=mark;const saved=put('criatura-bookmark',JSON.stringify(bookmark));position?.decorate(main,mark);bookmarkState();notice(saved?'Trecho marcado. Você poderá voltar aqui.':'Marcador mantido apenas nesta sessão.')});
 main.addEventListener('click',e=>{
  const b=e.target.closest('button[data-spoiler]');if(!b)return;
- spoilers=b.dataset.spoiler==='read';try{sessionStorage.setItem('criatura-appendix-consent',spoilers?'yes':'no')}catch{}
+ spoilers=b.dataset.spoiler==='read';try{sessionStorage.setItem(spoilerKey,spoilers?'yes':'no')}catch{}
  updateSections();jump(spoilers?17:14);
 });
 select.onchange=()=>jump(Number(select.value));

@@ -1,6 +1,7 @@
 /* Criatura: measurement starts only after a valid GA4 ID and reader consent. */
 (() => {
   'use strict';
+  if(new URLSearchParams(location.search).get('preview')==='1')return;
   const id = 'G-K19K4N6V0E';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
   const choiceKey = 'criatura-analytics-consent';

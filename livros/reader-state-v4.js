@@ -13,7 +13,7 @@ function client(){return clientPromise||(clientPromise=import('https://cdn.jsdel
 function checkKey(k){return KEYS.has(String(k))}
 function mark(id,k){raw.setItem(dirtyKey(id,k),Date.now()+':'+Math.random());if(id===pageUser&&enabled(id))schedule()}
 function read(id,k){return raw.getItem(id&&checkKey(k)?dataKey(id,k):k)}
-function write(id,k,v){k=String(k);v=String(v);if(!id||!checkKey(k)){raw.setItem(k,v);return}if(raw.getItem(dataKey(id,k))!==v){raw.setItem(dataKey(id,k),v);mark(id,k)}}
+function write(id,k,v){k=String(k);v=String(v);if(!id||!checkKey(k)){if(raw.getItem(k)!==v)raw.setItem(k,v);return}if(raw.getItem(dataKey(id,k))!==v){raw.setItem(dataKey(id,k),v);mark(id,k)}}
 function remove(id,k){k=String(k);if(!id||!checkKey(k)){raw.removeItem(k);return}raw.removeItem(dataKey(id,k));mark(id,k)}
 async function verify(id){const c=await client();const {data,error}=await c.auth.getSession();if(error||data.session?.user?.id!==id)throw Error('Entre novamente na sua conta.');return c}
 async function push(id){if(!enabled(id))return;const pending=[...KEYS].map(k=>({k,rev:raw.getItem(dirtyKey(id,k))})).filter(x=>x.rev!==null);if(!pending.length)return;const c=await verify(id);const rows=pending.map(({k})=>({user_id:id,item_key:k,item_value:raw.getItem(dataKey(id,k)),updated_at:new Date().toISOString()}));const {error}=await c.from('reader_data').upsert(rows,{onConflict:'user_id,item_key'});if(error)throw error;for(const {k,rev} of pending)if(raw.getItem(dirtyKey(id,k))===rev)raw.removeItem(dirtyKey(id,k))}
