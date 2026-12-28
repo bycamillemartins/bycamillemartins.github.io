@@ -173,7 +173,7 @@
 .book-reading-arde .lit-reader .arde-joined-paragraph [data-segment]{display:inline;font:inherit;color:inherit;white-space:normal}
 .book-reading-arde .lit-reader .lit-chapter-page:not(.lit-author-page):not(#lit-page-38){padding-top:clamp(23px,5vw,38px)}
 .book-reading-arde .lit-reader .lit-chapter-page:not(.lit-author-page):not(#lit-page-38) h2{margin-bottom:1.05em}
-.book-reading-arde .lit-reader .lit-page:not(.lit-title-page):not(.lit-contents) p.arde-editorial-quote[data-segment]{
+.book-reading-arde .lit-reader .lit-page:not(.lit-title-page):not(.lit-front-page):not(.lit-contents):not(.lit-author-page) p.arde-editorial-quote[data-segment]{
  color:var(--accent);font-family:Georgia,'Times New Roman',serif;font-style:italic;
  font-size:calc(var(--reader-size) * 1.09);line-height:1.48;text-indent:0;text-align:center;text-wrap:balance;
  max-width:29em;margin:.85em auto .82em;padding:.15em .18em
