@@ -51,37 +51,50 @@ function readPosition(){
  const chapter=Number(sec.id.slice(4)),r=sec.getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(edge-r.top)/Math.max(1,r.height)));
  return {chapter,fraction};
 }
-let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null;
-function currentAnchor(){return position?.capture(byId.get(current),current,{left:0,right:innerWidth,top:line(),bottom:innerHeight})}
-function jumpAnchor(mark){if(!mark||!allow(mark.chapter))return false;reveal(1000);const sec=byId.get(mark.chapter),r=position?.rect(sec,mark);if(!r)return false;exactHold=mark;window.scrollTo({top:Math.max(0,Math.min(maxScroll(),scrollY+r.top-line()+2)),behavior:'instant'});requestAnimationFrame(report);return true}
+let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null,layingOut=false,layoutSeq=0,autoY=null,autoPct=null;
+function currentAnchor(chapter=current){return position?.capture(byId.get(chapter),chapter,{left:0,right:innerWidth,top:line(),bottom:innerHeight})}
+function storedPct(){const raw=get('criatura-reading-percent-v1'),n=Number(raw);return raw!==null&&Number.isFinite(n)?Math.max(0,Math.min(100,n)):null}
+function clearAuto(){autoY=null;autoPct=null}
+function settleLayout(token,percent){requestAnimationFrame(()=>{if(token!==layoutSeq)return;layingOut=false;autoY=percent===null?null:scrollY;autoPct=percent;report()})}
+function jumpAnchor(mark){if(!mark||!allow(mark.chapter))return false;reveal(1000);const sec=byId.get(mark.chapter),r=position?.rect(sec,mark);if(!r)return false;if(!layingOut)clearAuto();exactHold=mark;window.scrollTo({top:Math.max(0,Math.min(maxScroll(),scrollY+r.top-line()+2)),behavior:'instant'});requestAnimationFrame(report);return true}
 function marked(){return !!bookmark&&bookmark.chapter===current&&Math.abs(bookmark.fraction-fraction)<.055}
 function bookmarkState(){const yes=marked();bookmarkButton.setAttribute('aria-pressed',String(yes));const label=yes?'Remover marcador':'Marcar esta página';bookmarkButton.setAttribute('aria-label',label);bookmarkButton.title=label;resume.hidden=!bookmark}
 function report(){
- if(initializing)return;
+ if(initializing||layingOut)return;
  const pos=readPosition();current=pos.chapter;fraction=pos.fraction;select.value=String(current);
+ const automatic=autoY!==null&&Math.abs(scrollY-autoY)<=6;if(!automatic)clearAuto();
  // Preserve the established chapter and analytics identifiers for both readers.
  const pct=Math.min(99,Math.floor((current>=16?14:current+fraction)/16*100));
  const reachedEnd=current===15&&scrollY>0&&scrollY>=maxScroll()-3;
- bar.style.width=(reachedEnd?100:pct)+'%';progress.setAttribute('aria-valuenow',reachedEnd?100:pct);
- const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
- history.replaceState(null,'',url.pathname+url.search+url.hash);
- if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);if(current<16)put('criatura-reading-percent-v1',reachedEnd?100:pct);}
- bookmarkState();
- if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact){if(!sharedMark)position?.set(savedExact);exactHold=null}position?.decorate(main,sharedMark||bookmark?.anchor);
- window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:reachedEnd?100:pct,lastPage:reachedEnd}}));
+ const shown=automatic&&autoPct!==null?autoPct:reachedEnd?100:pct;
+ bar.style.width=shown+'%';progress.setAttribute('aria-valuenow',shown);
+ // Restoring the page or changing its layout must not replace the exact saved passage.
+ if(!automatic){
+  const url=new URL(location.href);url.hash='cap-'+current;if(url.searchParams.has('start'))url.searchParams.delete('start');
+  history.replaceState(null,'',url.pathname+url.search+url.hash);
+  if(!sharedMark){put('criatura-mobile-chapter',current);put('criatura-mobile-fraction',fraction);put('criatura-chapter',current);put('criatura-page',Math.round(fraction*1000));put('criatura-page-count',1001);if(current<16)put('criatura-reading-percent-v1',reachedEnd?100:pct);}
+  if(manualY!==null&&Math.abs(scrollY-manualY)>6){manualY=null;manualAnchor=null}
+  const savedExact=manualAnchor||exactHold||currentAnchor();if(savedExact&&!sharedMark)position?.set(savedExact);
+ }
+ exactHold=null;bookmarkState();position?.decorate(main,sharedMark||bookmark?.anchor);
+ window.dispatchEvent(new CustomEvent('criatura:reading-position',{detail:{chapter:current,page:Math.floor(fraction*10),count:11,percent:shown,lastPage:reachedEnd&&shown===100}}));
 }
-function jump(i,toFraction=0){reveal(1000);
+function jump(i,toFraction=0){reveal(1000);if(!layingOut)clearAuto();
  i=safe(i);const sec=byId.get(i);
  const r=sec.getBoundingClientRect(),amount=Math.max(0,Math.min(1,Number(toFraction)||0));
  const y=Math.max(0,Math.min(maxScroll(),scrollY+r.top+Math.min(amount,.98)*r.height-line()+1));
  window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(report);
 }
-function changeFont(delta){
- const pos=readPosition(),anchor=manualAnchor||currentAnchor();font=Math.max(13,Math.min(24,font+delta));apply();requestAnimationFrame(()=>{if(!jumpAnchor(anchor))jump(pos.chapter,pos.fraction)});
+function preserveLayout(change){
+ if(initializing){change();return}
+ report();const pos=readPosition(),anchor=manualAnchor||currentAnchor(pos.chapter),percent=storedPct(),atEnd=pos.chapter===15&&scrollY>=maxScroll()-3;
+ const token=++layoutSeq;layingOut=true;clearTimeout(scrollTimer);change();
+ requestAnimationFrame(()=>{if(token!==layoutSeq)return;if(atEnd){reveal(1000);window.scrollTo({top:maxScroll(),behavior:'instant'})}else if(!jumpAnchor(anchor))jump(pos.chapter,pos.fraction);settleLayout(token,percent)});
 }
+function changeFont(delta){preserveLayout(()=>{font=Math.max(13,Math.min(24,font+delta));apply()})}
 document.getElementById('dec').onclick=()=>changeFont(-1);
 document.getElementById('inc').onclick=()=>changeFont(1);
-themeButton.onclick=()=>{theme=({sepia:'dark',dark:'light',light:'sepia'})[theme];apply()};
+themeButton.onclick=()=>preserveLayout(()=>{theme=({sepia:'dark',dark:'light',light:'sepia'})[theme];apply()});
 bookmarkButton.onclick=()=>{
  if(marked()){bookmark=null;manualAnchor=null;manualY=null;put('criatura-bookmark','null');notice('Marcador removido.')}
  else{const pos=readPosition(),anchor=currentAnchor();bookmark={chapter:pos.chapter,fraction:pos.fraction,anchor};if(anchor)position?.set(anchor);notice(put('criatura-bookmark',JSON.stringify(bookmark))?'Seu ponto de leitura está guardado.':'Marcador guardado apenas nesta sessão.')}
@@ -108,7 +121,11 @@ const init=()=>{
  const requested=restart?0:m?Number(m[1]):saved,id=safe(requested);
  const count=Number(get('criatura-page-count'))||1;
  const savedFraction=count>1?(Number(get('criatura-page'))||0)/(count-1):Number(get('criatura-mobile-fraction'))||0;
- initializing=false;bookmarkState();if(sharedMark&&allow(sharedMark.chapter)&&jumpAnchor(sharedMark)){notice('Trecho compartilhado · seu progresso anterior foi preservado.');return;}const anchor=position?.get();if(restart||id!==requested||id!==saved||anchor?.chapter!==id||!jumpAnchor(anchor))jump(id,!restart&&id===saved&&id===requested?savedFraction:0);
+ const restoring=!restart&&!sharedMark&&id===saved&&id===requested&&get('criatura-chapter')!==null;
+ const token=++layoutSeq;layingOut=true;initializing=false;bookmarkState();
+ if(sharedMark&&allow(sharedMark.chapter)&&jumpAnchor(sharedMark)){notice('Trecho compartilhado · seu progresso anterior foi preservado.');settleLayout(token,null);return}
+ const anchor=position?.get();if(restart||id!==requested||id!==saved||anchor?.chapter!==id||!jumpAnchor(anchor))jump(id,!restart&&id===saved&&id===requested?savedFraction:0);
+ settleLayout(token,restoring?storedPct():null);
 };
 if(document.fonts?.ready)document.fonts.ready.then(init,init);else init();
 })();
