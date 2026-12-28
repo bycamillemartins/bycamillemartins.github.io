@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const dialog=$('releaseDialog'),options=$('pushOptions'),support=$('pushSupport'),feedback=$('pushFeedback'),save=$('pushSave'),disable=$('pushDisable'),account=$('pushAccount'),news=$('pushNews'),days=$('pushDays'),fallback=$('pushFallback'),reminders=$('pushReminders');
+const dialog=$('releaseDialog'),options=$('pushOptions'),support=$('pushSupport'),feedback=$('pushFeedback'),save=$('pushSave'),disable=$('pushDisable'),account=$('pushAccount'),news=$('pushNews'),days=$('pushDays'),fallback=$('pushFallback'),reminders=$('pushReminders'),daily=$('pushDaily');
 if(!dialog||!options)return;
 const endpoint='https://qunugdtpztdeipipcqvo.supabase.co/functions/v1/library-web-push',apikey='sb_publishable_noBSEVSZEb6SSNVTeFnkaQ_PqsdsK0J',TOKEN='camille-push-guest-device-v1';
 let registration,sub,user,loading=false,registered=false,guestMode=true,ownerProblem=false;
@@ -18,7 +18,8 @@ async function api(action,payload={}){
  if(!r.ok){const err=Error(d.error==='login'?'Confirme seu e-mail e entre novamente.':d.error==='device_owner'?'Este cadastro de avisos pertence a outra sessão. Desative os avisos neste aparelho e ative novamente.':d.error==='limit'?'Muitas inscrições neste momento. Tente novamente mais tarde.':'Não foi possível salvar os avisos. Tente novamente.');err.code=d.error;throw err}return d
 }
 async function ready(){registration=await navigator.serviceWorker.getRegistration('/livros/');if(!registration)registration=await navigator.serviceWorker.register('/livros/sw.js',{scope:'/livros/'});if(!registration.active){registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('A instalação ainda está preparando os avisos. Tente novamente.')),12000))])}return registration}
-function update(){options.hidden=ownerProblem||Notification.permission==='denied';account.hidden=!!user;disable.hidden=!sub;reminders.hidden=guestMode;days.disabled=guestMode;if(guestMode)days.value='0';save.textContent=registered?'Salvar preferências':'Ativar avisos neste aparelho';fallback.hidden=registered}
+function update(){options.hidden=ownerProblem||Notification.permission==='denied';account.hidden=!!user;disable.hidden=!sub;const literary=!!daily?.checked;reminders.hidden=guestMode||literary;days.disabled=guestMode||literary;if(guestMode||literary)days.value='0';save.textContent=registered?'Salvar preferências':literary?'Quero receber recados':'Ativar avisos neste aparelho';fallback.hidden=registered}
+daily?.addEventListener('change',update);
 async function refresh(){if(loading)return;busy(true);note('');registered=false;user=null;sub=null;ownerProblem=false;options.hidden=true;account.hidden=true;disable.hidden=true;
  try{if(!available()){support.textContent='Este navegador não oferece push neste formato. No iPhone, adicione a biblioteca à tela inicial e abra por lá. Você ainda pode acompanhar pelo RSS.';return}
  await ready();sub=await registration.pushManager.getSubscription();const s=await session();user=s?.user?.email_confirmed_at?s.user:null;
@@ -26,21 +27,21 @@ async function refresh(){if(loading)return;busy(true);note('');registered=false;
  if(Notification.permission==='denied'){support.textContent='A permissão está bloqueada no navegador. Você pode alterá-la nas configurações de notificações do aparelho.';update();return}
  if(sub){
    if(guestMode&&!guestToken()){ownerProblem=true;support.textContent='Este aparelho já tem uma inscrição. Desative os avisos e ative novamente para receber novidades sem conta.';update();return}
-   try{const d=await api('status',{endpoint:sub.endpoint});registered=d.enabled;news.checked=d.news;days.value=String(d.days)}catch(err){if(err.code==='device_owner'){ownerProblem=true;support.textContent=err.message;update();return}throw err}
- }else{news.checked=true;days.value='0'}
- support.textContent=registered?(guestMode?'Novos lançamentos ativados neste aparelho, sem conta.':'Avisos ativados neste aparelho.'):(guestMode?'Receba novidades sem criar conta. Você decide se quer permitir notificações.':'Os avisos só começam depois da sua autorização.');update()
+   try{const d=await api('status',{endpoint:sub.endpoint});registered=d.enabled;news.checked=d.news;days.value=String(d.days);if(daily)daily.checked=d.daily===true}catch(err){if(err.code==='device_owner'){ownerProblem=true;support.textContent=err.message;update();return}throw err}
+ }else{news.checked=true;days.value='0';if(daily)daily.checked=true}
+ support.textContent=registered?'Seus avisos estão ativos neste aparelho. Você pode ajustar ou desativar abaixo.':'Não precisa de conta. Os avisos só começam com sua autorização.';update()
  }catch(err){support.textContent=err.message||'Não foi possível verificar os avisos.';disable.hidden=!sub}finally{busy(false)}}
 function keyBytes(key){const a=atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.length%4)%4));return Uint8Array.from(a,c=>c.charCodeAt(0))}
-async function unsubscribe(){if(!sub)return;let serverError=false;try{if(!ownerProblem)await api('disable',{endpoint:sub.endpoint});else serverError=true}catch{serverError=true}const ok=await sub.unsubscribe();if(!ok&&serverError)throw Error('Não foi possível desativar agora. Bloqueie a permissão nas configurações.');sub=null;registered=false;ownerProblem=false;try{localStorage.removeItem(TOKEN)}catch{}guestMode=!user;update();support.textContent='Avisos desativados neste aparelho.';note(serverError?'Permissão removida neste aparelho. O servidor descartará o endereço expirado.':'Por aqui, silêncio.');}
+async function unsubscribe(){if(!sub)return;let serverError=false;try{if(!ownerProblem)await api('disable',{endpoint:sub.endpoint});else serverError=true}catch{serverError=true}const ok=await sub.unsubscribe();if(!ok&&serverError)throw Error('Não foi possível desativar agora. Bloqueie a permissão nas configurações.');sub=null;registered=false;ownerProblem=false;if(daily)daily.checked=false;try{localStorage.removeItem(TOKEN)}catch{}guestMode=!user;update();support.textContent='Avisos desativados neste aparelho.';note(serverError?'Permissão removida neste aparelho. O servidor descartará o endereço expirado.':'Por aqui, silêncio.');}
 save.addEventListener('click',async()=>{if(loading||ownerProblem)return;busy(true);note('');let created=false;try{
- if(!news.checked&&(guestMode||!Number(days.value))){if(sub)await unsubscribe();else note('Nenhum aviso foi ativado.');return}
+ if(!daily?.checked&&!news.checked&&(guestMode||!Number(days.value))){if(sub)await unsubscribe();else note('Nenhum aviso foi ativado.');return}
  if(Notification.permission==='default'){const permission=await Notification.requestPermission();if(permission!=='granted'){note('Sem autorização, sem avisos. Tudo bem.');return}}
  if(Notification.permission!=='granted')throw Error('Ative a permissão de notificações no navegador.');
  if(guestMode&&!guestToken(true))throw Error('O navegador não permite guardar as preferências deste aparelho.');
  await ready();if(!sub){const k=await api('key');sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(k.publicKey)});created=true}
- const j=sub.toJSON();await api('subscribe',{endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,news:news.checked,days:guestMode?0:Number(days.value)});
+ const j=sub.toJSON();await api('subscribe',{endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,news:news.checked,days:guestMode||daily?.checked?0:Number(days.value),...(daily?{daily:daily.checked}:{})});
  registered=true;try{localStorage.setItem('camille-release-notice-v1',JSON.stringify({enabled:false,seen:[]}))}catch{}
- update();support.textContent=guestMode?'Novos lançamentos ativados neste aparelho, sem conta.':'Avisos ativados neste aparelho.';note('Pronto. A literatura agora pode encontrar você.');
+ update();support.textContent=daily?.checked?'Recados diários ativados neste aparelho.':'Avisos ativados neste aparelho.';note('Pronto. A literatura agora pode encontrar você.');
  }catch(err){if(created&&sub){try{await sub.unsubscribe()}catch{}sub=null;registered=false;update()}note(err.message||'Não foi possível ativar os avisos.')}finally{busy(false)}});
 disable.addEventListener('click',async()=>{if(loading)return;busy(true);note('');try{await unsubscribe()}catch(err){note(err.message)}finally{busy(false)}});
 $('openRelease').addEventListener('click',refresh);
