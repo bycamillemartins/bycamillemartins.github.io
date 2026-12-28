@@ -51,12 +51,12 @@ function readPosition(){
  const chapter=Number(sec.id.slice(4)),r=sec.getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(edge-r.top)/Math.max(1,r.height)));
  return {chapter,fraction};
 }
-let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null,layingOut=false,layoutSeq=0,autoY=null,autoPct=null,autoUntil=0;
+let current=0,fraction=0,initializing=true,scrollTimer=0,exactHold=null,manualY=null,manualAnchor=null,layingOut=false,layoutSeq=0,autoY=null,autoPct=null;
 const compactTools=header.querySelector('details.compact-reader-tools');
 function currentAnchor(chapter=current){return position?.capture(byId.get(chapter),chapter,{left:0,right:innerWidth,top:line(),bottom:innerHeight})}
 function storedPct(){const raw=get('criatura-reading-percent-v1'),n=Number(raw);return raw!==null&&Number.isFinite(n)?Math.max(0,Math.min(100,n)):null}
-function clearAuto(){autoY=null;autoPct=null;autoUntil=0}
-function guardPosition(percent){autoY=percent===null?null:scrollY;autoPct=percent;autoUntil=performance.now()+2000}
+function clearAuto(){autoY=null;autoPct=null}
+function guardPosition(percent){autoY=percent===null?null:scrollY;autoPct=percent}
 function settleLayout(token,percent){requestAnimationFrame(()=>{if(token!==layoutSeq)return;layingOut=false;guardPosition(percent);report()})}
 function jumpAnchor(mark){if(!mark||!allow(mark.chapter))return false;reveal(1000);const sec=byId.get(mark.chapter),r=position?.rect(sec,mark);if(!r)return false;if(!layingOut)clearAuto();exactHold=mark;window.scrollTo({top:Math.max(0,Math.min(maxScroll(),scrollY+r.top-line()+2)),behavior:'instant'});requestAnimationFrame(report);return true}
 function marked(){return !!bookmark&&bookmark.chapter===current&&Math.abs(bookmark.fraction-fraction)<.055}
@@ -89,7 +89,8 @@ function jump(i,toFraction=0){reveal(1000);if(!layingOut)clearAuto();
 }
 function guardCurrent(){
  if(initializing||layingOut)return;
- if(autoY===null)report();
+ clearTimeout(scrollTimer);
+ if(storedPct()===null&&autoY===null)report();
  guardPosition(storedPct());
 }
 function preserveLayout(change){
@@ -111,7 +112,9 @@ const readingGesture=e=>{if(!e.target?.closest?.('.reader-bar,dialog,[contentedi
 addEventListener('wheel',readingGesture,{passive:true,capture:true});
 addEventListener('touchmove',readingGesture,{passive:true,capture:true});
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target?.closest?.('button,input,textarea,select,a,summary,.reader-bar,dialog,[contenteditable="true"]'))clearAuto()},true);
-addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth-3&&e.target===document.documentElement)clearAuto()},true);
+const scrollbarGesture=e=>{if(e.clientX>=document.documentElement.clientWidth-3&&(e.target===document.documentElement||e.target===document.body))clearAuto()};
+addEventListener('pointerdown',scrollbarGesture,true);
+addEventListener('mousedown',scrollbarGesture,true);
 function changeFont(delta){preserveLayout(()=>{font=Math.max(13,Math.min(24,font+delta));apply()})}
 document.getElementById('dec').onclick=()=>changeFont(-1);
 document.getElementById('inc').onclick=()=>changeFont(1);
@@ -129,7 +132,7 @@ main.addEventListener('click',e=>{
  updateSections();jump(spoilers?17:14);
 });
 select.onchange=()=>jump(Number(select.value));
-addEventListener('scroll',()=>{if(!initializing&&!layingOut&&autoY!==null&&performance.now()>autoUntil&&Math.abs(scrollY-autoY)>6&&!compactTools?.open&&!header.contains(document.activeElement)&&!document.querySelector('dialog[open]'))clearAuto();clearTimeout(scrollTimer);scrollTimer=setTimeout(report,130)},{passive:true});
+addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(report,130)},{passive:true});
 addEventListener('hashchange',()=>{const m=location.hash.match(/^#cap-(\d+)$/);if(m)jump(Number(m[1]))});
 addEventListener('pagehide',()=>{if(!initializing)report()});
 for(const section of sections.slice(0,13)){
