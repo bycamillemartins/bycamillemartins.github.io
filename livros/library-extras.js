@@ -29,7 +29,7 @@ download.onclick=()=>{if(!file)return;const u=URL.createObjectURL(file),a=docume
 send.onclick=async()=>{if(!file||!book)return;try{await navigator.share({files:[file],title:book.title,text:'Conheça '+book.title+': '+book.url})}catch(e){if(e.name!=='AbortError')status.textContent='A imagem resolveu ficar por aqui. Baixe o cartão para compartilhar.'}};
 link.onclick=async()=>{if(!book)return;try{if(navigator.clipboard){await navigator.clipboard.writeText(book.url);status.textContent='Link copiado.';return}}catch(e){if(e.name==='AbortError')return}urlField.select();status.textContent='Copie o endereço acima.'};
 const install=get('installLibrary'),installDialog=get('installDialog'),instructions=get('installInstructions'),confirm=get('installConfirm');let prompt=null,installed=false,busy=false;const displayMode=matchMedia('(display-mode: standalone)'),standalone=()=>displayMode.matches||navigator.standalone===true;
-function update(){install.hidden=installed||standalone();}update();
+function update(){const hide=installed||standalone();install.hidden=hide;const invite=get('appInvite');if(invite)invite.hidden=hide;}update();
 if(displayMode.addEventListener)displayMode.addEventListener('change',update);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(installed||standalone())return;prompt=e;update();if(installDialog.open)showInstructions()});
 window.addEventListener('appinstalled',()=>{prompt=null;installed=true;update();if(installDialog.open)installDialog.close()});
