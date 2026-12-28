@@ -15,9 +15,9 @@ function syncPush(){
  if(bell.disabled){push.disabled=true;pushStatus.textContent='Aguardando a permissão e a confirmação…';return}
  if(panel.open){
   const message=[get('pushSupport')?.textContent,get('pushFeedback')?.textContent].filter(Boolean).join(' ');
-  pushStatus.textContent=message||'Os recados não foram ativados. Você pode tentar em Preciso de ajuda > Notificações.';
+  pushStatus.textContent=message||'Os recados não foram ativados. Você pode tentar em Preferências > Notificações.';
   panel.close();requested=false;push.disabled=false;push.textContent='Tentar novamente';
- }else{push.disabled=false;pushStatus.textContent='Os recados não foram ativados. Você pode permitir em Preciso de ajuda > Notificações, depois.';requested=false}
+ }else{push.disabled=false;pushStatus.textContent='Os recados não foram ativados. Você pode permitir em Preferências > Notificações, depois.';requested=false}
 }
 push.addEventListener('click',()=>{
  if(active()||bell.disabled)return;

@@ -1,10 +1,18 @@
 {
-  "version": "20261228-20",
+  "version": "20261228-21",
   "changes": [
-    "Saudações seguem exclusivamente o relógio local, independentemente do tema escolhido.",
-    "Ambiente de madrugada com uma paleta noturna própria para cada obra; prévia manual durante o dia e retorno ao tema anterior."
+    "Aplicativo instalado com navegação inferior, abertura com a assinatura original e preferências reunidas.",
+    "Acesso às leituras gratuitas já salvas no dispositivo e aviso de conexão offline.",
+    "Correção do aviso de atualização repetitivo e carregamento local dos novos recursos do aplicativo."
   ],
   "history": [
+    {
+      "version": "20261228-20",
+      "changes": [
+        "Saudações seguem exclusivamente o relógio local, independentemente do tema escolhido.",
+        "Ambiente de madrugada com uma paleta noturna própria para cada obra; prévia manual durante o dia e retorno ao tema anterior."
+      ]
+    },
     {
       "version": "20261228-19",
       "changes": [
