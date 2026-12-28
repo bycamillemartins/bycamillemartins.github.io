@@ -26,4 +26,5 @@ async function save(){
   }catch(error){await c.delete(absolute(DATA));throw error}
 }
 window.ArdeOffline={ready,save,remove:()=>caches.delete(CACHE)};
+const entry=document.getElementById('ardeOfflineSavedEntry');if(entry){const refresh=()=>ready().then(saved=>{entry.hidden=!saved}).catch(()=>{entry.hidden=true});refresh();window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
 })();
