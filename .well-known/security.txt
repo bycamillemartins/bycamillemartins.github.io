@@ -1,0 +1,5 @@
+# Canal de contato para relatos responsáveis de segurança.
+Contact: https://bycamillemartins.github.io/livros/#autora
+Expires: 2027-06-30T23:59:59Z
+Preferred-Languages: pt, en
+Canonical: https://bycamillemartins.github.io/.well-known/security.txt

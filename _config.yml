@@ -1,0 +1,3 @@
+# Include the standard vulnerability-disclosure file in the Pages build.
+include:
+  - .well-known
