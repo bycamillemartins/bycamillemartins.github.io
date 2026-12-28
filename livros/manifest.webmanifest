@@ -2,7 +2,7 @@
   "id": "/livros/",
   "name": "Biblioteca — Camille Martins de Almeida",
   "short_name": "Biblioteca Camille",
-  "description": "Obras literárias de Camille Martins de Almeida.",
+  "description": "Sua biblioteca literária: Criatura, Linger, Voronova, Por que ainda arde? e novas obras de Camille Martins de Almeida.",
   "lang": "pt-BR",
   "start_url": "/livros/",
   "scope": "/livros/",
@@ -11,16 +11,54 @@
   "theme_color": "#5b4534",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "app-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Estante de livros",
+      "short_name": "Estante",
+      "url": "/livros/?estante=1",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Sobre a autora",
+      "short_name": "Autora",
+      "url": "/livros/autora/",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recados literários",
+      "short_name": "Recados",
+      "url": "/livros/#recados",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

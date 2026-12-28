@@ -28,11 +28,30 @@ get('closeShareCard').onclick=()=>dialog.close();dialog.addEventListener('close'
 download.onclick=()=>{if(!file)return;const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
 send.onclick=async()=>{if(!file||!book)return;try{await navigator.share({files:[file],title:book.title,text:'Conheça '+book.title+': '+book.url})}catch(e){if(e.name!=='AbortError')status.textContent='A imagem resolveu ficar por aqui. Baixe o cartão para compartilhar.'}};
 link.onclick=async()=>{if(!book)return;try{if(navigator.clipboard){await navigator.clipboard.writeText(book.url);status.textContent='Link copiado.';return}}catch(e){if(e.name==='AbortError')return}urlField.select();status.textContent='Copie o endereço acima.'};
-const install=get('installLibrary'),installDialog=get('installDialog'),instructions=get('installInstructions'),confirm=get('installConfirm');let prompt=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function update(){install.hidden=standalone();}update();
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;update();if(installDialog.open)showInstructions()});
-window.addEventListener('appinstalled',()=>{prompt=null;install.hidden=true;if(installDialog.open)installDialog.close()});
-function showInstructions(){confirm.hidden=!prompt;if(prompt){instructions.textContent='Adicione a biblioteca à tela inicial para abrir seus livros com um toque.'}else if(/iPad|iPhone|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){instructions.textContent='No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início. Se estiver dentro de outro aplicativo, abra no Safari.'}else{instructions.textContent='No Chrome, toque nos três pontinhos ⋮ ao lado da barra de endereços. Escolha Instalar aplicativo ou Adicionar à tela inicial e confirme. No computador, procure o ícone de instalação na barra de endereços.'}}
-install.onclick=()=>{showInstructions();get('installCopyStatus').textContent='';get('installAddress').hidden=true;installDialog.showModal()};get('copyInstallAddress').onclick=async()=>{const field=get('installAddress'),status=get('installCopyStatus');try{if(navigator.clipboard){await navigator.clipboard.writeText(field.value);status.textContent='Endereço copiado.';return}}catch{}field.hidden=false;field.focus();field.select();status.textContent='Copie o endereço acima.'};get('closeInstall').onclick=()=>installDialog.close();confirm.onclick=async()=>{if(!prompt)return;const p=prompt;prompt=null;try{await p.prompt();const result=await p.userChoice;if(result.outcome==='accepted'){installDialog.close()}else showInstructions()}catch{showInstructions()}};
+const install=get('installLibrary'),installDialog=get('installDialog'),instructions=get('installInstructions'),confirm=get('installConfirm');let prompt=null,installed=false,busy=false;const displayMode=matchMedia('(display-mode: standalone)'),standalone=()=>displayMode.matches||navigator.standalone===true;
+function update(){install.hidden=installed||standalone();}update();
+if(displayMode.addEventListener)displayMode.addEventListener('change',update);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(installed||standalone())return;prompt=e;update();if(installDialog.open)showInstructions()});
+window.addEventListener('appinstalled',()=>{prompt=null;installed=true;update();if(installDialog.open)installDialog.close()});
+function showInstructions(){
+ confirm.hidden=!prompt;
+ if(prompt){instructions.textContent='Instale gratuitamente e abra seus livros com um toque, direto da tela inicial.';return}
+ const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|; wv\)/i.test(ua);
+ if(inApp){instructions.textContent='Você está em um navegador interno. Copie o endereço abaixo e abra '+(ios?'no Safari':'no Chrome')+' para instalar o aplicativo.'}
+ else if(ios){instructions.textContent='No Safari, toque em Compartilhar (quadrado com seta para cima), escolha Adicionar à Tela de Início e depois Adicionar. Se aparecer a opção Abrir como App da Web, mantenha-a ativada.'}
+ else if(/Android/i.test(ua)){instructions.textContent='No Chrome, toque no menu de três pontinhos ⋮, escolha Instalar aplicativo ou Adicionar à tela inicial e confirme.'}
+ else if(/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg\//.test(ua)){instructions.textContent='No Safari do Mac, abra o menu Arquivo e escolha Adicionar ao Dock, se essa opção estiver disponível.'}
+ else{instructions.textContent='No Chrome ou Edge, procure o ícone de instalação na barra de endereços ou a opção Instalar aplicativo no menu. Se não aparecer, você pode continuar lendo pelo navegador normalmente.'}
+}
+function openInstall(){if(installed||standalone())return;showInstructions();get('installCopyStatus').textContent='';get('installAddress').hidden=true;if(!installDialog.open)installDialog.showModal()}
+async function askInstall(){
+ if(busy||installed||standalone())return;
+ if(!prompt){openInstall();return}
+ const p=prompt;prompt=null;busy=true;install.disabled=true;confirm.disabled=true;
+ try{await p.prompt();const result=await p.userChoice;if(result.outcome==='accepted'){if(installDialog.open)installDialog.close()}else if(installDialog.open)showInstructions()}
+ catch{openInstall()}
+ finally{busy=false;install.disabled=false;confirm.disabled=false}
+}
+install.onclick=askInstall;get('copyInstallAddress').onclick=async()=>{const field=get('installAddress'),status=get('installCopyStatus');try{if(navigator.clipboard){await navigator.clipboard.writeText(field.value);status.textContent='Endereço copiado.';return}}catch{}field.hidden=false;field.focus();field.select();status.textContent='Copie o endereço acima.'};get('closeInstall').onclick=()=>installDialog.close();confirm.onclick=askInstall;
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{window.dispatchEvent(new Event('camille:library-update'))});navigator.serviceWorker.register('/livros/sw.js',{scope:'/livros/'}).then(reg=>{const check=()=>reg.update().catch(()=>{});check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}).catch(()=>{})}
 })();
