@@ -95,9 +95,9 @@
   }
   // A small optional preference control only appears after the ID is configured.
   const css = document.createElement('style');
-  css.textContent = '.criatura-privacy{position:fixed;z-index:9999;bottom:12px;right:12px;font:14px/1.45 system-ui,sans-serif;color:#222}.criatura-privacy button{font:inherit;cursor:pointer;color:#222;background:#f6f1e8;border:1px solid #aaa;border-radius:5px;padding:6px 10px}.criatura-privacy-panel{width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:14px;background:#f6f1e8;border:1px solid #aaa;border-radius:8px;box-shadow:0 5px 24px #0002;margin-bottom:5px}.criatura-privacy-panel p{margin:0 0 10px}.criatura-privacy-panel button+button{margin-left:6px}.criatura-privacy [hidden]{display:none!important}';
+  css.textContent = ".criatura-privacy{position:relative;inset:auto;z-index:auto;width:min(100%,720px);box-sizing:border-box;margin:8px auto 28px;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:5px;font:14px/1.45 system-ui,sans-serif;color:#222}.criatura-privacy button{font:inherit;cursor:pointer;color:#222;background:#f6f1e8;border:1px solid #aaa;border-radius:5px;padding:6px 10px;min-height:40px}.criatura-privacy-panel{width:min(100%,310px);box-sizing:border-box;padding:14px;background:#f6f1e8;border:1px solid #aaa;border-radius:8px;margin-bottom:5px;text-align:left}.criatura-privacy-panel p{margin:0 0 10px}.criatura-privacy-panel button+button{margin-left:6px}.criatura-privacy [hidden]{display:none!important}";
   // Keep the preference button outside the reader's page-turn controls.
-  css.textContent += 'body.reader .criatura-privacy{position:relative;inset:auto;z-index:25;text-align:center;padding:0 12px 12px;flex:none;align-self:center}body.reader .criatura-privacy-panel{position:fixed;bottom:84px;right:12px;text-align:left;z-index:9999}body.reader.dark .criatura-privacy button,body.reader.dark .criatura-privacy-panel{background:#27241e;color:#ece5d8;border-color:#8b7c67}';
+  css.textContent += "body.reader .criatura-privacy{position:relative;inset:auto;z-index:auto;text-align:center;padding:0 12px 12px;flex:none;align-self:center;margin:8px auto 0}body.reader .criatura-privacy-panel{position:static;text-align:left}body.reader.dark .criatura-privacy button,body.reader.dark .criatura-privacy-panel{background:#27241e;color:#ece5d8;border-color:#8b7c67}";
   document.head.append(css);
   const wrap = document.createElement('aside');
   wrap.className = 'criatura-privacy';
@@ -113,7 +113,7 @@
   settings.type = 'button'; settings.textContent = 'Estatísticas';
   settings.setAttribute('aria-controls',panel.id);
   settings.onclick = () => { panel.hidden = !panel.hidden; settings.setAttribute('aria-expanded', String(!panel.hidden)); };
-  wrap.append(panel,settings); document.body.append(wrap);
+  wrap.append(panel,settings); const footer=document.querySelector('footer');if(footer&&!document.body.classList.contains('reader'))footer.after(wrap);else document.body.append(wrap);
   choice = getChoice();
   panel.hidden = choice === 'yes' || choice === 'no';
   settings.setAttribute('aria-expanded', String(!panel.hidden));

@@ -1,9 +1,17 @@
 {
-  "version": "20261228-23",
+  "version": "20261228-24",
   "changes": [
-    "Abertura interativa do aplicativo com autógrafo original, borboleta animada, recados surpresa e opção de entrar imediatamente."
+    "Preferências de estatísticas de Criatura no rodapé, sem bloquear chuva e jardim.",
+    "Recados e confirmações acima do menu do aplicativo; correção da mensagem de retorno após uma ausência.",
+    "Cache do aplicativo inclui contracapa, lombada, manifesto e ícone atual; recados usam a marca atual."
   ],
   "history": [
+    {
+      "version": "20261228-23",
+      "changes": [
+        "Abertura interativa do aplicativo com autógrafo original, borboleta animada, recados surpresa e opção de entrar imediatamente."
+      ]
+    },
     {
       "version": "20261228-22",
       "changes": [
