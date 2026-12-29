@@ -1,10 +1,16 @@
 {
-  "version": "20261228-22",
+  "version": "20261228-23",
   "changes": [
-    "Preferências abrem na página atual do aplicativo, inclusive na página da autora e no perfil.",
-    "Livros abrem dentro da área do aplicativo, sem trocar os endereços públicos."
+    "Abertura interativa do aplicativo com autógrafo original, borboleta animada, recados surpresa e opção de entrar imediatamente."
   ],
   "history": [
+    {
+      "version": "20261228-22",
+      "changes": [
+        "Preferências abrem na página atual do aplicativo, inclusive na página da autora e no perfil.",
+        "Livros abrem dentro da área do aplicativo, sem trocar os endereços públicos."
+      ]
+    },
     {
       "version": "20261228-21",
       "changes": [

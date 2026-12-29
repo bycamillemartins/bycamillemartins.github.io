@@ -46,7 +46,7 @@ function close(){if(welcome.open)welcome.close()}
 enter.addEventListener('click',close);
 welcome.addEventListener('close',()=>{observer?.disconnect();clearTimeout(soundTimer)});
 function show(){
- if(!standalone()||document.hidden||document.querySelector('dialog[open]'))return;
+ if(!standalone()||document.hidden)return;const opening=get('camilleInteractiveOpening');if(opening?.open){opening.addEventListener('close',show,{once:true});return}if(document.querySelector('dialog[open]'))return;
  try{welcome.showModal()}catch{return}
  remember();
  if(active()){push.disabled=true;push.textContent='Recados ativados';pushStatus.textContent='Já estão ativados neste aparelho.'}
