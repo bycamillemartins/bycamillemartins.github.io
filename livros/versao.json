@@ -1,11 +1,18 @@
 {
-  "version": "20261228-24",
+  "version": "20261228-25",
   "changes": [
-    "Preferências de estatísticas de Criatura no rodapé, sem bloquear chuva e jardim.",
-    "Recados e confirmações acima do menu do aplicativo; correção da mensagem de retorno após uma ausência.",
-    "Cache do aplicativo inclui contracapa, lombada, manifesto e ícone atual; recados usam a marca atual."
+    "Cadastro e recuperação de senha explicam e validam os novos requisitos de segurança.",
+    "Lembrete de verificação em duas etapas na conta de autora; login dos leitores existentes preservado."
   ],
   "history": [
+    {
+      "version": "20261228-24",
+      "changes": [
+        "Preferências de estatísticas de Criatura no rodapé, sem bloquear chuva e jardim.",
+        "Recados e confirmações acima do menu do aplicativo; correção da mensagem de retorno após uma ausência.",
+        "Cache do aplicativo inclui contracapa, lombada, manifesto e ícone atual; recados usam a marca atual."
+      ]
+    },
     {
       "version": "20261228-23",
       "changes": [
