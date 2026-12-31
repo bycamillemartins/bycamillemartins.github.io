@@ -34,6 +34,7 @@ p{font-size:19px;line-height:1.4;margin:0 0 20px}
 dialog button{width:auto;min-width:90px;padding:0 15px;background:#ffacc8}
 progress{accent-color:#be2056;width:95%;height:16px}
 @media(max-height:400px){#note{font-size:14px;padding:5px}#note small{margin-bottom:2px}.play #no{height:min(calc(100dvh - 148px),calc(54px + var(--n)*7dvh))}}
+#replay{display:block;margin:12px auto 0;background:transparent;border:none;box-shadow:none;text-decoration:underline;font-size:15px}
 </style>
 <main>
 <header><i></i><i></i><i></i><span>pedido.exe</span></header>
@@ -73,6 +74,7 @@ function dodge(){
  place()
 }
 function say(text,label,fn){
+ $('#replay')?.remove()
  $('#msg').textContent=text
  next.hidden=!label
  next.textContent=label||''
@@ -120,6 +122,7 @@ yes.onclick=()=>{
  timer=setTimeout(()=>say('Erro 404. Interesse não encontrado.','OK',confirmNo),750)
 }
 box.onclose=()=>{
+ $('#replay')?.remove()
  clearInterval(timer)
  n=0;flipped=false
  bar.hidden=note.hidden=true
@@ -128,4 +131,27 @@ box.onclose=()=>{
  yes.removeAttribute('style')
 }
 window.addEventListener('resize',()=>{if(n)place()})
+function welcome(){
+ if(box.open||n||flipped)return
+ const key='murilo:visitas:final'
+ let visits=0
+ try{
+  visits=Number(localStorage.getItem(key))||0
+  localStorage.setItem(key,String(visits+1))
+ }catch{}
+ const messages=[
+ 'Voltou, Murilo? O “Sim” continua fugindo. Mas dessa vez eu deixei uma coisinha pra você no final. 🤍',
+ 'De novo por aqui, Murilo? Vou fingir que você voltou só pra tentar pegar o “Sim”.',
+ 'Murilo, já pode admitir que veio reler o final. Eu não conto pra ninguém. 🤍',
+ 'Olha quem voltou… Quer tentar a sorte com o “Sim” ou ir direto à parte que eu escrevi pra você?'
+ ]
+ say(messages[visits?1+(visits-1)%3:0],'Espiar o final',showError)
+ const replay=document.createElement('button')
+ replay.id='replay'
+ replay.textContent='Jogar desde o início'
+ replay.onclick=()=>box.close()
+ box.append(replay)
+}
+welcome()
+window.addEventListener('pageshow',e=>{if(e.persisted)welcome()})
 </script></html>
