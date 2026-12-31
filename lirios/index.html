@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lírios</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Lírios"><meta property="og:image" content="https://bycamillemartins.github.io/lirios/capa.jpg">
+<style>body{margin:0;background:black}video{width:100%;height:100vh;height:100dvh;display:block;object-fit:contain;cursor:pointer}</style></head>
+<body><video src="lirios.mp4" poster="capa.jpg" autoplay muted playsinline loop tabindex="0" aria-label="Buquê de lírios com uma borboleta azul. Toque para pausar ou continuar."></video>
+<script>
+const v=document.querySelector('video');
+function play(){v.play().catch(()=>v.controls=true)}
+function toggle(){if(!v.controls){if(v.paused)play();else v.pause()}}
+v.onclick=toggle;
+v.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}else play()
+</script></body></html>
