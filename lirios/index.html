@@ -47,11 +47,11 @@ section{border-top:1px solid #29212a}
 @media(max-height:780px){#code{height:7.75em}#lines{top:-3.1em;position:relative}}
 @media(max-height:610px){header,footer{height:30px}#clock{padding:0}#hint{margin:0}#stats,aside{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.active::after{animation:none}}
-</style><link rel="stylesheet" href="studio.css?v=31"></head>
-<body><main>
+</style><link rel="stylesheet" href="studio.css?v=40"><link rel="stylesheet" href="cinema.css?v=40"></head>
+<body class="film"><main>
 <div class="bouquet"><div id="clock"></div><div id="stats"></div>
 <div id="sky" tabindex="0" role="button" aria-label="Buquê de lírios. Arraste ou use as setas para girar. Toque ou pressione Enter para dispersar as pétalas.">
-<video preload="none" poster="capa.jpg" muted playsinline loop></video><canvas id="gpu"></canvas><canvas id="fx"></canvas><div id="boot">&gt; python lirios.py</div></div>
+<video preload="none" poster="capa.jpg" muted playsinline loop></video><canvas id="gpu"></canvas><canvas id="fx"></canvas><div id="boot">&gt; python main.py</div></div>
 <h1>Feliz Ano Novo!</h1><div id="hint">Arraste para girar · Toque para dispersar</div>
 <nav aria-label="Ferramentas">
 <button id="wire" aria-pressed="false">Wireframe</button>
@@ -85,6 +85,7 @@ function draw(i){
 <div id="sliders"></div><button class="action" id="reset">Restaurar padrão</button>
 </dialog>
 <dialog id="editor"><header>Código-fonte<button aria-label="Fechar código">×</button></header><div class="tabs"><button data-file="main.py"><span>✦</span> main.py</button><button data-file="particles.js"><span>{ }</span> particles.js</button><button data-file="shader.glsl"><span>◇</span> shader.glsl</button></div>
-<div id="source" tabindex="0"></div><textarea id="draft" hidden aria-label="Editar cópia local" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
+<button class="action" data-file="cinema.js">cinema.js · voo 3D</button><div id="source" tabindex="0"></div><textarea id="draft" hidden aria-label="Editar cópia local" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
 <div class="editbar"><button class="action" id="edit">Editar cópia</button><button class="action" id="download">Baixar</button><button class="action" id="restore">Original</button></div><p id="note">Edição temporária nesta aba. O código editado não é executado.</p><a id="github" target="_blank" rel="noopener">Abrir no GitHub ↗</a></dialog>
-<script src="studio.js?v=31"></script><script src="particles.js?v=31"></script></body></html>
+<script src="studio.js?v=40"></script><div id="movieControls"><button id="again" aria-label="Rever filme">↻</button><button id="hold" aria-label="Pausar filme">Ⅱ</button><button id="tools" aria-label="Abrir estúdio">&lt;/&gt;</button></div>
+<script src="cinema.js?v=40"></script><script src="particles.js?v=40"></script></body></html>

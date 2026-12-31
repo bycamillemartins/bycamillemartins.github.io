@@ -55,7 +55,7 @@ async function openSource(file){
  out.textContent='Carregando…';
  try{
   if(!sourceCache.has(file)){
-   const r=await fetch(file+'?v=31');if(!r.ok)throw Error();
+   const r=await fetch(file+'?v=40');if(!r.ok)throw Error();
    sourceCache.set(file,await r.text())
   }
   if(out.dataset.file===file){out.innerHTML=highlight(drafts[file]??sourceCache.get(file));out.scrollTop=out.scrollLeft=0}

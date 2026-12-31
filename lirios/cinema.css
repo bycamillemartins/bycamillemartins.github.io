@@ -1,0 +1,14 @@
+body.film{background:#000;overflow:hidden}
+.film main{display:block;width:100%;height:100dvh;min-height:0;padding:0;background:black}
+.film .bouquet{height:100%}
+.film #sky{width:100%;height:100%;background:black;overflow:hidden;outline:none}
+.film #sky canvas:not(#fx),.film video,.film section,.film .bouquet>:not(#sky){display:none}
+#movieControls{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));inset-inline:0;display:flex;align-items:center;justify-content:center;gap:8px;z-index:5}
+#movieControls button{height:38px;width:42px;font:17px monospace;color:#a69cac;opacity:.88}
+#movieControls button:hover{color:white}
+#movieControls #tools{width:auto;font-size:11px;letter-spacing:.09em;padding:0 10px}
+body:not(.film) #movieControls{position:fixed;top:1px;left:2px;right:auto;bottom:auto}
+body:not(.film) #movieControls button:not(#tools),body.immersive #movieControls{display:none}
+body:not(.film) #tools{background:#08070bde;border-radius:12px;color:#ffb9dc;font-size:10px;padding:3px}
+#boot{font-size:clamp(11px,3vw,15px);background:black;z-index:6}
+@media(max-height:550px){#movieControls{justify-content:flex-end;right:8px}}
