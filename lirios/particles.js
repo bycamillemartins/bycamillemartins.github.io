@@ -5,7 +5,7 @@ let W,H,D,paint,count=0,time=0,yaw=0,pitch=0,spin=0,paused=reduced,ready=false,v
 let engine='WebGL';let down=null,target=null,scatter=-10,age=0,frames=0,fps=0,stamp=0,flyX,flyY;
 const points=Array.from({length:95},()=>[Math.random(),Math.random(),Math.random()*tau]);
 function resize(){
- W=sky.clientWidth;H=sky.clientHeight;D=Math.min(2,devicePixelRatio||1);
+ W=sky.clientWidth;H=sky.clientHeight;D=Math.min(2,devicePixelRatio||1,Math.sqrt(1450000/Math.max(1,W*H)));
  for(const c of [fx,gpu]){c.width=Math.round(W*D);c.height=Math.round(H*D)}
  ctx.setTransform(D,0,0,D,0,0);flyX=W*.2;flyY=H*.59;
 }
@@ -120,7 +120,7 @@ function fireworks(){
 let surface=gpu;
 let old=0,start=0,previous=0;
 // Fall back to a timed frame when the browser throttles animation callbacks.
-let raf,timer;
+let raf,timer,slowFrames=0,stillKey="";
 function schedule(){
  if(document.hidden)return;
  const tick=()=>{cancelAnimationFrame(raf);clearTimeout(timer);if(!document.hidden)loop(performance.now())};
@@ -137,10 +137,22 @@ function loop(now){
  if(!ready){schedule();return}
  if(cinema){
   if(!filmPaused)filmTime=(filmTime+Math.min(dt,.15))%28.55;
-  filmFrame(filmTime);
+  const key=filmPaused?[W,H,filmTime,yaw,pitch].join('/'):null;
+  if(!filmPaused||key!==stillKey||age-party<7.2){
+   const begin=performance.now();
+   filmFrame(filmTime);
+   if(!filmPaused&&filmTime>3&&filmTime<21){
+    slowFrames=Math.max(0,slowFrames+(performance.now()-begin>24?1:-.5));
+    if(slowFrames>=7&&quality>43000){
+     quality=Math.max(43000,Math.floor(quality*.78));slowFrames=0
+    }
+   }
+   stillKey=key
+  }
   if(age-party<7)fireworks();
   schedule();return
  }
+ stillKey=null;
  if(!paused)time=videoMode?v.currentTime:(time+dt*cfg.speed)%8;
  const i=Math.min(239,Math.floor(time*30));draw(i);
  const angle=yaw+.29*Math.sin(time*tau/8);

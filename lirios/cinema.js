@@ -30,27 +30,40 @@ for(let i=0;i<380;i++){
  scales[i%3?0:5].push([r*cos(i),t*.77-.34,r*sin(i),0,0,t]);
  if(i<90)for(const side of [-1,1])scales[4].push([side*.16*t*t,-.29-t*.38,.1*t,0,0,t])
 }
+// Project the same 7,560 particles into a single transparent sprite.
+const wingSheet=document.createElement('canvas'),wingPen=wingSheet.getContext('2d');
+const shades=new Uint32Array([0xff923b18,0xffe95c18,0xffff8f17,0xffffd64b,0xffffea84,0xfffffce7]);
+let wingImage,wingPixels;
 function morpho(x,y,size,t,roll,bank){
- ctx.save();ctx.translate(x,y);ctx.rotate(roll);
+ const dim=size<50?192:size<104?384:640;
+ if(!wingImage||wingSheet.width!==dim){
+  wingSheet.width=wingSheet.height=dim;
+  wingImage=wingPen.createImageData(dim,dim);wingPixels=new Uint32Array(wingImage.data.buffer)
+ }
+ const dst=wingPixels,mid=dim/2,k=dim/3.4,points=scales,palette=shades;
+ dst.fill(0);
  const beat=sin(t*12.5+.3*sin(t*3));
- const palette=['#183b92','#185ce9','#178fff','#4bd6ff','#84eaff','#e7fcff'];
- const dot=Math.max(.7,size*.019);
  const ca=cos(bank),sa=sin(bank);
- for(let layer=0;layer<scales.length;layer++){
-  ctx.fillStyle=palette[layer];
-  for(const point of scales[layer]){
-   const [u,v,z,side,wing,seed]=point;
+ const dot=Math.max(.019,.66/size)*k;
+ for(let layer=0;layer<points.length;layer++){
+  const group=points[layer],color=palette[layer];
+  for(let i=0;i<group.length;i++){
+   const p=group[i],u=p[0],v=p[1],z=p[2],side=p[3],wing=p[4];
    const flap=.49+.78*beat-.16*wing+.16*v;
-   const X=side?side*(u*cos(flap)-z*sin(flap)):u;
-   const Z=side?u*sin(flap)+z*cos(flap):z;
+   const c=Math.cos(flap),s=Math.sin(flap);
+   const X=side?side*(u*c-z*s):u;
+   const Z=side?u*s+z*c:z;
    const depth=1/(1-.24*(Z*ca-X*sa));
-   const px=(X*ca+Z*sa)*depth;
-   const py=(v+.19*Z)*depth;
-   const d=dot*depth*(.62+seed);
-   ctx.fillRect(size*px,size*py,d,d)
+   const px=(mid+(X*ca+Z*sa)*depth*k)|0,py=(mid+(v+.19*Z)*depth*k)|0;
+   const d=Math.max(1,(dot*depth*(.62+p[5])+.5)|0);
+   if(px<0||py<0||px+d>dim||py+d>dim)continue;
+   for(let yy=0,m=py*dim+px;yy<d;yy++,m+=dim)
+    for(let xx=0;xx<d;xx++)dst[m+xx]=color
   }
  }
- ctx.restore()
+ wingPen.putImageData(wingImage,0,0);
+ ctx.save();ctx.translate(x,y);ctx.rotate(roll);
+ ctx.drawImage(wingSheet,-size*1.7,-size*1.7,size*3.4,size*3.4);ctx.restore()
 }
 function butterfly(dt){
  const follow=target&&age-target[2]<1.7,a=time*pi2/8;
@@ -77,6 +90,7 @@ for(const [n,stroke] of [two,zero,two,[[0,0],[.6,0],[.14,1]]].entries()){
 const filmBuffer=document.createElement('canvas'),paper=filmBuffer.getContext('2d');
 let raw,shorts,bases,targets=[],ink,filmTime=0,filmPaused=false,cinema=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let imageData,pixels,depthMap,tipX=0,tipY=0,codeLines=[],quality=86000;
+const filmData={};
 function prepareFilm(bytes){
  raw=new Uint8Array(bytes);shorts=new Int16Array(bytes);
  bases=[[0,0,0],...mesh.map(g=>[g[0][0]*24,(g[0][1]-620)*24,g[0][2]*24])];
@@ -87,6 +101,16 @@ function prepareFilm(bytes){
  const img=pen.getImageData(0,0,900,350).data;
  for(let y=0;y<350;y+=2)for(let x=0;x<900;x+=2)if(img[(900*y+x)*4+3]>95)targets.push([(x-450)/900,(y-175)/900]);
  for(let i=targets.length-1;i>0;i--){const j=(randomUnit()*(i+1))|0;[targets[i],targets[j]]=[targets[j],targets[i]]}
+ const normal=new Uint32Array(quality),bright=new Uint32Array(quality);
+ const gx=new Float32Array(quality),gy=new Float32Array(quality);
+ for(let i=0;i<quality;i++){
+  const k=i*10,r=raw[k+6],g=raw[k+7],b=raw[k+8];
+  normal[i]=0xff000000|(b<<16)|(g<<8)|r;
+  bright[i]=0xff000000|(Math.min(255,b+109)<<16)|(Math.min(255,g+109)<<8)|Math.min(255,r+109);
+  const goal=targets[i%targets.length];gx[i]=goal[0];gy[i]=goal[1]
+ }
+ Object.assign(filmData,{groups,shorts,raw,bases,normal,bright,gx,gy});
+ targets.length=0;
  codeLines=Array.from(document.querySelectorAll('#lines pre'),p=>p.textContent.replace(/^\d+/,''));
 }
 function textAt(text,x,y,size,color,align='center',face='monospace'){
@@ -95,27 +119,41 @@ function textAt(text,x,y,size,color,align='center',face='monospace'){
 function star(x,y,r,color){
  ctx.fillStyle=color;ctx.fillRect(x-r,y-.45,r*2,.9);ctx.fillRect(x-.45,y-r,.9,r*2)
 }
+const trail=document.createElement('canvas'),blue=trail.getContext('2d');
+let trailEnd=-1,trailScale=0,finished=false;
 function drawYear(t,x,y,unit){
  const end=Math.floor(clamp01((t-13)/5.4)*(penPath.length-1));
- ctx.save();ctx.globalAlpha=ease((t-13)*6);
- ctx.fillStyle='#62bfff';ctx.shadowColor='#177cff';ctx.shadowBlur=3;
- for(let i=0;i<=end;i++){
-  const [a,b,draw]=penPath[i];tipX=x+a*unit;tipY=y+b*unit;
-  if(!draw)continue;
-  const d=.85+unit*.012+.38*sin(i*72+t*3);
-  ctx.fillRect(tipX,tipY,d,d);
-  if(i%2===0)ctx.fillRect(tipX+2.3*cos(i*13),tipY+2*sin(i*37),.95,.95)
+ if(trailScale!==unit||end<trailEnd){
+  trailScale=unit;trailEnd=-1;trail.width=Math.ceil(7*unit+32);trail.height=Math.ceil(2*unit+32);
+  blue.setTransform(2,0,0,2,trail.width/2,16);
+  blue.fillStyle='#62bfff';blue.shadowColor='#177cff';blue.shadowBlur=6
  }
- ctx.restore()
+ for(let i=trailEnd+1;i<=end;i++){
+  const [a,b,draw]=penPath[i];if(!draw)continue;
+  const d=.85+unit*.012+.38*sin(i*72+t*3);
+  blue.fillRect(a*unit,b*unit,d,d);
+  if(i%2===0)blue.fillRect(a*unit+2.3*cos(i*13),b*unit+2*sin(i*37),.95,.95)
+ }
+ trailEnd=end;tipX=x+penPath[end][0]*unit;tipY=y+penPath[end][1]*unit;
+ ctx.save();ctx.globalAlpha=ease((t-13)*6);
+ ctx.drawImage(trail,x-trail.width/4,y-8,trail.width/2,trail.height/2);ctx.restore()
 }
 function renderFlower(t,cx,cy,scale,angle,tilt,progress){
- const ratio=Math.min(D,1.35,950/H,950/W),w=Math.round(W*ratio),h=Math.round(H*ratio);
+ const {groups,shorts,raw,bases,normal,bright,gx,gy}=filmData;
+ const n=quality;
+ const ratio=Math.min(D,1.35*Math.sqrt(quality/86000),950/H,950/W),w=Math.round(W*ratio),h=Math.round(H*ratio);
  if(!w||!h)return;
  if(!imageData||filmBuffer.width!==w||filmBuffer.height!==h){
-  filmBuffer.width=w;filmBuffer.height=h;imageData=paper.createImageData(w,h);
+  finished=false;filmBuffer.width=w;filmBuffer.height=h;imageData=paper.createImageData(w,h);
   pixels=new Uint32Array(imageData.data.buffer);depthMap=new Float32Array(w*h)
  }
- pixels.fill(0);depthMap.fill(-1e6);
+ if(finished&&progress===1){
+  ctx.drawImage(filmBuffer,0,0,W,H);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.32;
+  ctx.drawImage(ink,0,0,W,H);ctx.restore();return
+ }
+ finished=progress===1;
+ const out=pixels,zbuffer=depthMap;
+ out.fill(0);zbuffer.fill(-1e6);
  const ca=cos(angle),sa=sin(angle),cb=cos(tilt),sb=sin(tilt),s=scale*ratio/24;
  const unfold=new Float32Array(43),birth=new Float32Array(43);
  for(let id=1;id<=42;id++){
@@ -125,7 +163,7 @@ function renderFlower(t,cx,cy,scale,angle,tilt,progress){
  const expand=ease((t-1.55)/1.95),base=ease((t-2.4)/2.1);
  const flash=(t*123)|0,amount=Math.sin(progress*Math.PI),width=Math.min(W*.93,H*.91)*ratio;
  const destinationX=w*.5,destinationY=h*.51;
- for(let i=0;i<quality;i++){
+ for(let i=0;i<n;i++){
   const id=groups[i],j=i*5,k=i*10,seed=raw[k+9];
   if(seed>(id?birth[id]:base)*255)continue;
   let x=shorts[j],y=shorts[j+1],z=shorts[j+2];
@@ -138,24 +176,23 @@ function renderFlower(t,cx,cy,scale,angle,tilt,progress){
   let u=(cx*ratio+a*ds),v=(cy*ratio+(y*cb-b*sb)*ds);
   if(expand<1){u+=(1-expand)*(seed-127)*4;v+=(1-expand)*(i%319-160)*4}
   if(progress>0){
-   const goal=targets[i%targets.length];
-   u+=(destinationX+goal[0]*width-u)*progress+amount*(seed-127)*w*.0035;
-   v+=(destinationY+goal[1]*width-v)*progress+amount*(i%277-138)*h*.002;
+
+   u+=(destinationX+gx[i]*width-u)*progress+amount*(seed-127)*w*.0035;
+   v+=(destinationY+gy[i]*width-v)*progress+amount*(i%277-138)*h*.002;
   }
   const xx=u|0,yy=v|0;if(xx<0||yy<0||xx>=w-1||yy>=h-1)continue;
-  const m=xx+yy*w;if(depthMap[m]>zz)continue;depthMap[m]=zz;
-  const light=((seed+flash)&255)<13?109:0;
-  let color=0xff000000|(Math.min(255,raw[k+8]+light)<<16)|(Math.min(255,raw[k+7]+light)<<8)|Math.min(255,raw[k+6]+light);
+  const m=xx+yy*w;if(zbuffer[m]>zz)continue;zbuffer[m]=zz;
+  let color=((seed+flash)&255)<13?bright[i]:normal[i];
   if(progress>.5&&seed<progress*250)color=seed%3===0?0xffdda5ff:0xffeddfff;
-  pixels[m]=color;
-  if(progress<.91||width>520||seed%3===0)pixels[m+1]=pixels[m+w]=pixels[m+w+1]=color
+  out[m]=color;
+  if(progress<.91||width>520||seed%3===0)out[m+1]=out[m+w]=out[m+w+1]=color
  }
  paper.putImageData(imageData,0,0);
  ctx.drawImage(filmBuffer,0,0,W,H);
  ctx.save();ctx.globalAlpha=.32;ctx.globalCompositeOperation='lighter';
  const tiny=Math.max(1,Math.floor(w/9));
  if(!ink)ink=document.createElement('canvas');
- if(ink.width!==tiny){ink.width=tiny;ink.height=Math.max(1,Math.floor(h/9))}
+ if(ink.width!==tiny||ink.height!==Math.max(1,Math.floor(h/9))){ink.width=tiny;ink.height=Math.max(1,Math.floor(h/9))}
  const glow=ink.getContext('2d');glow.clearRect(0,0,ink.width,ink.height);
  glow.drawImage(filmBuffer,0,0,ink.width,ink.height);ctx.drawImage(ink,0,0,W,H);ctx.restore()
 }
@@ -230,7 +267,7 @@ function filmFrame(t){
    const l=index+i,px=land?Math.max(12,cx-w*.80):cx-w*.413,py=Math.min(H*.81,H-52-size*4.65)+size*1.55*i;
    const line=t>=10?wingSource[wingStart+i].trim():codeLines[l-1]||'';
    const fontSize=Math.min(size,w*.74/(.61*line.length));
-   textAt(String(t>=10?wingStart+i+33:l+1).padStart(3,'0'),px,py,size,'#857388','left');
+   textAt(String(t>=10?wingStart+i+37:l+1).padStart(3,'0'),px,py,size,'#857388','left');
    textAt(line,px+size*2.7,py,fontSize,i===step?'#ffd2e5':'#90a8bd','left')
   }ctx.restore()
  }
