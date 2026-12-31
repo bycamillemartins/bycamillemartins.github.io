@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pra você, Murilo ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;place-items:center;background:#ffc8dd radial-gradient(#eb95b277 1px,transparent 1.2px) 0 0/18px 18px;color:#590d32;font-family:Arial,sans-serif;text-align:center}
+main{width:min(90vw,465px);background:#fff2f6;border:2px solid;border-radius:12px;box-shadow:5px 6px #590d32;padding-bottom:32px}
+header{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#ffacc8;border-radius:10px 10px 0 0;border-bottom:2px solid;font:bold 14px monospace}
+i{width:11px;height:11px;background:#fff2f6;border:1.6px solid;border-radius:50%}
+span{margin-left:auto}
+svg{width:88px;margin:32px auto 0;display:block;transform:rotate(-7deg)}
+h1{font-size:clamp(22px,5.6vw,32px);letter-spacing:-.04em;margin:18px 0 26px}
+b{display:block;font:italic bold 1.65em Georgia;color:#be2056;margin-bottom:4px}
+section{display:flex;align-items:center;justify-content:center;gap:18px}
+button{font:bold 17px Arial;color:inherit;cursor:pointer;background:white;border:2px solid;border-radius:9px;box-shadow:3px 4px #590d32;height:46px;width:84px;touch-action:manipulation}
+#no{background:#ff94b9;width:115px;height:54px;font-size:21px}
+#no:active,dialog button:active{transform:translate(2px,3px);box-shadow:none}
+div{width:84px;height:46px}
+dialog{color:inherit;border:2px solid;border-radius:12px;background:#fff2f6;width:min(85vw,350px);box-shadow:5px 6px;padding:22px}
+dialog::backdrop{background:#51082955}
+p{font-size:19px;line-height:1.4;margin:0 0 20px}
+@media(max-height:530px){svg{display:none}main{padding-bottom:14px}h1{margin:12px 0;font-size:22px}}
+</style>
+<main>
+<header><i></i><i></i><i></i><span>pedido.exe</span></header>
+<svg viewBox="0 0 100 76" aria-hidden="true">
+<g stroke="#590d32" stroke-width="3" stroke-linejoin="round">
+<rect x="7" y="10" width="86" height="60" rx="5" fill="#ffb5ce"/>
+<path d="M9 68L50 33 91 68" fill="#ffd5e4"/>
+<path d="M8 13L50 47 92 13" fill="#fffaf5"/>
+<path d="M50 57L35 42Q27 24 43 25Q48 25 50 30Q53 25 59 25Q74 26 65 42Z" fill="#fa497b"/>
+</g></svg>
+<h1><b>Murilo,</b> quer namorar comigo?</h1>
+<section><div><button id="yes">Sim</button></div><button id="no">Não</button></section>
+</main>
+<dialog><p>Nem pra insistir um pouquinho, Murilo? 🤨</p><form method="dialog"><button>OK</button></form></dialog>
+<script>
+const yes=document.querySelector('#yes'),no=document.querySelector('#no'),box=document.querySelector('dialog')
+function escapeButton(){
+ const r=yes.getBoundingClientRect(),avoid=no.getBoundingClientRect(),title=document.querySelector('h1').getBoundingClientRect()
+ const free=(x,y,a)=>x+98<a.left||x>a.right+14||y+60<a.top||y>a.bottom+14
+ for(let n=0;n<300;n++){
+ const x=10+Math.random()*(innerWidth-108),y=10+Math.random()*(innerHeight-70)
+ if(free(x,y,avoid)&&free(x,y,r)&&(n>200||free(x,y,title))){
+ Object.assign(yes.style,{position:'fixed',left:x+'px',top:y+'px'})
+ return
+ }
+ }
+}
+yes.onpointerenter=e=>{if(e.pointerType==='mouse')escapeButton()}
+yes.onpointerdown=e=>{e.preventDefault();escapeButton()}
+yes.onclick=e=>{if(!e.detail)escapeButton()}
+no.onclick=()=>box.showModal()
+box.onclose=()=>yes.removeAttribute('style')
+window.onresize=()=>yes.removeAttribute('style')
+</script></html>
