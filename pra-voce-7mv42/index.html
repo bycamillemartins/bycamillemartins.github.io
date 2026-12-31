@@ -89,9 +89,18 @@ function analyze(){
  if(bar.value>=100){
  clearInterval(timer)
  bar.hidden=true
- say('Reprovado.','Recorrer',()=>say('Brincadeira, Murilo. Ou não.','Tentar de novo',()=>box.close()))
+ say('Reprovado.','Recorrer',showError)
  }
  },95)
+}
+function showError(){
+ say('Murilo, o sistema encontrou um erro…','Qual?',()=>{
+  say('Você não deveria ser tão legal assim. A gente ainda está se conhecendo e eu já gosto de ter você por perto.','Isso é um problema?',()=>{
+   say('Ainda não. Mas você tem um potencial preocupante de se tornar alguém muito especial pra mim.','Como resolver?',()=>{
+    say('Não quero resolver. Gostei desse erro. 🤍','Jogar de novo',()=>box.close())
+   })
+  })
+ })
 }
 function confirmNo(){
  say('Tem certeza que não quer?','Tenho',()=>say('Que bom, eu também não.','Ué?',analyze))
