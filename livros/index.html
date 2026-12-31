@@ -597,6 +597,28 @@ html[data-theme="dark"] #library-return-note{background:#302923;color:#f4efe5}
 #bookShelf.spines .display-edition[data-edition="mal-de-mim"] a{aspect-ratio:728/1024;background:#ece7da;box-shadow:2px 0 0 #ded8cc,4px 0 0 #c9c3b8,6px 3px 6px #0003}
 @media(min-width:701px){#bookShelf.spines[data-edition-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:700px){#bookShelf.spines[data-edition-count="5"]{grid-template-columns:repeat(2,minmax(0,1fr))}#bookShelf.spines[data-edition-count="5"]>.display-edition{height:clamp(137px,43vw,186px)!important;padding:6px 5px 9px!important;margin-bottom:100px!important}}
+
+/* Mal de mim: yellow editorial identity, scoped to this book. */
+#mal-de-mim{--mal-yellow:#f4cb13;--mal-gold:#a47b00;--mal-cream:#fff8dc;--mal-ink:#302709}
+#mal-de-mim .linger-feature{border-color:#c7a745;background:#fff8dc}
+#mal-de-mim .linger-stage{background:radial-gradient(ellipse at 50% 35%,#ffeb91 0%,#e7bd35 54%,#b58d1f 100%);color:#2d250b}
+#mal-de-mim .linger-copy{color:#302709}
+#mal-de-mim .linger-copy h4{color:#302709;text-decoration:underline;text-decoration-color:#e4bd1a;text-decoration-thickness:.13em;text-underline-offset:.13em;margin-bottom:24px}
+#mal-de-mim .linger-copy .linger-quote{color:#765500}
+#mal-de-mim .linger-copy .small{color:#6d571b}
+#mal-de-mim .linger-edition{color:#302709}
+#mal-de-mim .linger-copy .plain{color:#674d00}
+#mal-de-mim .linger-copy .linger-actions .btn{color:#302709;background:#fffbee;border-color:#b89830}
+#mal-de-mim .linger-copy .linger-actions .btn:first-child,#mal-de-mim .linger-copy .linger-actions .quick-favorite[aria-pressed=true]{background:#f5ca16;border-color:#9f7b00;color:#241e0b}
+.mal-flip .flip-label{background:#f9d739!important;border-color:#8b6a09!important;color:#251e09!important}
+.mal-flip .flip-label:hover{background:#ffdf4f!important}
+#bookShelf .display-edition[data-edition="mal-de-mim"] .edition-caption>span:nth-child(2){color:#7a5800;background:#f5d746;padding:2px 7px;border-radius:2px}
+#bookShelf .shelf-item[data-slug="mal-de-mim"] .shelf-info p{color:#846000}
+html[data-theme="dark"] #mal-de-mim .linger-feature{background:#342d1b;border-color:#89712d}
+html[data-theme="dark"] #mal-de-mim .linger-copy,html[data-theme="dark"] #mal-de-mim .linger-copy h4{color:#fdf4ce}
+html[data-theme="dark"] #mal-de-mim .linger-copy .linger-quote,html[data-theme="dark"] #mal-de-mim .linger-copy .small,html[data-theme="dark"] #mal-de-mim .linger-copy .plain{color:#e9cc72}
+html[data-theme="dark"] #mal-de-mim .linger-copy .linger-actions .btn:not(:first-child):not([aria-pressed=true]){background:#43391f;color:#ffedb0;border-color:#947b35}
+html[data-theme="dark"] #bookShelf .shelf-item[data-slug="mal-de-mim"] .shelf-info p{color:#f0d262}
 </style></head>
 <body><dialog id="camilleInteractiveOpening" aria-label="Abertura da biblioteca"><div class="opening-content"><button class="opening-mark" id="openingButterfly" type="button" aria-label="Tocar na borboleta para descobrir um recado"><svg class="opening-signature" viewBox="90 35 280 190" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path pathLength="1" d="M219 101 C234 55 158 69 121 115 C82 162 92 212 143 218 C185 225 213 184 249 167 C278 153 303 171 326 148"/><g class="opening-butterfly"><g transform="translate(-45 0)"><path pathLength="1" d="M371 148 C353 121 322 76 329 49 C334 28 363 46 382 76 C398 102 393 134 371 148 C352 143 326 142 325 159 C322 179 351 181 371 148"/><path pathLength="1" d="M371 148 Q390 130 396 111 M390 128 Q397 111 405 113"/></g></g></svg></button><p id="openingMessage" aria-live="polite">Toque na borboleta.</p><button type="button" id="openingEnter">Entrar</button></div></dialog><script id="camille-interactive-opening-script">(()=>{'use strict';const d=document.getElementById('camilleInteractiveOpening'),mark=document.getElementById('openingButterfly'),message=document.getElementById('openingMessage'),enter=document.getElementById('openingEnter'),root=document.documentElement;
 if(!d||typeof d.showModal!=='function'||window.self!==window.top||!root.hasAttribute('data-camille-app')||!['/livros/','/livros/index.html'].includes(location.pathname)||location.hash)return;
