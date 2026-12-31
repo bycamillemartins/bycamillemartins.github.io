@@ -4,20 +4,25 @@
 <title>Lírios · Python</title><meta name="robots" content="noindex">
 <meta property="og:title" content="Lírios · 356.240 pontos em Python"><meta property="og:image" content="https://bycamillemartins.github.io/lirios/capa.jpg">
 <style>
+html,body{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}body{margin:0;background:#000;color:#eee;font:13px monospace}
-main{margin:auto;height:100vh;height:100dvh;min-height:500px;display:grid;grid-template-rows:minmax(0,1fr) auto;width:min(94%,510px);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+main{margin:auto;height:100vh;height:100dvh;min-height:500px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;width:min(94%,510px);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+main>*,#code,#lines{min-width:0;max-width:100%}
+section{contain:inline-size;overflow:hidden}
 video{width:100%;height:100%;object-fit:contain;cursor:pointer;min-height:0}
-section{font-size:clamp(9px,min(2.72vw,1.65vh),14px);line-height:1.55}
+section{font-size:clamp(10px,3.15vw,14px);line-height:1.55}
 header,footer{display:flex;align-items:center;gap:9px;height:36px}
 a{color:#fff;text-decoration:none;font-size:1.14em;font-weight:bold}a:hover{text-decoration:underline}
 a span{color:#ffabd1}small{color:#bcb8c5;margin-left:auto;font-size:11px}
 #code{height:13.95em;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 #lines{transition:transform .22s ease}
-pre{font:inherit;margin:0;color:#d3d1dc;height:1.55em}
-i{display:inline-block;width:4ch;text-align:right;margin-right:1.6ch;font-style:normal;color:#797783}
+pre{overflow:hidden;font:inherit;margin:0;color:#d3d1dc;height:1.55em}
+i{display:inline-block;width:3.6ch;text-align:right;margin-right:1ch;font-style:normal;color:#797783}
 .active{background:linear-gradient(90deg,#ff85bb22,transparent);box-shadow:inset 2px 0 #ff91bf}.active i,.k,.ow{color:#ff95bf}
 .mf,.mi{color:#ffc591}.nb,.nf,.nc,.fun{color:#8cdbff}.s1,.s2{color:#95debf}
 button{background:none;border:0;color:#ffacd3;font-size:15px;width:34px;height:36px;cursor:pointer}input{width:0;flex:1;accent-color:#f69cc4;cursor:pointer;height:30px}output{font-size:11px;color:#bbb9c7}b{color:#eee;font-weight:400}
+@media(max-height:710px){#code{height:10.85em}#lines{position:relative;top:-1.55em}}
+@media(orientation:landscape) and (max-height:530px){main{min-height:300px;width:96%;grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-rows:minmax(0,1fr);align-items:center}section{font-size:min(1.85vw,13px)}}
 @media(prefers-reduced-motion:reduce){#lines{transition:none}}
 </style></head>
 <body><main>
