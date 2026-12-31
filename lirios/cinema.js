@@ -35,7 +35,7 @@ const wingSheet=document.createElement('canvas'),wingPen=wingSheet.getContext('2
 const shades=new Uint32Array([0xff923b18,0xffe95c18,0xffff8f17,0xffffd64b,0xffffea84,0xfffffce7]);
 let wingImage,wingPixels;
 function morpho(x,y,size,t,roll,bank){
- const dim=size<50?192:size<104?384:640;
+ const dim=size<50?288:size<104?512:896;
  if(!wingImage||wingSheet.width!==dim){
   wingSheet.width=wingSheet.height=dim;
   wingImage=wingPen.createImageData(dim,dim);wingPixels=new Uint32Array(wingImage.data.buffer)
@@ -44,7 +44,7 @@ function morpho(x,y,size,t,roll,bank){
  dst.fill(0);
  const beat=sin(t*12.5+.3*sin(t*3));
  const ca=cos(bank),sa=sin(bank);
- const dot=Math.max(.019,.66/size)*k;
+ const dot=Math.max(.017,.6/size)*k;
  for(let layer=0;layer<points.length;layer++){
   const group=points[layer],color=palette[layer];
   for(let i=0;i<group.length;i++){
@@ -57,8 +57,14 @@ function morpho(x,y,size,t,roll,bank){
    const px=(mid+(X*ca+Z*sa)*depth*k)|0,py=(mid+(v+.19*Z)*depth*k)|0;
    const d=Math.max(1,(dot*depth*(.62+p[5])+.5)|0);
    if(px<0||py<0||px+d>dim||py+d>dim)continue;
-   for(let yy=0,m=py*dim+px;yy<d;yy++,m+=dim)
-    for(let xx=0;xx<d;xx++)dst[m+xx]=color
+   const radius=d*.5;
+   for(let yy=0,m=py*dim+px;yy<d;yy++,m+=dim){
+    const dy=yy+.5-radius;
+    for(let xx=0;xx<d;xx++){
+     const dx=xx+.5-radius;
+     if(dx*dx+dy*dy<=radius*radius)dst[m+xx]=color
+    }
+   }
   }
  }
  wingPen.putImageData(wingImage,0,0);
@@ -89,7 +95,7 @@ for(const [n,stroke] of [two,zero,two,[[0,0],[.6,0],[.14,1]]].entries()){
 }
 const filmBuffer=document.createElement('canvas'),paper=filmBuffer.getContext('2d');
 let raw,shorts,bases,targets=[],ink,filmTime=0,filmPaused=false,cinema=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let imageData,pixels,depthMap,tipX=0,tipY=0,codeLines=[],quality=86000;
+let imageData,pixels,depthMap,tipX=0,tipY=0,codeLines=[],quality=164000;
 const filmData={};
 function prepareFilm(bytes){
  raw=new Uint8Array(bytes);shorts=new Int16Array(bytes);
@@ -99,7 +105,7 @@ function prepareFilm(bytes){
  pen.font='italic 152px Georgia,serif';pen.fillText('Feliz',450,137);
  pen.font='italic 165px Georgia,serif';pen.fillText('Ano Novo!',450,305,865);
  const img=pen.getImageData(0,0,900,350).data;
- for(let y=0;y<350;y+=2)for(let x=0;x<900;x+=2)if(img[(900*y+x)*4+3]>95)targets.push([(x-450)/900,(y-175)/900]);
+ for(let y=0;y<350;y++)for(let x=0;x<900;x++)if(img[(900*y+x)*4+3]>95)targets.push([(x-450)/900,(y-175)/900]);
  for(let i=targets.length-1;i>0;i--){const j=(randomUnit()*(i+1))|0;[targets[i],targets[j]]=[targets[j],targets[i]]}
  const normal=new Uint32Array(quality),bright=new Uint32Array(quality);
  const gx=new Float32Array(quality),gy=new Float32Array(quality);
@@ -141,14 +147,14 @@ function drawYear(t,x,y,unit){
 function renderFlower(t,cx,cy,scale,angle,tilt,progress){
  const {groups,shorts,raw,bases,normal,bright,gx,gy}=filmData;
  const n=quality;
- const ratio=Math.min(D,1.35*Math.sqrt(quality/86000),950/H,950/W),w=Math.round(W*ratio),h=Math.round(H*ratio);
+ const ratio=D,w=Math.round(W*ratio),h=Math.round(H*ratio);
  if(!w||!h)return;
  if(!imageData||filmBuffer.width!==w||filmBuffer.height!==h){
   finished=false;filmBuffer.width=w;filmBuffer.height=h;imageData=paper.createImageData(w,h);
   pixels=new Uint32Array(imageData.data.buffer);depthMap=new Float32Array(w*h)
  }
  if(finished&&progress===1){
-  ctx.drawImage(filmBuffer,0,0,W,H);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.32;
+  ctx.drawImage(filmBuffer,0,0,W,H);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.4;
   ctx.drawImage(ink,0,0,W,H);ctx.restore();return
  }
  finished=progress===1;
@@ -185,11 +191,12 @@ function renderFlower(t,cx,cy,scale,angle,tilt,progress){
   let color=((seed+flash)&255)<13?bright[i]:normal[i];
   if(progress>.5&&seed<progress*250)color=seed%3===0?0xffdda5ff:0xffeddfff;
   out[m]=color;
-  if(progress<.91||width>520||seed%3===0)out[m+1]=out[m+w]=out[m+w+1]=color
+  if(progress<.91||width>900||seed%5===0)out[m+1]=out[m+w]=out[m+w+1]=color;
+  if(progress<.91&&seed<28&&xx>0&&yy>0){out[m-1]=out[m-w]=color}
  }
  paper.putImageData(imageData,0,0);
  ctx.drawImage(filmBuffer,0,0,W,H);
- ctx.save();ctx.globalAlpha=.32;ctx.globalCompositeOperation='lighter';
+ ctx.save();ctx.globalAlpha=.4;ctx.globalCompositeOperation='lighter';
  const tiny=Math.max(1,Math.floor(w/9));
  if(!ink)ink=document.createElement('canvas');
  if(ink.width!==tiny||ink.height!==Math.max(1,Math.floor(h/9))){ink.width=tiny;ink.height=Math.max(1,Math.floor(h/9))}
