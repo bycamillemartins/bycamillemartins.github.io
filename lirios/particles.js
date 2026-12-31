@@ -183,7 +183,7 @@ async function init(){
   };
   const [bytes,ids,grid,shaderText]=await Promise.all([
    load('petalas.bin','arrayBuffer'),load('groups.bin','arrayBuffer'),
-   load('mesh.json','json'),load('shader.glsl?v=40','text')
+   load('mesh.json','json'),load('shader.glsl?v=41','text')
   ]);
   groups=new Uint8Array(ids);mesh=grid;vertex=shaderText;
   if(bytes.byteLength!==3562400||ids.byteLength!==356240||mesh.length!==42)throw Error('size');

@@ -98,7 +98,7 @@ function star(x,y,r,color){
 function drawYear(t,x,y,unit){
  const end=Math.floor(clamp01((t-13)/5.4)*(penPath.length-1));
  ctx.save();ctx.globalAlpha=ease((t-13)*6);
- ctx.fillStyle='#62bfff';ctx.shadowColor='#177cff';ctx.shadowBlur=5;
+ ctx.fillStyle='#62bfff';ctx.shadowColor='#177cff';ctx.shadowBlur=3;
  for(let i=0;i<=end;i++){
   const [a,b,draw]=penPath[i];tipX=x+a*unit;tipY=y+b*unit;
   if(!draw)continue;
@@ -123,7 +123,7 @@ function renderFlower(t,cx,cy,scale,angle,tilt,progress){
   unfold[id]=ease((t-onset)/1.95);birth[id]=ease((t-onset+.18)*2);
  }
  const expand=ease((t-1.55)/1.95),base=ease((t-2.4)/2.1);
- const flash=(t*123)|0,amount=Math.sin(progress*Math.PI),width=Math.min(W*.93,H*1.24)*ratio;
+ const flash=(t*123)|0,amount=Math.sin(progress*Math.PI),width=Math.min(W*.93,H*.91)*ratio;
  const destinationX=w*.5,destinationY=h*.51;
  for(let i=0;i<quality;i++){
   const id=groups[i],j=i*5,k=i*10,seed=raw[k+9];
@@ -207,7 +207,7 @@ function filmFrame(t){
  if(t>1.45&&t<5.7)blueprint(t,x,y,s,a,tilt);
  if(t>2.35)renderFlower(t,x,y,s,a,tilt,progress);
  const unit=Math.min(W*.20,H*.106);
- if(t>=13)drawYear(t,cx,H*.059+ease((t-19)/3)*H*.15,unit);
+ if(t>=13)drawYear(t,cx,H*.059+ease((t-19)/3)*H*.125,unit);
  if(t>5.25){
   const enter=ease((t-5.25)/1.4),near=ease((t-8.2)/2)*(1-ease((t-10.9)/2));
   let bx=cx+w*(.34*cos((t-6)*.89)-.54*(1-enter)),by=H*(.42+.205*sin((t-6)*1.1));
@@ -216,8 +216,8 @@ function filmFrame(t){
   bx+=((t<13?cx-unit*1.51:tipX)-bx)*pull;
   by+=((t<13?H*.059+unit*.23:tipY)-by)*pull;
   const leave=ease((t-18.4)/2);
-  bx+=(cx+w*.17-bx)*leave;by+=(H*.725-by)*leave;
-  const size=w*(.107+.19*near-.063*pull+.037*leave);
+  bx+=(cx+w*.17-bx)*leave;by+=(H*.724-by)*leave;
+  const size=w*(.107+.19*near-.063*pull+.023*leave);
   if(t>18.4&&t<20.4)bx+=w*.29*sin(leave*Math.PI);
   morpho(bx,by,size,t,.3*sin(t*2),.42*sin(t*1.4))
  }
@@ -227,7 +227,7 @@ function filmFrame(t){
   ctx.save();ctx.globalAlpha=ease(t-2)*(1-ease(t-18.2))*.8;
   const step=Math.floor(t*3)%4;
   for(let i=0;i<4;i++){
-   const l=index+i,px=land?Math.max(6,cx-w*.88):cx-w*.413,py=H*.81+size*1.55*i;
+   const l=index+i,px=land?Math.max(12,cx-w*.80):cx-w*.413,py=Math.min(H*.81,H-52-size*4.65)+size*1.55*i;
    const line=t>=10?wingSource[wingStart+i].trim():codeLines[l-1]||'';
    const fontSize=Math.min(size,w*.74/(.61*line.length));
    textAt(String(t>=10?wingStart+i+33:l+1).padStart(3,'0'),px,py,size,'#857388','left');
