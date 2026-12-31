@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Thyago • Renovação de contrato</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#742738,#310d19);color:#322124;font:16px Arial,sans-serif;padding:24px 14px}
+main{width:min(100%,550px);min-width:0;background:#fffaf0;padding:clamp(20px,5vw,42px);box-shadow:0 6px #d9c9b8,0 10px #f5ecde,0 28px 50px #19000b66}
+header,footer,.line,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,.line,.stamp{font:bold 11px/1.45 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#81223b}
+header{border-bottom:3px double;padding-bottom:14px}
+svg{width:50px;height:46px;flex:none}
+footer{border-top:1px solid #ccbdb2;margin-top:26px;padding-top:14px;color:#79635f;font-size:10px}
+.line{margin:26px 0 16px}
+h1{font:normal clamp(28px,5.6vw,39px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:0 0 22px;text-wrap:pretty}
+h1:focus{outline:none}p{line-height:1.5}strong{color:#85233c}
+button{cursor:pointer;display:flex;gap:12px;align-items:center;padding:15px 13px;width:100%;background:transparent;color:inherit;border:1px solid #bdaaa3;margin-top:10px;font:16px/1.35 Arial,sans-serif;text-align:left;touch-action:manipulation}
+button i{font:bold 14px monospace;color:#86283b}
+button:hover,button:focus-visible{background:#f7e6df;border-color:#85233c}
+button.next{background:#791c35;color:#fffaf0;justify-content:space-between;border:0;margin-top:24px;font-weight:bold}
+.next:after{content:'→';font-size:20px}
+.next:hover{background:#571029}
+dl div{padding:11px 0;border-bottom:1px dotted #c7b3a9;align-items:baseline}dd{margin:0;text-align:right;font-weight:bold;color:#791c35}
+.stamp{border:3px double;padding:6px 12px;font-size:18px;width:fit-content;margin:26px auto;transform:rotate(-5deg)}
+blockquote{font:italic 25px/1.25 Georgia,serif;text-align:center;margin:20px 0;color:#791c35}
+@media(max-width:430px){dl div{display:block}dd{text-align:left;margin-top:4px}.line{font-size:10px}}
+</style></head>
+<body><main><header><svg viewBox="0 0 54 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="25" cy="25" r="23"/><circle cx="25" cy="25" r="19"/><path fill="currentColor" d="M25 36C4 22 19 11 25 20C32 11 46 22 25 36Z"/></svg><div>Departamento de<br>Recursos Afetivos</div><span style="margin-left:auto">RH / 01</span></header>
+<section id="page"></section><footer><span>Uso interno</span><span>Thyago • Namorado</span></footer></main>
+<script>
+const panel=document.querySelector('#page')
+const qs=[
+['Quando sua namorada diz que não quer nada, o que você faz?',[
+['Não compro nada.','E quando o seu lanche chegar, metade dele vai ser meu.'],
+['Compro mesmo assim.','Excelente. Você entendeu que “não quero nada” é só o nome do meu pedido.'],
+['Começo a pedir desculpas preventivamente.','Desculpa aceita. E o meu lanche?']]],
+['Sua namorada está irritada. Qual é o motivo?',[
+['Não sei.','Agora são dois motivos.'],
+['Eu.','Gosto de ver que você consegue trabalhar sem supervisão.'],
+['Provavelmente alguma coisa que fiz em 2023.','Eu tinha esquecido. Obrigada por lembrar.']]],
+['Você acredita que conseguiria encontrar alguém melhor?',[
+['Sim.','Interessante. Sua resposta será encaminhada ao departamento de término.'],
+['Não.','Correto. Inclusive, fui eu que elaborei o gabarito.'],
+['Prefiro preservar minha integridade física.','O jurídico pediu pra gente pular essa.']]]
+]
+function show(tag,title,body=''){
+ panel.innerHTML='<div class="line"><span>'+tag+'</span><span>Thyago</span></div><h1 tabindex="-1">'+title+'</h1>'+body
+ panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function add(label,fn,i){
+ const b=document.createElement('button')
+ if(i===undefined)b.className='next'
+ else b.innerHTML='<i>'+'ABC'[i]+'.</i>'
+ b.append(label);b.onclick=fn;panel.append(b)
+}
+function start(){
+ show('Avaliação de desempenho','Thyago, seu contrato de namoro está em processo de renovação.','<p>São três perguntas. Responda com sinceridade.</p><p><strong>Avaliadora:</strong> sua namorada.<br><strong>Imparcialidade:</strong> nenhuma.</p>')
+ add('Iniciar avaliação',()=>ask(0))
+}
+function ask(i){
+ const [q,choices]=qs[i]
+ show('Pergunta 0'+(i+1)+' / 03',q)
+ choices.forEach(([a,r],j)=>add(a,()=>{
+ show('Parecer da avaliadora',r,'<p>Você respondeu “'+a+'”</p>')
+ add(i===2?'Consultar resultado':'Próxima pergunta',()=>i===2?end():ask(i+1))
+ },j))
+}
+function end(){
+ show('Parecer final','Desempenho de Thyago','<dl><div><dt>Beleza</dt><dd>Aprovado</dd></div><div><dt>Paciência</dt><dd>Satisfatória</dd></div><div><dt>Capacidade de adivinhar pensamentos</dt><dd>Decepcionante</dd></div><div><dt>Desempenho na cama</dt><dd>Informação confidencial</dd></div></dl><div class="stamp">Contrato renovado</div><blockquote>Contrato renovado por tempo indeterminado. Infelizmente, eu te amo pra caralho.</blockquote>')
+ add('Refazer avaliação',start)
+}
+start()
+</script></body></html>
