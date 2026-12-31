@@ -1,101 +1,79 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Ramon • Teste de amizade</title>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Ramon • Avaliação individual</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:18px;background-color:#b4d4ff;background-image:linear-gradient(#fff5 1px,transparent 1px),linear-gradient(90deg,#fff5 1px,transparent 1px);background-size:28px 28px;color:#141b3d;font:17px Arial,sans-serif}
-main{width:min(100%,450px);min-width:0;border:3px solid;border-radius:15px;background:#fffdf3;box-shadow:6px 7px #141b3d;text-align:center;overflow:hidden}
-header{display:flex;justify-content:space-between;background:#2a4ad8;color:white;border-bottom:3px solid #141b3d;padding:13px 16px;font:bold 15px monospace}
-article{padding:clamp(16px,5vw,32px)}
-svg{width:94px;transform:rotate(-7deg);margin-bottom:12px}
-small{display:block;font:bold 13px monospace;letter-spacing:1px;color:#2947bf}
-h1{font:bold clamp(23px,6.7vw,33px)/1.12 Arial;letter-spacing:-.04em;margin:12px 0 21px;text-wrap:balance}
-p{line-height:1.4;margin:14px 0 22px;text-wrap:balance}
-section{display:grid;gap:12px}
-button{padding:14px 12px;background:#ffdc59;border:2px solid;border-radius:9px;box-shadow:3px 4px #141b3d;font:bold 17px Arial;color:inherit;cursor:pointer;touch-action:manipulation}
-button:active{box-shadow:none;translate:2px 3px}
-.choice{background:#e3edff;text-align:left}
-.choice:hover,.choice:focus-visible{background:#ffdf65}
-#arena{position:relative;height:124px;margin:0 auto;width:100%}
-#yes{position:absolute;min-width:79px;left:calc(50% - 40px);top:34px}
-#no{background:#2a4ad8;color:white;border-color:#141b3d;width:100%}
-#remark{margin:0;min-height:44px;font:bold 15px/1.3 monospace}
-progress{accent-color:#2a4ad8;width:100%;height:24px}
-.stamp{border:3px solid #bc2c21;color:#bc2c21;font:bold 25px monospace;transform:rotate(-5deg);display:inline-block;padding:5px 10px;margin:8px auto}
-@media(max-height:650px){svg{width:55px}article{padding:14px}h1{margin:8px 0;font-size:23px}}
-@media(max-height:470px){svg,header{display:none}body{padding:8px}article{padding:9px}#remark{min-height:24px}button{padding:11px}}
-</style>
-<main><header>amizade.exe <span aria-hidden="true">—　□　×</span></header>
-<article>
-<svg viewBox="0 0 96 88" aria-hidden="true" fill="#141b3d">
-<circle cx="48" cy="44" r="39" stroke="#141b3d" stroke-width="4" fill="#ffdc59"/>
-<path d="M3 29h90v6h-5v11h-5v5H59v-5h-5V36H42v10h-5v5H13v-5H8V35H3Z"/>
-<path d="M15 41l7-7m1 9 9-9m29 7 7-7m1 9 9-9" stroke="white" stroke-width="3"/>
-<path d="M30 60q22 17 36-3" fill="none" stroke="#141b3d" stroke-width="4" stroke-linecap="round"/></svg>
-<div id="stage" aria-live="polite"></div></article></main>
+body{background:#0d0d0e;color:#f1efe9;margin:0;min-height:100svh;display:grid;place-items:center;font:16px Arial,sans-serif}
+main{width:min(89vw,620px);padding:34px 0}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer,small,.line,button span{font:12px/1.45 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
+header{border-bottom:1px solid #797875;padding-bottom:16px}
+header b{font-size:14px;letter-spacing:.12em}
+.bar{height:28px;width:90px;background:repeating-linear-gradient(90deg,#dedcd6 0 2px,transparent 2px 5px,#dedcd6 5px 6px,transparent 6px 9px,#dedcd6 9px 14px,transparent 14px 16px,#dedcd6 16px 17px,transparent 17px 20px)}
+.line{margin:26px 0 18px;color:#b6b5b0}
+em{font-style:normal;color:#ff7665}
+h1{font:normal clamp(30px,5.7vw,46px)/1.11 Georgia,serif;letter-spacing:-.025em;margin:0 0 28px;text-wrap:pretty}
+h1:focus{outline:0}
+button{border:1px solid #525254;background:#171719;color:inherit;width:100%;font:17px/1.35 Arial,sans-serif;text-align:left;cursor:pointer;padding:16px;display:flex;align-items:center;gap:17px;margin:10px 0;touch-action:manipulation}
+button span{color:#b8b6b3}
+button:after{content:'↗';margin-left:auto}
+button:hover,button:focus-visible{background:#28282a;border-color:#eee}
+button.go{background:#e8e6df;color:#141415;font-weight:bold;margin-top:26px}
+button.go:after{content:'→'}
+footer{color:#aaa9a6;margin-top:28px;border-top:1px solid #464648;padding-top:14px;font-size:10px}
+p{font:18px/1.45 Arial,sans-serif;color:#cccbc6}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #414144;padding:13px 0;align-items:baseline}
+dt{color:#bcbcb9}dd{margin:0;text-align:right;font-weight:bold}
+blockquote{font:normal clamp(22px,4.5vw,29px)/1.26 Georgia,serif;border-left:3px solid #ff6956;padding-left:18px;margin:24px 0}
+@media(max-width:480px){dl div{display:block}dd{text-align:left;margin-top:4px}main{padding:22px 0}.bar{width:68px}}
+</style></head>
+<body><main>
+<header><b>Avaliação individual</b><div class="bar" aria-hidden="true"></div></header>
+<div id="sheet"></div>
+<footer><span>Procedência duvidosa</span><span>Sem validade clínica</span></footer>
+</main>
 <script>
-const stage=document.querySelector('#stage')
-function screenFor(tag,title,body=''){
- stage.innerHTML='<small>'+tag+'</small><h1>'+title+'</h1>'+body+'<section></section>'
-}
-function action(label,fn,cls=''){
- const btn=document.createElement('button')
- btn.textContent=label;btn.className=cls;btn.onclick=fn
- stage.querySelector('section').append(btn)
-}
-function start(){
- screenFor('TESTE DE AMIZADE','Ramon, você se considera um bom amigo?','<p id="remark">Responda com sinceridade.</p><div id="arena"><button id="yes">Sim</button></div><button id="no">Não</button>')
- const yes=document.querySelector('#yes'),arena=document.querySelector('#arena')
- const lines=['Tem certeza?','Pensa bem.','Ramon, mentir é feio.','Quatro tentativas. Que dedicação.','Tá bom. Pode clicar agora.']
- let count=0
- function run(){
- if(count>=lines.length)return
- const left=yes.offsetLeft+yes.offsetWidth/2<=arena.clientWidth/2
- yes.style.left=(left?arena.clientWidth-yes.offsetWidth-5:0)+'px'
- yes.style.top=(count%2?0:arena.clientHeight-yes.offsetHeight-6)+'px'
- document.querySelector('#remark').textContent=lines[count++]
- }
- yes.onpointerenter=e=>{if(e.pointerType==='mouse')run()}
- yes.onclick=()=>count<lines.length?run():analyze('Insistência você tem. Já é alguma coisa.')
- document.querySelector('#no').onclick=()=>analyze('Finalmente um pouco de honestidade.')
-}
-function analyze(reply){
- screenFor('RESPOSTA REGISTRADA',reply,'<p></p><progress aria-label="Análise" max="100" value="0"></progress>')
- const phrases=['Analisando histórico de amizade…','Calculando nível de consideração…','Procurando provas de que você presta…']
- const p=stage.querySelector('p'),bar=stage.querySelector('progress')
- p.textContent=phrases[0]
- let n=0
- const timer=setInterval(()=>{
- n++;bar.value=n
- if(n===33||n===66)p.textContent=phrases[n/33]
- if(n===100){
- clearInterval(timer)
- screenFor('ERRO 404','Nenhuma prova encontrada.','<p>Você tem duas perguntas pra se defender.</p>')
- action('Apresentar minha defesa',()=>quiz(0))
- }
- },42)
-}
+const sheet=document.getElementById('sheet')
 const questions=[
- ['Se eu fosse presa, o que você faria?',[
- ['Pagaria sua fiança.','Vou guardar esse print. Só por garantia.'],
- ['Perguntaria o que você fez.','Primeiro a fofoca, depois a liberdade. Entendi.'],
- ['Fingiria que não te conheço.','Ótimo. Vou dar seu nome como cúmplice.']]],
- ['Você me trocaria por R$ 50?',[
- ['Jamais.','Que lindo. Vou fingir que acredito.'],
- ['Aceita Pix?','Nem perguntou quem tava comprando.'],
- ['Por R$ 20 já tá bom.','O que me ofende é o desconto.']]]
+ ['Ramon, você tem consciência das merdas que fala ou é tudo no automático?',[
+ ['Tenho.','Então existe uma etapa em que você pensa e, mesmo assim, decide falar.'],
+ ['Às vezes.','Precisamos identificar esses dias. Facilitaria marcar os rolês.'],
+ ['Quem é você?','A pessoa que teve tempo e acesso à internet. Péssima combinação pra você.']]],
+ ['Você se considera uma pessoa difícil de suportar?',[
+ ['Não.','Consultamos outras pessoas. Sua resposta foi desconsiderada.'],
+ ['Depende.','De quanto a outra pessoa já bebeu?'],
+ ['Já me acostumei comigo.','Você teve a vida inteira. A gente foi pego de surpresa.']]],
+ ['Se a inteligência fosse dinheiro, como estaria sua vida financeira?',[
+ ['Estável.','Tecnicamente, zero há vários anos é estabilidade.'],
+ ['Endividado.','E ainda empresta opinião.'],
+ ['Recebendo auxílio.','Seu pedido foi negado. Faltou interpretar o enunciado.']]]
 ]
-function quiz(i){
- const [q,answers]=questions[i]
- screenFor('DEFESA • '+(i+1)+' DE 2',q)
- answers.forEach(([label,response],j)=>action('ABC'[j]+'.  '+label,()=>{
- screenFor('VOCÊ ESCOLHEU “'+label+'”',response)
- action(i?'Ver resultado':'Próxima pergunta',()=>i?finish():quiz(1))
- },'choice'))
+function page(label,title,body=''){
+ sheet.innerHTML='<div class="line"><em>'+label+'</em><span>RAMON / 026</span></div><h1 tabindex="-1">'+title+'</h1>'+body
+ sheet.querySelector('h1').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function button(label,action,index){
+ const b=document.createElement('button')
+ if(index===undefined)b.className='go'
+ else b.innerHTML='<span>['+'ABC'[index]+']</span>'
+ b.append(label)
+ b.onclick=action
+ sheet.append(b)
+}
+function ask(i){
+ const [q,options]=questions[i]
+ page('Questão 0'+(i+1)+' / 03',q)
+ options.forEach(([answer,reply],n)=>button(answer,()=>{
+ page('Parecer parcial',reply,'<p>Resposta registrada — “'+answer+'”</p>')
+ button(i===2?'Abrir parecer final':'Continuar',()=>i===2?finish():ask(i+1))
+ },n))
 }
 function finish(){
- screenFor('RESULTADO FINAL','Parabéns, Ramon.','<div class="stamp">REPROVADO</div><p>Você foi reprovado como amigo.</p><p><b>Infelizmente, já me apeguei. Vai ter que continuar sendo.</b></p>')
- action('Pedir uma segunda chance',start)
+ page('Parecer final','Resultado da avaliação','<dl><div><dt>Raciocínio lógico</dt><dd>Inconclusivo</dd></div><div><dt>Senso de ridículo</dt><dd>Ausente</dd></div><div><dt>Capacidade de falar merda</dt><dd>Acima da média</dd></div><div><dt>Potencial de melhora</dt><dd>Estatisticamente irrelevante</dd></div></dl><blockquote>Ramon, sinceramente, eu ia te mandar tomar no cu, mas achei mais interessante desenvolver um site pra isso.</blockquote>')
+ button('Refazer a avaliação',()=>ask(0))
 }
-start()
-</script></html>
+ask(0)
+</script></body></html>
