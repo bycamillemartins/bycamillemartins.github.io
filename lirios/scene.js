@@ -149,13 +149,13 @@ function fireworks(){
   }
  }
  const spread=Math.max(0,1-t/2)**2+Math.max(0,t-5)**2*.4;
- ctx.globalAlpha=Math.min(1,(7-t)/1.5);ctx.fillStyle='#ffeafa';ctx.shadowColor='#ff3a98';ctx.shadowBlur=4;
+ ctx.globalAlpha=Math.min(1,(7-t)/1.5);ctx.fillStyle='#ffeafa';ctx.shadowColor='#ff3a98';ctx.shadowBlur=0;
  for(const [x,y,a,r] of letters)ctx.fillRect(W*(x+spread*r*Math.cos(a)),H*.46+W*(y-.1+spread*r*Math.sin(a)),1.85,1.85);
  ctx.shadowBlur=0;ctx.globalAlpha=1;
 }
 let old=0,start=0,previous=0;
 function loop(now){
- const dt=Math.min(.06,(now-old)/1000);old=now;age+=dt;
+ const dt=old?Math.min(1.5,(now-old)/1000):0;old=now;age=now/1000;
  clock(Date.now());
  if(!ready){requestAnimationFrame(loop);return}
  if(!paused)time=videoMode?v.currentTime:(time+dt)%8;
@@ -163,7 +163,7 @@ function loop(now){
  const angle=yaw+.29*Math.sin(time*tau/8);
  const t=age-scatter;
  const burst=t<2?Math.sin(Math.PI*t/2)**2:0;
- const opening=reduced?0:Math.max(0,1-(age-start)/1.45)**3;
+ const opening=reduced?0:Math.min(1,Math.max(0,1-(age-start)/1.45))**3;
  ctx.clearRect(0,0,W,H);
  if(!videoMode){
   paint(angle,burst,opening);
@@ -175,7 +175,7 @@ function loop(now){
   frames++;
   if(now-stamp>1000){
    fps=Math.round(frames*1000/(now-stamp));stamp=now;frames=0;
-   if(fps<24&&age-start>2)count=Math.max(65000,Math.floor(count*.75));
+   if(fps<24&&age-start>2)count=Math.max(engine==="Canvas"?32000:90000,Math.floor(count*.75));
   }
   if(now-previous>120){
    stats.textContent=engine+' · '+count.toLocaleString('pt-BR')+' pts · '+(fps||'—')+' FPS · X '+Math.round(pitch*360/tau)+'° Y '+((Math.round(angle*360/tau)%360+360)%360)+'°';previous=now;
@@ -196,8 +196,8 @@ async function init(){
   const result=await fetch('petalas.bin',{signal:AbortSignal.timeout?.(14000)});
   if(!result.ok)throw Error('data');
   const bytes=await result.arrayBuffer();if(bytes.byteLength!==3562400)throw Error('size');
-  count=bytes.byteLength/10;try{paint=renderer(bytes)}catch(e){count=115000;engine='Canvas';paint=software(bytes)}await intro;
-  v.hidden=true;boot.hidden=true;start=age;ready=true;stamp=performance.now();lastSecond=null;
+  count=bytes.byteLength/10;try{paint=renderer(bytes)}catch(e){count=90000;engine='Canvas';paint=software(bytes)}await intro;
+  v.hidden=true;boot.hidden=true;start=performance.now()/1000;ready=true;stamp=performance.now();lastSecond=null;
  }catch(e){fallback();lastSecond=null}
 }
 init();
@@ -205,31 +205,36 @@ init();
 function software(bytes){
  const canvas=document.createElement('canvas');gpu.replaceWith(canvas);
  const c=canvas.getContext('2d'),p=new Int16Array(bytes),rgb=new Uint8Array(bytes);
- let img,depth;
+ const colors=new Uint32Array(90000),flare=new Uint32Array(90000),phase=new Uint8Array(90000);
+ const dx=new Float32Array(90000),dy=new Float32Array(90000);
+ for(let i=0;i<90000;i++){
+  const k=i*10, r=rgb[k+6],g=rgb[k+7],b=rgb[k+8];
+  colors[i]=0xff000000|(b<<16)|(g<<8)|r;
+  flare[i]=0xff000000|(Math.min(255,b+80)<<16)|(Math.min(255,g+80)<<8)|Math.min(255,r+80);
+  phase[i]=rgb[k+9];
+  const a=phase[i]*.173+p[i*5+1]*.002, d=24*(110+phase[i]*.7);
+  dx[i]=d*Math.cos(a);dy[i]=d*Math.sin(a);
+ }
+ let img,pix,depth;
  return (angle,burst,opening)=>{
-  const d=Math.min(1.5,D),w=Math.round(W*d),h=Math.round(H*d);
+  const n=count,d=Math.min(n < 50000 ? .82 : 1.18,D),w=Math.round(W*d),h=Math.round(H*d);
   if(!w||!h)return;
   if(canvas.width!==w||canvas.height!==h||!img){
-   canvas.width=w;canvas.height=h;img=c.createImageData(w,h);depth=new Float32Array(w*h)
+   canvas.width=w;canvas.height=h;img=c.createImageData(w,h);depth=new Float32Array(w*h);
+   pix=new Uint32Array(img.data.buffer);
   }
-  const pix=img.data;pix.fill(0);depth.fill(-2000);
-  const sx=Math.sin(angle),cx=Math.cos(angle),sy=Math.sin(pitch),cy=Math.cos(pitch),scale=Math.min(h/1130,w/825)/24;
-  for(let i=0;i<count;i++){
-   const j=i*5,k=i*10,x=p[j],y=p[j+1],z=p[j+2],f=rgb[k+9]*tau/255;
-   let a=x*cx+z*sx,b=z*cx-x*sx,vv=y*cy-b*sy,zz=(b*cy+y*sy)/24;
-   if(burst||opening){
-    const q=f*7+y*.002,r=(burst*(125+165*Math.abs(Math.sin(f*17+x*.003)))+opening*340)*24;
-    a=a*(1+.35*burst)+Math.cos(q)*r;vv=vv*(1+.35*burst)+Math.sin(q)*r+opening*5400
-   }
-   const xx=Math.floor(w*.5+a*scale),yy=Math.floor(h*.5+vv*scale);
+  pix.fill(0);depth.fill(-40000);
+  const scale=Math.min(h/1130,w/825)/24,expand=scale*(1+.35*burst);
+  const sx=Math.sin(angle),cx=Math.cos(angle),sy=Math.sin(pitch),cy=Math.cos(pitch);
+  const movement=(burst+opening)*scale,shift=h*.5+opening*5400*scale,flash=(time*160)|0;
+  for(let i=0,j=0;i<n;i++,j+=5){
+   const x=p[j],y=p[j+1],z=p[j+2],b=z*cx-x*sx;
+   const xx=(w*.5+(x*cx+z*sx)*expand+dx[i]*movement)|0;
+   const yy=(shift+(y*cy-b*sy)*expand+dy[i]*movement)|0;
    if(xx<0||yy<0||xx>=w-1||yy>=h-1)continue;
-   const m=xx+yy*w;if(depth[m]>zz)continue;depth[m]=zz;
-   const light=Math.max(0,Math.cos(f+time*3.927)-.95)*2400;
-   const offset=m*4;
-   for(let channel=0;channel<4;channel++){
-    const o=offset+channel;
-    pix[o+4]=pix[o+w*4]=pix[o+w*4+4]=pix[o]=channel===3?255:rgb[k+6+channel]+light;
-   }
+   const m=xx+yy*w,zz=b*cy+y*sy;if(depth[m]>zz)continue;depth[m]=zz;
+   const color=((phase[i]+flash)&255)<16?flare[i]:colors[i];
+   pix[m]=pix[m+1]=pix[m+w]=pix[m+w+1]=color;
   }
   c.putImageData(img,0,0)
  }
