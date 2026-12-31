@@ -20,17 +20,34 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .pollen{opacity:.4;transform:scale(.5);transition:all 1.4s .5s}.open .pollen{opacity:1;transform:scale(1)}
 #note{position:absolute;left:50%;bottom:7svh;width:min(86%,410px);transform:translate(-50%,40px) rotate(-3deg);background:linear-gradient(115deg,#fffdf4,#eee9dc);color:#152a3d;padding:clamp(20px,4vh,36px) clamp(22px,7vw,38px);box-shadow:0 14px 50px #0008;opacity:0;visibility:hidden;transition:transform 1.25s 1.7s,opacity 1s 1.7s;pointer-events:none;border-radius:2px}
 #note:before{content:'';position:absolute;inset:7px;border:1px solid #a69d844d;pointer-events:none}
-.open #note{visibility:visible;opacity:1;transform:translate(-50%,0) rotate(-1.4deg);pointer-events:auto}
+.reading #note{visibility:visible;opacity:1;transform:translate(-50%,0) rotate(-1.4deg);pointer-events:auto}
 #note h2{font-size:1.38em;margin:0;font-style:italic;font-weight:400}
 #message{font:clamp(16px,2.4svh,21px)/1.55 Georgia,serif;white-space:pre-line;margin:12px 0}
 #sign{text-align:right;font:italic 1.28em Georgia;margin:0}
 #again{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:none}
-.open #again{display:block}.open #hint,.open #tie{visibility:hidden}
+.reading #again{display:block}.open #hint,.open #tie{visibility:hidden}
 #dust{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 i{position:absolute;width:2px;height:2px;background:#d6eaff;box-shadow:0 0 6px #91d9ff;border-radius:50%;animation:drift 8s ease-in-out infinite alternate}
 @keyframes drift{from{opacity:.1;transform:translateY(0)}to{opacity:.85;transform:translate(8px,-35px)}}
 @media(max-height:520px){#gift{min-height:560px}#bunch{width:320px}#note{bottom:55px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#mail{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) translateY(22px);width:min(62%,240px);opacity:0;visibility:hidden;transition:opacity .8s,transform .85s;filter:drop-shadow(0 6px 12px #0008)}
+.open:not(.reading) #mail{visibility:visible;transform:translateX(-50%);opacity:1;transition-delay:1s}
+#mail span{display:block;font:13px system-ui;letter-spacing:.11em;margin-top:12px;text-shadow:0 1px 5px #000}
+#mail svg{height:auto}
+#bird{transform:translate(100px,-90px);opacity:0}
+.open #bird{opacity:1;transform:translate(305px,139px) rotate(-25deg);animation:land 3s ease-in-out both}
+@keyframes land{0%{opacity:0;transform:translate(20px,330px) rotate(22deg)}26%{opacity:1;transform:translate(110px,98px) rotate(33deg)}60%{transform:translate(355px,25px) rotate(-10deg)}100%{transform:translate(305px,139px) rotate(-25deg)}}
+.open #wings{animation:flap .38s ease-in-out 8}
+@keyframes flap{50%{transform:scaleX(.23)}}
+#note{bottom:52px;max-height:calc(100svh - 90px);overflow:auto;transition:transform .85s,opacity .7s;padding:24px 27px}
+.reading #note{transition-delay:0s}
+#message{font:clamp(16px,2.15svh,18px)/1.4 Georgia,serif}
+#date{float:right;font:italic 14px Georgia,serif;color:#576676;margin-top:6px}
+#sign svg{width:126px;height:46px;margin-left:auto}
+#again{bottom:max(0px,env(safe-area-inset-bottom))}
+@media(max-height:560px){#note{max-height:none;position:relative;bottom:auto;margin:-230px 0 68px;display:none}.reading #note{display:block}}
 </style></head>
 <body><main><div id="dust"></div><div id="gift">
 <h1 id="title">Pra você.</h1>
@@ -68,18 +85,36 @@ i{position:absolute;width:2px;height:2px;background:#d6eaff;box-shadow:0 0 6px #
 <path d="M242 508C159 413 121 499 158 514 Q181 525 242 508 M242 508C328 419 354 489 327 506 Q298 527 242 508"/>
 <path d="M229 495Q239 490 251 495L255 515 232 520Z"/>
 </g>
-</svg><button id="tie" aria-label="Desatar o laço e abrir a carta"></button></div>
+<g id="bird">
+<defs><linearGradient id="azure" x2=".9" y2=".3"><stop stop-color="#233765"/><stop offset=".45" stop-color="#239ce9"/><stop offset=".75" stop-color="#79dfff"/><stop offset="1" stop-color="#374e8b"/></linearGradient>
+<g id="half"><path d="M0 2C6 -14 25 -31 29 -24 Q34 -6 13 1 C28 5 14 28 6 16Z" fill="url(#azure)" stroke="#132f5b" stroke-width="1.5"/><path d="M1 1L26 -22 M1 1L28 -13 M1 1L20 -4 M1 1L13 15 M1 1L17 7" fill="none" stroke="#265388" opacity=".68"/><g fill="#e0f7ff"><circle cx="26" cy="-20" r="1.3"/><circle cx="27" cy="-14" r="1"/><circle cx="25" cy="-9" r=".8"/><circle cx="13" cy="13" r="1"/></g></g></defs>
+<g id="wings"><use href="#half"/><use href="#half" transform="scale(-1 1)"/></g><ellipse rx="2" ry="10" fill="#102544"/><path d="M0 -6 Q2 -15 7 -18 M0 -6 Q-2 -15 -7 -18" stroke="#102544" fill="none"/></g>
+</svg><button id="tie"  aria-label="Desatar o laço"></button></div>
 <button id="hint">Toque no laço</button></div>
-<article id="note"><h2 id="name">Pra você,</h2><p id="message">Hoje eu quis te dar flores.</p><p id="sign"></p></article>
+<button id="mail" aria-label="Abrir bilhete"><svg viewBox="0 0 240 145" aria-hidden="true">
+<rect x="2" y="3" width="236" height="139" rx="4" fill="#dfdbc9"/>
+<path d="M2 140L100 59H140L238 140Z" fill="#f7f3e7" stroke="#c4b69e"/>
+<path d="M2 4H238L126 91Q120 96 114 91Z" fill="#958671" opacity=".44"/>
+<path d="M2 4H238L126 85Q120 90 114 85Z" fill="#fffcf0" stroke="#d6cdb8"/>
+<circle cx="120" cy="80" r="20" fill="#20405d"/><circle cx="120" cy="80" r="16" fill="none" stroke="#86b8d7"/><path fill="#dceeff" d="M120 69Q121 79 131 80Q121 81 120 91Q119 81 109 80Q119 79 120 69"/>
+</svg><span>Abrir bilhete</span></button>
+<article id="note"><time id="date"></time><h2 id="name">Pra você,</h2><p id="message">Hoje eu quis te dar flores.</p><p id="sign"></p></article>
 <button id="again">Rever</button></main>
 <script>
 const el=id=>document.getElementById(id);
 try{
  const bytes=Uint8Array.from(atob(location.hash.slice(1)),c=>c.charCodeAt(0));
- const [name,body,sign]=new TextDecoder().decode(bytes).split('|');
- if(name&&body&&sign&&name.length<25&&body.length<230&&sign.length<28){
+ const [name,body,sign,date]=new TextDecoder().decode(bytes).split('|');
+ if(name&&body&&sign&&name.length<25&&body.length<400&&sign.length<28){
  el('title').textContent='Para '+name+'.';el('name').textContent=name+',';
  el('message').textContent=body;el('sign').textContent=sign;
+ if(date==='31.12.2026'){
+  el('date').textContent=date;
+  if(sign==='Camille'){
+   el('sign').setAttribute('aria-label',sign);
+   el('sign').innerHTML='<svg viewBox="0 0 170 60" aria-hidden="true"><g transform="translate(2 0) skewX(-9)" fill="none" stroke="#1d3a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M36 25C66 -4 17 5 15 36C14 54 35 42 44 33 M55 31C50 24 38 42 44 43Q48 44 56 30Q48 55 66 31L62 43Q78 20 73 36L71 42Q87 22 82 38Q80 48 96 30Q87 53 109 29C127 3 110 2 105 33Q101 54 122 27C137 4 121 6 117 35Q116 49 137 34C144 26 131 28 130 39Q130 49 157 31 M95 25l1 -1 M66 51Q98 45 148 48"/></g></svg>'
+  }
+ }
  }
 }catch{}
 for(let i=0;i<65;i++){
@@ -108,8 +143,10 @@ for(const [j,[x,y,a,s]] of [[231,124,-9,.9],[123,206,-34,.87],[351,200,30,.9],[2
 }
 function toggle(on){
  document.body.classList.toggle('open',on);
+ document.body.classList.remove("reading");
  if(!on)el('tie').focus({preventScroll:true})
 }
 el('tie').onclick=el('hint').onclick=()=>toggle(true);
+el('mail').onclick=()=>{document.body.classList.add('reading');el('note').scrollTop=0;if(innerHeight<560)el('note').scrollIntoView({block:'center'})};
 el('again').onclick=()=>toggle(false)
 </script></html>
