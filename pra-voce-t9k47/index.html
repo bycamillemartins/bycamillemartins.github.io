@@ -1,72 +1,95 @@
 <!doctype html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Thyago • Renovação de contrato</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e10">
+<title>Thyago • Diagnóstico</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#742738,#310d19);color:#322124;font:16px Arial,sans-serif;padding:24px 14px}
-main{width:min(100%,550px);min-width:0;background:#fffaf0;padding:clamp(20px,5vw,42px);box-shadow:0 6px #d9c9b8,0 10px #f5ecde,0 28px 50px #19000b66}
-header,footer,.line,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header,footer,.line,.stamp{font:bold 11px/1.45 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#81223b}
-header{border-bottom:3px double;padding-bottom:14px}
-svg{width:50px;height:46px;flex:none}
-footer{border-top:1px solid #ccbdb2;margin-top:26px;padding-top:14px;color:#79635f;font-size:10px}
-.line{margin:26px 0 16px}
-h1{font:normal clamp(28px,5.6vw,39px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:0 0 22px;text-wrap:pretty}
-h1:focus{outline:none}p{line-height:1.5}strong{color:#85233c}
-button{cursor:pointer;display:flex;gap:12px;align-items:center;padding:15px 13px;width:100%;background:transparent;color:inherit;border:1px solid #bdaaa3;margin-top:10px;font:16px/1.35 Arial,sans-serif;text-align:left;touch-action:manipulation}
-button i{font:bold 14px monospace;color:#86283b}
-button:hover,button:focus-visible{background:#f7e6df;border-color:#85233c}
-button.next{background:#791c35;color:#fffaf0;justify-content:space-between;border:0;margin-top:24px;font-weight:bold}
-.next:after{content:'→';font-size:20px}
-.next:hover{background:#571029}
-dl div{padding:11px 0;border-bottom:1px dotted #c7b3a9;align-items:baseline}dd{margin:0;text-align:right;font-weight:bold;color:#791c35}
-.stamp{border:3px double;padding:6px 12px;font-size:18px;width:fit-content;margin:26px auto;transform:rotate(-5deg)}
-blockquote{font:italic 25px/1.25 Georgia,serif;text-align:center;margin:20px 0;color:#791c35}
-@media(max-width:430px){dl div{display:block}dd{text-align:left;margin-top:4px}.line{font-size:10px}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#73f6bc;--red:#ff827c;--muted:#99afa9;--line:#263b38}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at 45% 20%,#10292366,transparent 70%),linear-gradient(#20343133 1px,transparent 1px),linear-gradient(90deg,#20343133 1px,transparent 1px),#060b0d;background-size:auto,36px 36px,36px 36px,auto;color:#eaf7f3;font:15px/1.5 ui-monospace,'Courier New',monospace}
+main{width:min(100%,610px);min-width:0;background:#0b1315;border:1px solid #345149;box-shadow:0 24px 80px #0008;border-radius:12px;overflow:hidden}
+header,footer,.meta,button,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:15px 6%;font-size:11px;letter-spacing:.09em;color:var(--muted)}
+header{background:#101f20;border-bottom:1px solid var(--line)}
+header b{color:var(--green);font-size:14px}
+footer{border-top:1px solid var(--line);letter-spacing:.04em}
+article{padding:clamp(20px,5vw,36px)}
+.meta{color:var(--green);font:bold 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+.warn .meta,.warn h1{color:var(--red)}
+svg{width:74px;flex:none}
+#sweep{transform-origin:40px 40px;animation:scan 3s linear infinite}
+@keyframes scan{to{transform:rotate(360deg)}}
+h1{font:600 clamp(26px,5.5vw,37px)/1.12 Arial,sans-serif;letter-spacing:-.035em;margin:16px 0 20px;text-wrap:balance}
+h1:focus{outline:0}
+p{margin:12px 0;color:#c5d7d3}
+#log{font-size:clamp(13px,3.3vw,15px);min-height:9em;white-space:pre-wrap;line-height:1.75;color:var(--green)}
+#log:after{content:'▮';animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+button{width:100%;padding:14px 16px;background:var(--green);border:1px solid var(--green);border-radius:5px;color:#081512;font:bold 15px/1.4 monospace;cursor:pointer;text-align:left;margin-top:24px;touch-action:manipulation}
+button:after{content:'→';font-size:20px}
+button:hover{filter:brightness(1.1)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button.quiet{background:transparent;color:#c2d9d3;border-color:#47605a}
+dl{margin:0}dl div{padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+dt{color:var(--muted)}dd{margin:0;text-align:right;color:#fff}
+.final .meta,.final h1{color:#ffa4b9}
+.final button{background:#ffa4b9;border-color:#ffa4b9;color:#240d16}
+@media(max-width:465px){dl div{display:block}dd{text-align:left;margin-top:4px}header,footer{font-size:10px}svg{width:60px}}
+@media(prefers-reduced-motion:reduce){#sweep,#log:after{animation:none}}
 </style></head>
-<body><main><header><svg viewBox="0 0 54 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="25" cy="25" r="23"/><circle cx="25" cy="25" r="19"/><path fill="currentColor" d="M25 36C4 22 19 11 25 20C32 11 46 22 25 36Z"/></svg><div>Departamento de<br>Recursos Afetivos</div><span style="margin-left:auto">RH / 01</span></header>
-<section id="page"></section><footer><span>Uso interno</span><span>Thyago • Namorado</span></footer></main>
+<body><main>
+<header><b>&gt;_ SENTINELA</b><span>CONSOLE / 01</span></header>
+<article>
+<div class="meta"><span id="label"></span>
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true">
+<g opacity=".45"><circle cx="40" cy="40" r="36"/><circle cx="40" cy="40" r="24"/><circle cx="40" cy="40" r="12"/><path d="M0 40H80M40 0V80"/></g>
+<g id="sweep"><path d="M40 40V4A36 36 0 0 1 71 22Z" fill="currentColor" stroke="none" opacity=".16"/><path d="M40 40L71 22"/></g>
+<circle cx="57" cy="27" r="3" fill="currentColor"/><circle cx="57" cy="27" r="7" opacity=".5"/></svg></div>
+<section id="screen"></section>
+</article>
+<footer><span>USR / THYAGO</span><span>SIMULAÇÃO LOCAL</span></footer>
+</main>
 <script>
-const panel=document.querySelector('#page')
-const qs=[
-['Quando sua namorada diz que não quer nada, o que você faz?',[
-['Não compro nada.','E quando o seu lanche chegar, metade dele vai ser meu.'],
-['Compro mesmo assim.','Excelente. Você entendeu que “não quero nada” é só o nome do meu pedido.'],
-['Começo a pedir desculpas preventivamente.','Desculpa aceita. E o meu lanche?']]],
-['Sua namorada está irritada. Qual é o motivo?',[
-['Não sei.','Agora são dois motivos.'],
-['Eu.','Gosto de ver que você consegue trabalhar sem supervisão.'],
-['Provavelmente alguma coisa que fiz em 2023.','Eu tinha esquecido. Obrigada por lembrar.']]],
-['Você acredita que conseguiria encontrar alguém melhor?',[
-['Sim.','Interessante. Sua resposta será encaminhada ao departamento de término.'],
-['Não.','Correto. Inclusive, fui eu que elaborei o gabarito.'],
-['Prefiro preservar minha integridade física.','O jurídico pediu pra gente pular essa.']]]
+const view=document.querySelector('#screen'),label=document.querySelector('#label'),card=document.querySelector('article')
+const steps=[
+ ['01 / Crítico','Alerta de segurança','Uma pessoa não autorizada obteve acesso privilegiado.','Identificar responsável','warn'],
+ ['02 / Identidade','Acesso privilegiado',[['Nome','Camille'],['Nível de acesso','Administradora'],['Tempo de permanência','Indeterminado']],'Revogar acesso'],
+ ['03 / Erro 403','Permissão negada','Você se apegou demais para executar esta operação.','Tentar novamente','warn'],
+ ['04 / Segunda tentativa','Acesso mantido','Tão bom em segurança cibernética e deixou uma mulher entrar na sua vida sem autenticação de dois fatores.','Analisar danos'],
+ ['05 / Impacto','Danos identificados',[['Privacidade','Comprometida'],['Galeria','Cheia de fotos minhas'],['Paciência','Em manutenção'],['Coração','Sob administração de terceiros']],'Gerar relatório'],
+ ['06 / Relatório final','Thyago, você é excelente em proteger sistemas.','Já no quesito evitar se apaixonar por mim, seu desempenho foi lamentável.','Remover ameaça'],
+ ['07 / Caso encerrado','Falso positivo.','Amor, você trabalha com segurança. Já deveria saber reconhecer um falso positivo.','Reiniciar diagnóstico','final']
 ]
-function show(tag,title,body=''){
- panel.innerHTML='<div class="line"><span>'+tag+'</span><span>Thyago</span></div><h1 tabindex="-1">'+title+'</h1>'+body
- panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
-}
-function add(label,fn,i){
+let clock
+function button(name,fn){
  const b=document.createElement('button')
- if(i===undefined)b.className='next'
- else b.innerHTML='<i>'+'ABC'[i]+'.</i>'
- b.append(label);b.onclick=fn;panel.append(b)
+ b.textContent=name;b.onclick=fn;view.append(b)
 }
-function start(){
- show('Avaliação de desempenho','Thyago, seu contrato de namoro está em processo de renovação.','<p>São três perguntas. Responda com sinceridade.</p><p><strong>Avaliadora:</strong> sua namorada.<br><strong>Imparcialidade:</strong> nenhuma.</p>')
- add('Iniciar avaliação',()=>ask(0))
+function render(i){
+ clearInterval(clock)
+ const [tag,title,detail,cta,mode]=steps[i]
+ card.className=mode||''
+ label.textContent=tag
+ view.innerHTML='<h1 tabindex="-1">'+title+'</h1>'+(typeof detail==='string'?'<p>'+detail+'</p>':'<dl>'+detail.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>')
+ button(cta,i===steps.length-1?boot:()=>render(i+1))
+ view.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
 }
-function ask(i){
- const [q,choices]=qs[i]
- show('Pergunta 0'+(i+1)+' / 03',q)
- choices.forEach(([a,r],j)=>add(a,()=>{
- show('Parecer da avaliadora',r,'<p>Você respondeu “'+a+'”</p>')
- add(i===2?'Consultar resultado':'Próxima pergunta',()=>i===2?end():ask(i+1))
- },j))
+function boot(){
+ clearInterval(clock)
+ card.className=''
+ label.textContent='Diagnóstico em curso'
+ view.innerHTML='<h1>Verificação de segurança</h1><div id="log"></div>'
+ const log=document.querySelector('#log')
+ const lines='> Iniciando diagnóstico…\n> Usuário identificado: THYAGO\n> Analisando vulnerabilidades…\n> Verificando integridade do sistema…\n> Vulnerabilidade crítica encontrada.'
+ button('Pular diagnóstico',()=>render(0))
+ view.querySelector('button').className='quiet'
+ let i=0
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){log.textContent=lines;clock=setTimeout(()=>render(0),2400)}
+ else clock=setInterval(()=>{
+ if(++i<=lines.length)log.textContent=lines.slice(0,i)
+ else if(i>lines.length+34)render(0)
+ },21)
 }
-function end(){
- show('Parecer final','Desempenho de Thyago','<dl><div><dt>Beleza</dt><dd>Aprovado</dd></div><div><dt>Paciência</dt><dd>Satisfatória</dd></div><div><dt>Capacidade de adivinhar pensamentos</dt><dd>Decepcionante</dd></div><div><dt>Desempenho na cama</dt><dd>Informação confidencial</dd></div></dl><div class="stamp">Contrato renovado</div><blockquote>Contrato renovado por tempo indeterminado. Infelizmente, eu te amo pra caralho.</blockquote>')
- add('Refazer avaliação',start)
-}
-start()
+boot()
 </script></body></html>
